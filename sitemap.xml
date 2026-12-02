@@ -44,4 +44,12 @@
     <loc>https://gazozzy.github.io/sequence-of-returns/</loc>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://gazozzy.github.io/dynamic-swr/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gazozzy.github.io/rule-of-55/</loc>
+    <priority>0.9</priority>
+  </url>
 </urlset>
