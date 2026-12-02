@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rule of 55 &amp; Early 401(k) Withdrawal Penalty Calculator</title>
+  <meta name="description" content="Check your Rule of 55 eligibility and calculate federal tax, state tax, and the 10% IRS early 401(k) withdrawal penalty—plus the long-term compounding cost of that penalty." />
+  <meta property="og:title" content="Rule of 55 & Early 401(k) Penalty Calculator — FinMath Tools" />
+  <meta property="og:description" content="Calculate net take-home cash from an early 401(k) withdrawal and see how much the Rule of 55 saves you in IRS penalties." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/rule-of-55/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rule of 55 & Early 401(k) Withdrawal Penalty Calculator",
+    "url": "https://gazozzy.github.io/rule-of-55/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Check Rule of 55 eligibility, estimate ordinary federal and state income taxes, and calculate the 10% IRS early withdrawal penalty."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the IRS Rule of 55?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Rule of 55 allows workers who leave their job (voluntarily or involuntarily) during or after the calendar year they turn 55 to withdraw funds from that specific employer's 401(k) or 403(b) plan without paying the standard 10% IRS early withdrawal penalty."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Rule of 55 apply to Traditional IRAs or old 401(k) plans?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Rule of 55 only applies to the 401(k) or 403(b) held with the employer you are leaving at age 55 or older. If you roll that 401(k) into an IRA before age 59½, you lose Rule of 55 penalty-free access."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I still owe income taxes under the Rule of 55?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Rule of 55 waives only the 10% early withdrawal penalty. Withdrawals from a traditional pre-tax 401(k) are still taxed as ordinary federal and state income."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Rule of 50 for public safety employees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Qualified public safety employees—such as police officers, firefighters, EMTs, and air traffic controllers—can access their current employer's governmental retirement plan penalty-free starting in the calendar year they turn 50 (or after 25 years of service under SECURE 2.0)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 2rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; margin-top: 6px; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .info-box.ok { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .info-box.warn { background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .info-box strong { color: var(--text); }
+    .table-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Rule of 55 &amp; Early 401(k) Withdrawal Penalty Calculator</h1>
+      <p>Check whether your early retirement withdrawal avoids the 10% IRS penalty and calculate your exact net take-home cash after taxes.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="form-group">
+          <label for="amount">Gross Withdrawal Amount ($)</label>
+          <input type="number" id="amount" value="60000" min="0" step="1000" />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="age">Age at Job Separation</label>
+            <input type="number" id="age" value="55" min="18" max="80" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="account">Account Source</label>
+            <select id="account">
+              <option value="current">Current Employer 401(k) / 403(b)</option>
+              <option value="old_ira">Old 401(k) or Traditional IRA</option>
+              <option value="public">Public Safety 401(k) (Age 50 Rule)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Tax Rates &amp; Opportunity Cost</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="fedTax">Federal Marginal Tax (%)</label>
+            <input type="number" id="fedTax" value="22" min="0" max="45" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="stateTax">State Income Tax (%)</label>
+            <input type="number" id="stateTax" value="5" min="0" max="15" step="0.5" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="oppYears">Compounding Horizon (Yrs)</label>
+            <input type="number" id="oppYears" value="15" min="1" max="40" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="oppRet">Expected Annual Return (%)</label>
+            <input type="number" id="oppRet" value="7.0" min="0" max="15" step="0.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Estimated Net Take-Home Cash</div>
+          <div class="value" id="hero-net">$0</div>
+          <div class="sub" id="hero-status">Checking eligibility...</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">10% IRS Penalty</div>
+            <div class="s-val" id="stat-pen">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Income Taxes</div>
+            <div class="s-val" id="stat-tax">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Total Loss Rate</div>
+            <div class="s-val" id="stat-rate">0%</div>
+          </div>
+        </div>
+
+        <div class="info-box ok" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Line Item</th>
+                <th>Your Scenario</th>
+                <th>With 10% Penalty</th>
+              </tr>
+            </thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>The Hidden Cost of the 10% Early Withdrawal Penalty</h2>
+      <p>
+        Paying a 10% IRS early withdrawal penalty does not just cost you $6,000 on a $60,000 withdrawal today—it also destroys decades of future tax-deferred compounding on that lost capital.
+      </p>
+      <p>
+        Before taking a penalized withdrawal, early retirees typically verify whether their employer's 401(k) plan allows partial <strong>Rule of 55</strong> distributions, or explore alternatives like Roth conversion ladders and 72(t) Substantially Equal Periodic Payments (SEPP).
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What happens if I roll my current 401(k) into an IRA after leaving at age 55?</summary>
+          <p>You immediately forfeit Rule of 55 protection on the rolled-over funds. Traditional IRAs do not qualify for the Rule of 55—withdrawals before age 59½ trigger the 10% penalty unless another exception applies.</p>
+        </details>
+        <details>
+          <summary>Do all employer 401(k) plans allow partial Rule of 55 withdrawals?</summary>
+          <p>While the IRS permits penalty-free withdrawals under the Rule of 55, individual plan administrators are not legally required to offer partial distributions—some require a full lump sum. Always confirm with your HR or plan provider before separating from service.</p>
+        </details>
+        <details>
+          <summary>How can I plan my broader early retirement timeline?</summary>
+          <p>Model your full retirement target in our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a> or test whether you can stop saving early with our <a href="/coast-fire/" style="color:var(--accent);">Coast FIRE Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      amount: document.getElementById("amount"),
+      age: document.getElementById("age"),
+      account: document.getElementById("account"),
+      fedTax: document.getElementById("fedTax"),
+      stateTax: document.getElementById("stateTax"),
+      oppYears: document.getElementById("oppYears"),
+      oppRet: document.getElementById("oppRet"),
+      heroNet: document.getElementById("hero-net"),
+      heroStatus: document.getElementById("hero-status"),
+      statPen: document.getElementById("stat-pen"),
+      statTax: document.getElementById("stat-tax"),
+      statRate: document.getElementById("stat-rate"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("breakdown-body")
+    };
+
+    function fmt(val) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + "$" + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function calculate() {
+      const amt = Math.max(0, parseFloat(els.amount.value) || 0);
+      const age = parseFloat(els.age.value) || 55;
+      const acct = els.account.value;
+      const fedRate = Math.max(0, Math.min(50, parseFloat(els.fedTax.value) || 0)) / 100;
+      const stateRate = Math.max(0, Math.min(20, parseFloat(els.stateTax.value) || 0)) / 100;
+      const oppYrs = Math.max(1, Math.min(40, parseInt(els.oppYears.value, 10) || 15));
+      const oppRet = Math.max(0, parseFloat(els.oppRet.value) || 0) / 100;
+
+      let penaltyExempt = false;
+      let statusMsg = "";
+
+      if (age >= 59.5) {
+        penaltyExempt = true;
+        statusMsg = "Age 59½+ Reached — No 10% Early Withdrawal Penalty";
+      } else if (acct === "current" && age >= 55) {
+        penaltyExempt = true;
+        statusMsg = "Rule of 55 Eligible — 10% IRS Penalty Waived!";
+      } else if (acct === "public" && age >= 50) {
+        penaltyExempt = true;
+        statusMsg = "Public Safety Rule of 50 Eligible — 10% Penalty Waived!";
+      } else {
+        penaltyExempt = false;
+        if (acct === "old_ira") {
+          statusMsg = "10% Penalty Applies — Old 401(k)s & IRAs Do Not Qualify for Rule of 55";
+        } else if (acct === "public") {
+          statusMsg = "10% Penalty Applies — Must Separate in/after Calendar Year Turning 50";
+        } else {
+          statusMsg = "10% Penalty Applies — Must Separate in/after Calendar Year Turning 55";
+        }
+      }
+
+      const fedTax = amt * fedRate;
+      const stateTax = amt * stateRate;
+      const totalTax = fedTax + stateTax;
+      const stdPenalty = amt * 0.10;
+      const actualPenalty = penaltyExempt ? 0 : stdPenalty;
+
+      const netActual = Math.max(0, amt - totalTax - actualPenalty);
+      const netWithPen = Math.max(0, amt - totalTax - stdPenalty);
+      const totalLossRate = amt > 0 ? ((totalTax + actualPenalty) / amt) * 100 : 0;
+
+      const penFutureVal = stdPenalty * Math.pow(1 + oppRet, oppYrs);
+
+      els.heroNet.textContent = fmt(netActual);
+      els.heroNet.style.color = penaltyExempt ? "var(--accent-2)" : "var(--warn)";
+      els.heroStatus.textContent = statusMsg;
+      els.heroStatus.style.color = penaltyExempt ? "var(--accent-2)" : "var(--danger)";
+
+      els.statPen.textContent = fmt(actualPenalty);
+      els.statPen.style.color = actualPenalty > 0 ? "var(--danger)" : "var(--accent-2)";
+      els.statTax.textContent = fmt(totalTax);
+      els.statRate.textContent = totalLossRate.toFixed(1) + "%";
+
+      if (penaltyExempt) {
+        els.infoBox.className = "info-box ok";
+        els.infoBox.innerHTML = `<strong>Penalty Savings:</strong> Avoiding the 10% early penalty saves you <strong>${fmt(stdPenalty)}</strong> immediately. Left invested at ${(oppRet * 100).toFixed(1)}% for ${oppYrs} years, that saved penalty grows to <strong>${fmt(penFutureVal)}</strong>.`;
+      } else {
+        els.infoBox.className = "info-box warn";
+        els.infoBox.innerHTML = `<strong>True Cost of Penalty:</strong> Beyond losing <strong>${fmt(stdPenalty)}</strong> immediately to the IRS, forfeiting that capital costs you <strong>${fmt(penFutureVal)}</strong> in lost future wealth over ${oppYrs} years at ${(oppRet * 100).toFixed(1)}%.`;
+      }
+
+      els.tbody.innerHTML = `
+        <tr><td>Gross Withdrawal</td><td>${fmt(amt)}</td><td>${fmt(amt)}</td></tr>
+        <tr><td>Federal Income Tax (${(fedRate * 100).toFixed(0)}%)</td><td>-${fmt(fedTax)}</td><td>-${fmt(fedTax)}</td></tr>
+        <tr><td>State Income Tax (${(stateRate * 100).toFixed(1)}%)</td><td>-${fmt(stateTax)}</td><td>-${fmt(stateTax)}</td></tr>
+        <tr><td>10% Early Withdrawal Penalty</td><td style="color:${actualPenalty > 0 ? 'var(--danger)' : 'var(--accent-2)'}">-${fmt(actualPenalty)}</td><td style="color:var(--danger)">-${fmt(stdPenalty)}</td></tr>
+        <tr><td><strong>Net Take-Home Cash</strong></td><td><strong>${fmt(netActual)}</strong></td><td><strong>${fmt(netWithPen)}</strong></td></tr>
+      `;
+    }
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
