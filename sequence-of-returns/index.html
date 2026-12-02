@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sequence of Returns Risk (SORR) Simulator — Retirement Crash Stress Test</title>
+  <meta name="description" content="Simulate how an early retirement market crash impacts portfolio survival versus a late crash with the exact same average annual return (CAGR)." />
+  <meta property="og:title" content="Sequence of Returns Risk (SORR) Simulator — FinMath Tools" />
+  <meta property="og:description" content="See why the order of investment returns matters more than average return once you start withdrawing in retirement." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/sequence-of-returns/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sequence of Returns Risk (SORR) Simulator",
+    "url": "https://gazozzy.github.io/sequence-of-returns/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Stress-test a retirement portfolio against early vs. late market crashes using identical reversed return sequences."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Sequence of Returns Risk (SORR)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sequence of Returns Risk is the danger that experiencing poor market returns in the first few years of retirement—while simultaneously withdrawing money for living expenses—permanently depletes your portfolio, even if your long-term average return is strong."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do Early Crash and Late Crash have completely different outcomes with the exact same average return?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When you withdraw cash during an early bear market, you are forced to sell a much larger share of your depressed assets. Those sold shares can never participate in the eventual market recovery, permanently shrinking your compounding base."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can retirees protect against Sequence of Returns Risk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common defenses include holding 1–3 years of expenses in cash or short-term bonds (a bucket strategy), using a flexible withdrawal rate that trims spending during down markets, or maintaining a bond tent during the first 5–10 years of retirement."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--danger); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.85rem; font-weight: 800; color: var(--danger); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 540px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .compare-box {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .compare-box strong { color: var(--text); }
+    .table-wrap { max-height: 270px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Sequence of Returns Risk (SORR) Simulator</h1>
+      <p>Stress-test your retirement portfolio: compare an early market crash against the exact same annual returns in reverse order.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="portfolio">Starting Portfolio</label>
+            <input type="number" id="portfolio" value="1000000" min="1000" step="25000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="withdrawal">Year-1 Annual Withdrawal</label>
+            <input type="number" id="withdrawal" value="45000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="years">Retirement Horizon (Years)</label>
+            <input type="number" id="years" value="30" min="10" max="50" step="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inflation">Annual Withdrawal Inflation (%)</label>
+          <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Crash Stress-Test Parameters</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="crash1">Crash Year 1 Return (%)</label>
+            <input type="number" id="crash1" value="-30" min="-80" max="20" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="crash2">Crash Year 2 Return (%)</label>
+            <input type="number" id="crash2" value="-15" min="-80" max="20" step="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="normalRet">Normal Year Annual Return (%)</label>
+          <input type="number" id="normalRet" value="9.5" min="-10" max="25" step="0.5" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Early Crash Outcome (Same Average Return)</div>
+          <div class="value" id="hero-val">$0</div>
+          <div class="sub" id="hero-sub">Late Crash (Reversed Sequence) ends with: $0</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Identical CAGR</div>
+            <div class="s-val" id="stat-cagr">0.00%</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Early Crash End</div>
+            <div class="s-val" id="stat-early">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Late Crash End</div>
+            <div class="s-val" id="stat-late">$0</div>
+          </div>
+        </div>
+
+        <div class="compare-box" id="compare-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Yr</th>
+                <th>Withdrawal</th>
+                <th>Early Seq %</th>
+                <th>Early Balance</th>
+                <th>Late Seq %</th>
+                <th>Late Balance</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Why Identical Average Returns Produce Opposite Outcomes</h2>
+      <p>
+        During your working years (accumulation), the order of returns does not matter—multiplication is commutative. Once you start taking inflation-adjusted withdrawals in retirement, however, the math changes completely.
+      </p>
+      <p>
+        In this simulator, <strong>Scenario A (Early Crash)</strong> and <strong>Scenario B (Late Crash)</strong> use the <em>exact same annual returns</em> in reversed order, meaning both retirees experience the exact same compound annual growth rate (CAGR). Yet selling depressed assets during an early bear market permanently scars the portfolio.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Why is withdrawal amount increasing every year in the table?</summary>
+          <p>Just like the classic 4% rule (Trinity Study), this model increases your annual withdrawal each year by your inflation rate so your real living standard stays constant throughout retirement.</p>
+        </details>
+        <details>
+          <summary>What withdrawal rate survives an early 2-year bear market?</summary>
+          <p>Try lowering the Year-1 Withdrawal input (for example from 4.5% down to 3.5% of your starting portfolio) to see how dramatically a small spending buffer improves survival against an early crash.</p>
+        </details>
+        <details>
+          <summary>How do I calculate my base FIRE target first?</summary>
+          <p>Use our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a> to find your target portfolio size, then come back here to stress-test it against early crashes.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      portfolio: document.getElementById("portfolio"),
+      withdrawal: document.getElementById("withdrawal"),
+      years: document.getElementById("years"),
+      inflation: document.getElementById("inflation"),
+      crash1: document.getElementById("crash1"),
+      crash2: document.getElementById("crash2"),
+      normalRet: document.getElementById("normalRet"),
+      heroVal: document.getElementById("hero-val"),
+      heroSub: document.getElementById("hero-sub"),
+      statCagr: document.getElementById("stat-cagr"),
+      statEarly: document.getElementById("stat-early"),
+      statLate: document.getElementById("stat-late"),
+      compareBox: document.getElementById("compare-box"),
+      tbody: document.getElementById("schedule-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      return sym + Math.max(0, val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
+      const W0 = Math.max(0, parseFloat(els.withdrawal.value) || 0);
+      const Y = Math.max(5, Math.min(50, parseInt(els.years.value, 10) || 30));
+      const inf = (parseFloat(els.inflation.value) || 0) / 100;
+      const c1 = (parseFloat(els.crash1.value) || 0) / 100;
+      const c2 = (parseFloat(els.crash2.value) || 0) / 100;
+      const norm = (parseFloat(els.normalRet.value) || 0) / 100;
+
+      // Build Early Crash sequence and exact Reverse (Late Crash) sequence
+      const earlySeq = [];
+      for (let i = 0; i < Y; i++) {
+        if (i === 0) earlySeq.push(c1);
+        else if (i === 1) earlySeq.push(c2);
+        else earlySeq.push(norm);
+      }
+      const lateSeq = [...earlySeq].reverse();
+
+      // Exact geometric mean (CAGR) - identical for both sequences
+      let growthProduct = 1;
+      for (let i = 0; i < Y; i++) {
+        growthProduct *= (1 + earlySeq[i]);
+      }
+      const cagr = (Math.pow(Math.max(0, growthProduct), 1 / Y) - 1) * 100;
+
+      let balEarly = P;
+      let balLate = P;
+      let earlyDepletedYr = -1;
+      let lateDepletedYr = -1;
+      let rowsHtml = "";
+
+      for (let y = 1; y <= Y; y++) {
+        const w = W0 * Math.pow(1 + inf, y - 1);
+        const rE = earlySeq[y - 1];
+        const rL = lateSeq[y - 1];
+
+        // Withdraw at start of year, then apply annual market return
+        if (balEarly > 0) {
+          balEarly = (balEarly - w) * (1 + rE);
+          if (balEarly <= 0) {
+            balEarly = 0;
+            if (earlyDepletedYr === -1) earlyDepletedYr = y;
+          }
+        }
+
+        if (balLate > 0) {
+          balLate = (balLate - w) * (1 + rL);
+          if (balLate <= 0) {
+            balLate = 0;
+            if (lateDepletedYr === -1) lateDepletedYr = y;
+          }
+        }
+
+        rowsHtml += `<tr>
+          <td>${y}</td>
+          <td>${fmt(w, sym)}</td>
+          <td style="color:${rE < 0 ? 'var(--danger)' : 'var(--accent-2)'}">${(rE * 100).toFixed(1)}%</td>
+          <td style="color:${balEarly === 0 ? 'var(--danger)' : 'var(--text)'}">${fmt(balEarly, sym)}</td>
+          <td style="color:${rL < 0 ? 'var(--danger)' : 'var(--accent-2)'}">${(rL * 100).toFixed(1)}%</td>
+          <td style="color:${balLate === 0 ? 'var(--danger)' : 'var(--text)'}">${fmt(balLate, sym)}</td>
+        </tr>`;
+      }
+
+      els.statCagr.textContent = cagr.toFixed(2) + "%";
+      els.statEarly.textContent = earlyDepletedYr !== -1 ? `Depleted Yr ${earlyDepletedYr}` : fmt(balEarly, sym);
+      els.statEarly.style.color = earlyDepletedYr !== -1 ? "var(--danger)" : "var(--accent-2)";
+      els.statLate.textContent = lateDepletedYr !== -1 ? `Depleted Yr ${lateDepletedYr}` : fmt(balLate, sym);
+      els.statLate.style.color = lateDepletedYr !== -1 ? "var(--danger)" : "var(--accent-2)";
+
+      if (earlyDepletedYr !== -1) {
+        els.heroVal.style.color = "var(--danger)";
+        els.heroVal.textContent = `Depleted in Year ${earlyDepletedYr}`;
+      } else {
+        els.heroVal.style.color = "var(--accent-2)";
+        els.heroVal.textContent = `Survives (${fmt(balEarly, sym)})`;
+      }
+
+      const lateText = lateDepletedYr !== -1 ? `Depleted in Year ${lateDepletedYr}` : fmt(balLate, sym);
+      els.heroSub.textContent = `Late Crash (exact reversed returns) ends with: ${lateText}`;
+
+      const gap = Math.abs(balLate - balEarly);
+      const initSwr = P > 0 ? ((W0 / P) * 100).toFixed(2) : "0.00";
+      els.compareBox.innerHTML = `<strong>Sequence Impact (${initSwr}% initial withdrawal):</strong> Both scenarios earned an identical <strong>${cagr.toFixed(2)}% CAGR</strong> over ${Y} years, yet reversing the order of returns created a <strong>${fmt(gap, sym)}</strong> gap in ending wealth.`;
+
+      els.tbody.innerHTML = rowsHtml;
+    }
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
