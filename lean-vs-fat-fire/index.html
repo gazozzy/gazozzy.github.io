@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lean FIRE vs. Fat FIRE Calculator — Lifestyle &amp; Timeline Comparator</title>
+  <meta name="description" content="Compare Lean FIRE, Regular FIRE, and Fat FIRE side by side. Calculate target portfolios, safe monthly income, and exact extra years of work required for each lifestyle." />
+  <meta property="og:title" content="Lean FIRE vs. Fat FIRE Calculator — FinMath Tools" />
+  <meta property="og:description" content="See the exact portfolio and timeline trade-off between Lean FIRE, Regular FIRE, and Fat FIRE in today's purchasing power." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/lean-vs-fat-fire/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Lean FIRE vs. Fat FIRE Simulator",
+    "url": "https://gazozzy.github.io/lean-vs-fat-fire/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compare target portfolios and years to financial independence across Lean FIRE, Regular FIRE, and Fat FIRE spending levels using inflation-adjusted real returns."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between Lean FIRE and Fat FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lean FIRE focuses on minimalist, low-cost living (often $25,000–$40,000/year in expenses) to retire as early as possible with a smaller portfolio. Fat FIRE targets an abundant lifestyle (often $100,000+/year) with extra margin for travel, healthcare, and luxury spending, requiring a much larger portfolio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the time gap between Regular FIRE and Fat FIRE smaller than expected?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because of exponential compounding. Once your portfolio reaches Regular FIRE size, investment returns generate far more wealth each year than your monthly contributions—so doubling your portfolio from $1M to $2M takes much less time than going from $0 to $1M."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should Fat FIRE use a lower Safe Withdrawal Rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fat FIRE retirees actually have more discretionary spending they can temporarily trim during market downturns, which improves portfolio survival. However, testing a 3.5% to 4.0% SWR is still standard for 40+ year retirement horizons."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.85rem; font-weight: 800; color: var(--accent); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent-2); margin-top: 6px; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 560px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .tier-box.lean { border-top: 3px solid var(--accent-2); }
+    .tier-box.reg { border-top: 3px solid var(--accent); }
+    .tier-box.fat { border-top: 3px solid var(--warn); }
+    .tier-name { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .tier-time { font-size: 1.35rem; font-weight: 800; margin: 4px 0; color: var(--text); }
+    .tier-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .table-wrap { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Lean FIRE vs. Fat FIRE Simulator</h1>
+      <p>Compare the exact portfolio size and years of work required for minimalist, standard, and luxury retirement lifestyles.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="swr">Safe Withdrawal Rate (%)</label>
+            <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
+          </div>
+        </div>
+
+        <div class="section-tag">Annual Retirement Spending Tiers</div>
+        <div class="form-group">
+          <label for="leanExp">Lean FIRE Annual Expenses</label>
+          <input type="number" id="leanExp" value="32000" min="100" step="1000" />
+        </div>
+        <div class="form-group">
+          <label for="regExp">Regular FIRE Annual Expenses</label>
+          <input type="number" id="regExp" value="60000" min="100" step="1000" />
+        </div>
+        <div class="form-group">
+          <label for="fatExp">Fat FIRE Annual Expenses</label>
+          <input type="number" id="fatExp" value="120000" min="100" step="2000" />
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Portfolio &amp; Return Assumptions</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="portfolio">Current Portfolio</label>
+            <input type="number" id="portfolio" value="75000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="monthly">Monthly Investment</label>
+            <input type="number" id="monthly" value="2500" min="0" step="100" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="returnRate">Expected Return (%)</label>
+            <input type="number" id="returnRate" value="8.0" min="-10" max="30" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="inflation">Annual Inflation (%)</label>
+            <input type="number" id="inflation" value="2.5" min="0" max="30" step="0.1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Lean vs. Fat FIRE Time Trade-Off</div>
+          <div class="value" id="hero-diff">0y 0m extra</div>
+          <div class="sub" id="hero-sub">Calculating lifestyle comparison...</div>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-box lean">
+            <div class="tier-name">Lean FIRE</div>
+            <div class="tier-time" id="lean-time">0y</div>
+            <div class="tier-meta" id="lean-meta">Target: $0</div>
+          </div>
+          <div class="tier-box reg">
+            <div class="tier-name">Regular FIRE</div>
+            <div class="tier-time" id="reg-time">0y</div>
+            <div class="tier-meta" id="reg-meta">Target: $0</div>
+          </div>
+          <div class="tier-box fat">
+            <div class="tier-name">Fat FIRE</div>
+            <div class="tier-time" id="fat-time">0y</div>
+            <div class="tier-meta" id="fat-meta">Target: $0</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Portfolio (Real)</th>
+                <th>Lean %</th>
+                <th>Regular %</th>
+                <th>Fat %</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>The Compounding Paradox: Why Upgrading to Fat FIRE Takes Less Time Than You Think</h2>
+      <p>
+        Going from $0 to your Lean FIRE target relies heavily on your own paycheck and monthly savings. Once you hit Lean FIRE, however, your portfolio itself becomes a powerful engine. Working just a few additional "one more year" cycles often bridges the gap from Lean to Regular—or Regular to Fat FIRE—much faster than the initial climb.
+      </p>
+      <p>
+        All values above use the <strong>Fisher Real Return Equation</strong> so every target and portfolio balance stays grounded in today's purchasing power.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What are typical spending benchmarks for Lean, Regular, and Fat FIRE?</summary>
+          <p>Benchmarks depend heavily on location and household size. In the U.S., Lean FIRE is commonly modeled around $25k–$40k/year, Regular FIRE around $50k–$80k/year, and Fat FIRE at $100k–$200k+/year.</p>
+        </details>
+        <details>
+          <summary>What if I reach Lean FIRE and switch to part-time work instead of grinding for Fat FIRE?</summary>
+          <p>That hybrid approach is known as semi-retirement. You can model how part-time income accelerates your timeline in our <a href="/barista-fire/" style="color:var(--accent);">Barista FIRE Calculator</a> or test stopping contributions altogether in our <a href="/coast-fire/" style="color:var(--accent);">Coast FIRE Calculator</a>.</p>
+        </details>
+        <details>
+          <summary>How does a market crash early in retirement affect Lean vs. Fat FIRE?</summary>
+          <p>Lean FIRE leaves less room to cut discretionary spending during a downturn, making it more sensitive to early bear markets. Test this directly in our <a href="/sequence-of-returns/" style="color:var(--accent);">Sequence of Returns Risk Simulator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      swr: document.getElementById("swr"),
+      leanExp: document.getElementById("leanExp"),
+      regExp: document.getElementById("regExp"),
+      fatExp: document.getElementById("fatExp"),
+      portfolio: document.getElementById("portfolio"),
+      monthly: document.getElementById("monthly"),
+      returnRate: document.getElementById("returnRate"),
+      inflation: document.getElementById("inflation"),
+      heroDiff: document.getElementById("hero-diff"),
+      heroSub: document.getElementById("hero-sub"),
+      leanTime: document.getElementById("lean-time"),
+      leanMeta: document.getElementById("lean-meta"),
+      regTime: document.getElementById("reg-time"),
+      regMeta: document.getElementById("reg-meta"),
+      fatTime: document.getElementById("fat-time"),
+      fatMeta: document.getElementById("fat-meta"),
+      tbody: document.getElementById("schedule-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      return sym + val.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function fmtYM(m) {
+      if (m < 0) return "Never";
+      if (m === 0) return "Reached!";
+      if (m >= 1200) return "100+ yrs";
+      const y = Math.floor(m / 12);
+      const rem = m % 12;
+      if (y === 0) return `${rem}m`;
+      if (rem === 0) return `${y}y`;
+      return `${y}y ${rem}m`;
+    }
+
+    function monthsTo(P, PMT, rM, target) {
+      if (P >= target) return 0;
+      if (PMT === 0 && rM <= 0) return -1;
+      let bal = P;
+      for (let m = 1; m <= 1200; m++) {
+        bal = bal * (1 + rM) + PMT;
+        if (bal >= target) return m;
+      }
+      return 1200;
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const swr = Math.max(0.5, Math.min(20, parseFloat(els.swr.value) || 4)) / 100;
+      const leanE = Math.max(0, parseFloat(els.leanExp.value) || 0);
+      const regE = Math.max(0, parseFloat(els.regExp.value) || 0);
+      const fatE = Math.max(0, parseFloat(els.fatExp.value) || 0);
+      const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
+      const PMT = Math.max(0, parseFloat(els.monthly.value) || 0);
+      const rNom = (parseFloat(els.returnRate.value) || 0) / 100;
+      const inf = (parseFloat(els.inflation.value) || 0) / 100;
+
+      const rRealA = ((1 + rNom) / (1 + inf)) - 1;
+      const rRealM = Math.pow(1 + rRealA, 1 / 12) - 1;
+
+      const tLean = leanE / swr;
+      const tReg = regE / swr;
+      const tFat = fatE / swr;
+
+      const mLean = monthsTo(P, PMT, rRealM, tLean);
+      const mReg = monthsTo(P, PMT, rRealM, tReg);
+      const mFat = monthsTo(P, PMT, rRealM, tFat);
+
+      els.leanTime.textContent = fmtYM(mLean);
+      els.leanMeta.innerHTML = `Target: <strong>${fmt(tLean, sym)}</strong><br>${fmt(leanE / 12, sym)}/mo income`;
+
+      els.regTime.textContent = fmtYM(mReg);
+      els.regMeta.innerHTML = `Target: <strong>${fmt(tReg, sym)}</strong><br>${fmt(regE / 12, sym)}/mo income`;
+
+      els.fatTime.textContent = fmtYM(mFat);
+      els.fatMeta.innerHTML = `Target: <strong>${fmt(tFat, sym)}</strong><br>${fmt(fatE / 12, sym)}/mo income`;
+
+      if (mLean >= 0 && mFat >= 0 && mFat < 1200) {
+        const diff = Math.max(0, mFat - mLean);
+        els.heroDiff.textContent = diff === 0 ? "Same Timeline" : `+${fmtYM(diff)} for Fat FIRE`;
+        els.heroSub.textContent = `Upgrading from ${fmt(leanE, sym)}/yr to ${fmt(fatE, sym)}/yr requires ${fmt(Math.max(0, tFat - tLean), sym)} more capital.`;
+      } else {
+        els.heroDiff.textContent = "Adjust Inputs";
+        els.heroSub.textContent = "Increase monthly investment or expected return above inflation.";
+      }
+
+      const maxSim = Math.min(600, Math.max(120, mFat > 0 && mFat < 1200 ? mFat : 360));
+      let bal = P;
+      let rows = "";
+      for (let m = 1; m <= maxSim; m++) {
+        bal = bal * (1 + rRealM) + PMT;
+        if (m % 12 === 0 || m === mFat) {
+          const pL = tLean > 0 ? Math.min(100, (bal / tLean) * 100) : 100;
+          const pR = tReg > 0 ? Math.min(100, (bal / tReg) * 100) : 100;
+          const pF = tFat > 0 ? Math.min(100, (bal / tFat) * 100) : 100;
+          rows += `<tr>
+            <td>Year ${(m / 12).toFixed(m % 12 === 0 ? 0 : 1)}</td>
+            <td>${fmt(bal, sym)}</td>
+            <td style="color:${pL >= 100 ? 'var(--accent-2)' : 'var(--text)'}">${pL.toFixed(0)}%</td>
+            <td style="color:${pR >= 100 ? 'var(--accent)' : 'var(--text)'}">${pR.toFixed(0)}%</td>
+            <td style="color:${pF >= 100 ? 'var(--warn)' : 'var(--text)'}">${pF.toFixed(0)}%</td>
+          </tr>`;
+          if (mFat > 0 && m >= mFat) break;
+        }
+      }
+      els.tbody.innerHTML = rows;
+    }
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
