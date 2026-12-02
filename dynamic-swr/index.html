@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variable Safe Withdrawal Rate (Dynamic SWR) Calculator — Guardrails Simulator</title>
+  <meta name="description" content="Compare a fixed inflation-adjusted withdrawal rate against a dynamic guardrails (Guyton-Klinger) strategy across bear markets and volatile cycles." />
+  <meta property="og:title" content="Dynamic SWR & Guardrails Calculator — FinMath Tools" />
+  <meta property="og:description" content="Simulate how flexible spending guardrails protect your retirement portfolio compared to the rigid 4% rule." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/dynamic-swr/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Variable Safe Withdrawal Rate (Dynamic SWR) Calculator",
+    "url": "https://gazozzy.github.io/dynamic-swr/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Simulate dynamic retirement withdrawal guardrails vs. fixed inflation-adjusted withdrawals under different market crash scenarios."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a Dynamic Safe Withdrawal Rate (Guardrails Strategy)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instead of rigidly withdrawing the same inflation-adjusted dollar amount every year regardless of market conditions, a guardrails strategy sets upper and lower withdrawal-rate thresholds. If a market drop pushes your current withdrawal rate above the upper guardrail, you temporarily cut spending (for example by 10%). If a bull market drops your withdrawal rate below the lower guardrail, you give yourself a raise."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can dynamic withdrawal strategies start with a higher initial rate than 4%?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The traditional 4% rule must survive the worst historical bear markets without ever cutting a single dollar of spending. By agreeing to trim discretionary spending by 10% during severe downturns, retirees drastically reduce portfolio depletion risk and can often start at 4.5% to 5.0% safely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the main trade-off of Variable SWR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Income variability. You trade guaranteed flat annual spending for higher portfolio survival and potentially higher lifetime spending during bull markets. It works best when a portion of your retirement budget is flexible (travel, dining, hobbies)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.85rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 540px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .compare-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .compare-box strong { color: var(--text); }
+    .table-wrap { max-height: 270px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
+    .badge-cut { background: rgba(244, 63, 94, 0.2); color: var(--danger); }
+    .badge-raise { background: rgba(34, 197, 94, 0.2); color: var(--accent-2); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Variable Safe Withdrawal Rate (Dynamic SWR) Simulator</h1>
+      <p>Test how flexible Guyton-Klinger spending guardrails protect your retirement portfolio compared to a rigid inflation-adjusted rule.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="portfolio">Starting Portfolio</label>
+            <input type="number" id="portfolio" value="1000000" min="1000" step="25000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="initSwr">Initial Withdrawal Rate (%)</label>
+            <input type="number" id="initSwr" value="5.0" min="1" max="12" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="years">Retirement Horizon (Years)</label>
+            <input type="number" id="years" value="30" min="10" max="50" step="1" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="inflation">Annual Inflation (%)</label>
+            <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label for="normalRet">Normal Year Return (%)</label>
+            <input type="number" id="normalRet" value="8.5" min="-5" max="20" step="0.5" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Guardrails &amp; Market Stress Scenario</div>
+
+        <div class="form-group">
+          <label for="scenario">Market Return Scenario</label>
+          <select id="scenario">
+            <option value="early_bear">Early Bear Market (-28%, -14%, then normal)</option>
+            <option value="volatile">Volatile Boom &amp; Bust Cycles</option>
+            <option value="flat_decade">Lost First Decade (Low/Negative Yrs 1–8)</option>
+            <option value="steady">Steady Average Market</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="band">Guardrail Band (±% of SWR)</label>
+            <input type="number" id="band" value="20" min="5" max="50" step="5" />
+          </div>
+          <div class="form-group">
+            <label for="adj">Spending Cut / Raise (%)</label>
+            <input type="number" id="adj" value="10" min="2" max="30" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Dynamic Guardrails Ending Balance</div>
+          <div class="value" id="hero-dyn">$0</div>
+          <div class="sub" id="hero-sub">Fixed SWR Ending Balance: $0</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Year-1 Withdrawal</div>
+            <div class="s-val" id="stat-y1">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Lowest Dynamic Pay</div>
+            <div class="s-val" id="stat-min">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Dynamic Total Spent</div>
+            <div class="s-val" id="stat-spent">$0</div>
+          </div>
+        </div>
+
+        <div class="compare-box" id="compare-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Yr</th>
+                <th>Ret %</th>
+                <th>Fixed Draw</th>
+                <th>Fixed Bal</th>
+                <th>Dynamic Draw</th>
+                <th>Dynamic Bal</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>How Guardrails (Guyton-Klinger) Rules Work</h2>
+      <p>
+        With a <strong>±20% guardrail band</strong> and a <strong>10% adjustment</strong> on a 5.0% initial withdrawal rate, your upper trigger is 6.0% and your lower trigger is 4.0%.
+      </p>
+      <p>
+        Each year, if a market drop pushes your current withdrawal rate above 6.0%, you trim that year's spending by 10% to preserve capital. Conversely, if strong returns push your withdrawal rate below 4.0%, you reward yourself with a 10% spending raise.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>When does Dynamic SWR outperform the fixed 4% rule most?</summary>
+          <p>During severe early bear markets or prolonged flat decades. Select "Early Bear Market" or "Lost First Decade" above to watch how small 10% temporary cuts prevent total portfolio depletion while the fixed strategy runs out of money.</p>
+        </details>
+        <details>
+          <summary>How does this relate to Sequence of Returns Risk?</summary>
+          <p>Dynamic guardrails are one of the strongest mathematical defenses against early crashes. To see the pure impact of return ordering on a fixed rule, test our <a href="/sequence-of-returns/" style="color:var(--accent);">Sequence of Returns Risk Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>What if I need to know my base FIRE number first?</summary>
+          <p>Calculate your baseline portfolio target in our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a>, then come back here to test whether a flexible 4.5%–5.0% starting rate fits your risk tolerance.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      portfolio: document.getElementById("portfolio"),
+      initSwr: document.getElementById("initSwr"),
+      years: document.getElementById("years"),
+      inflation: document.getElementById("inflation"),
+      normalRet: document.getElementById("normalRet"),
+      scenario: document.getElementById("scenario"),
+      band: document.getElementById("band"),
+      adj: document.getElementById("adj"),
+      heroDyn: document.getElementById("hero-dyn"),
+      heroSub: document.getElementById("hero-sub"),
+      statY1: document.getElementById("stat-y1"),
+      statMin: document.getElementById("stat-min"),
+      statSpent: document.getElementById("stat-spent"),
+      compareBox: document.getElementById("compare-box"),
+      tbody: document.getElementById("schedule-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      return sym + Math.max(0, val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function getReturns(scenario, years, norm) {
+      const arr = [];
+      for (let i = 0; i < years; i++) {
+        if (scenario === "early_bear") {
+          if (i === 0) arr.push(-0.28);
+          else if (i === 1) arr.push(-0.14);
+          else if (i === 2) arr.push(0.05);
+          else arr.push(norm);
+        } else if (scenario === "flat_decade") {
+          const pattern = [-0.15, 0.04, -0.08, 0.03, -0.10, 0.06, 0.02, -0.04];
+          arr.push(i < pattern.length ? pattern[i] : norm);
+        } else if (scenario === "volatile") {
+          const cycle = [-0.20, 0.18, 0.14, -0.12, 0.22, 0.06];
+          arr.push(cycle[i % cycle.length]);
+        } else {
+          arr.push(norm);
+        }
+      }
+      return arr;
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
+      const initSwr = Math.max(0.5, Math.min(15, parseFloat(els.initSwr.value) || 5)) / 100;
+      const Y = Math.max(5, Math.min(50, parseInt(els.years.value, 10) || 30));
+      const inf = (parseFloat(els.inflation.value) || 0) / 100;
+      const norm = (parseFloat(els.normalRet.value) || 0) / 100;
+      const band = Math.max(5, Math.min(50, parseFloat(els.band.value) || 20)) / 100;
+      const adj = Math.max(1, Math.min(40, parseFloat(els.adj.value) || 10)) / 100;
+      const returns = getReturns(els.scenario.value, Y, norm);
+
+      const upperTrigger = initSwr * (1 + band);
+      const lowerTrigger = initSwr * (1 - band);
+
+      let balFix = P;
+      let balDyn = P;
+      let wFix = P * initSwr;
+      let wDyn = P * initSwr;
+
+      let fixDepleted = -1;
+      let dynDepleted = -1;
+      let minDynW = wDyn;
+      let totalDynSpent = 0;
+      let totalFixSpent = 0;
+      let cuts = 0;
+      let raises = 0;
+      let rowsHtml = "";
+
+      for (let y = 1; y <= Y; y++) {
+        const r = returns[y - 1];
+        let badge = "";
+
+        if (y > 1) {
+          wFix = wFix * (1 + inf);
+          wDyn = wDyn * (1 + inf);
+
+          if (balDyn > 0) {
+            const currWr = wDyn / balDyn;
+            if (currWr > upperTrigger) {
+              wDyn = wDyn * (1 - adj);
+              cuts++;
+              badge = `<span class="badge badge-cut">-${(adj * 100).toFixed(0)}%</span>`;
+            } else if (currWr < lowerTrigger) {
+              wDyn = wDyn * (1 + adj);
+              raises++;
+              badge = `<span class="badge badge-raise">+${(adj * 100).toFixed(0)}%</span>`;
+            }
+          }
+        }
+
+        // Fixed execution
+        let actualFixW = 0;
+        if (balFix > 0) {
+          actualFixW = Math.min(balFix, wFix);
+          totalFixSpent += actualFixW;
+          balFix = (balFix - actualFixW) * (1 + r);
+          if (balFix <= 0.01) {
+            balFix = 0;
+            if (fixDepleted === -1) fixDepleted = y;
+          }
+        }
+
+        // Dynamic execution
+        let actualDynW = 0;
+        if (balDyn > 0) {
+          actualDynW = Math.min(balDyn, wDyn);
+          totalDynSpent += actualDynW;
+          if (actualDynW < minDynW) minDynW = actualDynW;
+          balDyn = (balDyn - actualDynW) * (1 + r);
+          if (balDyn <= 0.01) {
+            balDyn = 0;
+            if (dynDepleted === -1) dynDepleted = y;
+          }
+        }
+
+        rowsHtml += `<tr>
+          <td>${y}</td>
+          <td style="color:${r < 0 ? 'var(--danger)' : 'var(--accent-2)'}">${(r * 100).toFixed(1)}%</td>
+          <td>${fmt(actualFixW, sym)}</td>
+          <td style="color:${balFix === 0 ? 'var(--danger)' : 'var(--muted)'}">${fmt(balFix, sym)}</td>
+          <td>${fmt(actualDynW, sym)}${badge}</td>
+          <td style="color:${balDyn === 0 ? 'var(--danger)' : 'var(--text)'}">${fmt(balDyn, sym)}</td>
+        </tr>`;
+      }
+
+      els.statY1.textContent = fmt(P * initSwr, sym);
+      els.statMin.textContent = fmt(minDynW, sym);
+      els.statSpent.textContent = fmt(totalDynSpent, sym);
+
+      if (dynDepleted !== -1) {
+        els.heroDyn.style.color = "var(--danger)";
+        els.heroDyn.textContent = `Depleted Yr ${dynDepleted}`;
+      } else {
+        els.heroDyn.style.color = "var(--accent-2)";
+        els.heroDyn.textContent = fmt(balDyn, sym);
+      }
+
+      const fixStr = fixDepleted !== -1 ? `Depleted in Year ${fixDepleted}` : fmt(balFix, sym);
+      els.heroSub.textContent = `Fixed ${(initSwr * 100).toFixed(1)}% Rule Ending Balance: ${fixStr}`;
+
+      els.compareBox.innerHTML = `<strong>Guardrails Triggered:</strong> <strong>${cuts}</strong> spending cut(s) and <strong>${raises}</strong> raise(s) over ${Y} years (Upper trigger: ${(upperTrigger * 100).toFixed(2)}%, Lower trigger: ${(lowerTrigger * 100).toFixed(2)}%). Fixed total spent: <strong>${fmt(totalFixSpent, sym)}</strong>.`;
+
+      els.tbody.innerHTML = rowsHtml;
+    }
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
