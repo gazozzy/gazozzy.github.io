@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FinMath Tools — Free Financial &amp; Mathematical Calculators</title>
-  <meta name="description" content="Fast, clutter-free financial calculators built on exact math. Simulate compound growth, loan payoff interest savings, and FIRE early retirement timelines." />
+  <meta name="description" content="Fast, clutter-free financial calculators built on exact math. Simulate FIRE retirement, dividend snowball, ETF fees, loan payoff, and risk management directly in your browser." />
   <meta property="og:title" content="FinMath Tools — Financial & Mathematical Calculators" />
-  <meta property="og:description" content="Free, zero-bloat calculators for compound growth, accelerated loan payoff, and financial independence." />
+  <meta property="og:description" content="Free, zero-bloat calculators for FIRE retirement, investing strategies, debt payoff, and income math." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gazozzy.github.io/" />
 
@@ -17,7 +17,7 @@
     "@type": "WebSite",
     "name": "FinMath Tools",
     "url": "https://gazozzy.github.io/",
-    "description": "Free, mathematically rigorous financial calculators for savings, debt payoff, and retirement planning."
+    "description": "Free, mathematically rigorous financial calculators for FIRE planning, investing, debt payoff, and personal finance."
   }
   </script>
 
@@ -40,16 +40,13 @@
       line-height: 1.6;
       padding: 20px 16px 48px;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1020px; margin: 0 auto; }
     .topnav {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
@@ -71,45 +68,117 @@
       border: 1px solid transparent;
       transition: all 0.15s ease;
     }
-    .topnav a.nav-link:hover {
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    .hero { margin-bottom: 24px; }
+    .hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 700px; }
+
+    /* Portal Controls: Search + Category Tabs */
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
       color: var(--text);
-      border-color: var(--border);
+      padding: 11px 40px 11px 14px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      transition: border-color 0.15s ease;
     }
-    .hero {
-      margin-bottom: 32px;
-    }
-    .hero h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-    .hero p {
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .search-input::placeholder { color: var(--muted); }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
       color: var(--muted);
-      font-size: 1rem;
-      max-width: 680px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
     }
+    .clear-btn:hover { color: var(--text); }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .filter-btn .count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--text);
+    }
+    .filter-btn.active .count {
+      background: rgba(15, 23, 42, 0.18);
+      color: #0f172a;
+    }
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    /* Tools Grid */
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 36px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
     }
     .tool-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .tool-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
+    .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tool-card.hidden { display: none; }
     .tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -117,24 +186,48 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
-    .tool-card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      color: var(--text);
+    .tool-card h2 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); line-height: 1.3; }
+    .tool-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
+    .cta { font-size: 0.86rem; font-weight: 600; color: var(--accent-2); }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      margin-bottom: 34px;
     }
-    .tool-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-      flex-grow: 1;
-    }
-    .cta {
+    .empty-state h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--text); }
+    .empty-state p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
       font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent-2);
+      cursor: pointer;
     }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hidden { display: none !important; }
+
     .about-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -142,18 +235,9 @@
       padding: 22px;
       margin-bottom: 24px;
     }
-    .about-box h2 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-    .about-box p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
-    .about-box p:last-child {
-      margin-bottom: 0;
-    }
+    .about-box h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    .about-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+    .about-box p:last-child { margin-bottom: 0; }
     footer {
       margin-top: 32px;
       padding-top: 18px;
@@ -165,10 +249,7 @@
       color: var(--muted);
       font-size: 0.82rem;
     }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
   </style>
 </head>
 <body>
@@ -182,129 +263,168 @@
 
     <header class="hero">
       <h1>Exact Financial &amp; Mathematical Simulators</h1>
-      <p>Fast, transparent calculators built without bloat. Model inflation-adjusted compound growth, accelerated debt payoff, and financial independence directly in your browser.</p>
+      <p>Fast, transparent calculators built without bloat. Filter by category or search instantly to model FIRE retirement, investing strategies, debt payoff, and income math.</p>
     </header>
 
-    <main class="tools-grid">
-      <a href="https://gazozzy.github.io/compound-calculator/" class="tool-card">
-        <span class="tag">Savings &amp; Investing</span>
-        <h2>Compound Growth &amp; Goal Simulator</h2>
-        <p>Project future portfolio value, calculate exact months to hit a savings target, or find required monthly deposits—with real purchasing power adjusted for inflation.</p>
-        <span class="cta">Open Calculator &rarr;</span>
-      </a>
+    <section class="controls" aria-label="Filter and search calculators">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="tool-search"
+          class="search-input"
+          placeholder="Search calculators (e.g., FIRE, dividend, ETF fees, 401k, loan, crypto)..."
+          aria-label="Search financial calculators"
+          autocomplete="off"
+        />
+        <button type="button" id="clear-search" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="Calculator categories">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Tools <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="fire" role="tab" aria-selected="false">FIRE &amp; Retirement <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="investing" role="tab" aria-selected="false">Investing &amp; Portfolio <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="debt" role="tab" aria-selected="false">Debt &amp; Real Estate <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="income" role="tab" aria-selected="false">Income &amp; Career <span class="count">0</span></button>
+        <button type="button" class="filter-btn" data-filter="budget" role="tab" aria-selected="false">Budgeting &amp; Habits <span class="count">0</span></button>
+      </div>
+    </section>
 
-      <a href="https://gazozzy.github.io/loan-payoff-calculator/" class="tool-card">
-        <span class="tag">Debt &amp; Amortization</span>
-        <h2>Loan &amp; Debt Payoff Simulator</h2>
-        <p>Calculate monthly loan payments and see how much total interest and time you save by adding extra monthly payments or a one-time lump sum.</p>
-        <span class="cta">Open Calculator &rarr;</span>
-      </a>
+    <div class="results-meta">
+      <span id="results-count">Showing all calculators</span>
+    </div>
 
-      <a href="https://gazozzy.github.io/fire-calculator/" class="tool-card">
+    <main class="tools-grid" id="tools-grid">
+      <!-- FIRE & RETIREMENT -->
+      <a href="/fire-calculator/" class="tool-card" data-category="fire" data-keywords="4% rule trinity financial independence swr retire early">
         <span class="tag">Early Retirement</span>
         <h2>FIRE &amp; Safe Withdrawal Simulator</h2>
         <p>Find your exact Financial Independence number using the 4% rule (or any custom SWR) and simulate your retirement timeline in real, inflation-adjusted terms.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
-      
-      <a href="https://gazozzy.github.io/salary-calculator/" class="tool-card">
-        <span class="tag">Income &amp; Budgeting</span>
-        <h2>Salary, Wage &amp; Savings Rate</h2>
-        <p>Convert between hourly, monthly, and annual pay after taxes and calculate your exact monthly net savings rate.</p>
-        <span class="cta">Open Calculator &rarr;</span>
-      </a>
 
-      <a href="https://gazozzy.github.io/credit-card-calculator/" class="tool-card">
-        <span class="tag">High-Interest Debt</span>
-        <h2>Credit Card Payoff Simulator</h2>
-        <p>See exact months to eliminate credit card debt and how much interest you save by escaping the minimum payment trap.</p>
-        <span class="cta">Open Calculator &rarr;</span>
-      </a>
-      
-      <a href="/coast-fire/" class="tool-card">
+      <a href="/coast-fire/" class="tool-card" data-category="fire" data-keywords="stop saving compounding retirement age">
         <span class="tag">Early Retirement</span>
         <h2>Coast FIRE Calculator</h2>
         <p>Find the exact portfolio needed today so compound growth alone funds your retirement with zero future contributions.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/barista-fire/" class="tool-card">
+      <a href="/barista-fire/" class="tool-card" data-category="fire" data-keywords="part time semi retirement work gap">
         <span class="tag">Semi-Retirement</span>
         <h2>Barista FIRE Calculator</h2>
         <p>Calculate how many years earlier you can leave full-time work by pairing part-time income with a smaller portfolio.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
-      
-      <a href="/lean-vs-fat-fire/" class="tool-card">
+
+      <a href="/lean-vs-fat-fire/" class="tool-card" data-category="fire" data-keywords="minimalist luxury regular spending tiers lifestyle">
         <span class="tag">Early Retirement</span>
         <h2>Lean FIRE vs. Fat FIRE</h2>
         <p>Compare portfolio targets and extra years of work across minimalist, regular, and luxury retirement lifestyles.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/sequence-of-returns/" class="tool-card">
+      <a href="/sequence-of-returns/" class="tool-card" data-category="fire" data-keywords="sorr crash bear market cagr withdrawal risk">
         <span class="tag">Retirement Risk</span>
         <h2>Sequence of Returns (SORR)</h2>
         <p>Stress-test your portfolio against an early retirement market crash vs. the exact same returns in reverse order.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
-      
-      <a href="/dynamic-swr/" class="tool-card">
+
+      <a href="/dynamic-swr/" class="tool-card" data-category="fire" data-keywords="variable withdrawal guyton klinger guardrails flexible spending">
         <span class="tag">Withdrawal Strategy</span>
         <h2>Dynamic SWR (Guardrails)</h2>
         <p>Compare flexible Guyton-Klinger spending guardrails against the fixed 4% rule during bear markets and volatile cycles.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/rule-of-55/" class="tool-card">
+      <a href="/rule-of-55/" class="tool-card" data-category="fire" data-keywords="401k 403b irs 10% early withdrawal penalty tax age 55">
         <span class="tag">401(k) &amp; Tax Rules</span>
         <h2>Rule of 55 Penalty Calculator</h2>
         <p>Check Rule of 55 eligibility and calculate income taxes, the 10% IRS early withdrawal penalty, and lost compounding.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
-      
-      <a href="/dividend-drip/" class="tool-card">
+
+      <!-- INVESTING & PORTFOLIO -->
+      <a href="/compound-calculator/" class="tool-card" data-category="investing" data-keywords="interest savings inflation real purchasing power goal future value">
+        <span class="tag">Savings &amp; Investing</span>
+        <h2>Compound Growth &amp; Goal Simulator</h2>
+        <p>Project future portfolio value, calculate exact months to hit a savings target, or find required monthly deposits—with real purchasing power adjusted for inflation.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
+
+      <a href="/dividend-drip/" class="tool-card" data-category="investing" data-keywords="passive income quarterly reinvestment snowball stocks etf">
         <span class="tag">Dividend Investing</span>
         <h2>Dividend Snowball (DRIP)</h2>
         <p>Simulate quarterly dividend reinvestment, annual dividend growth, and yield on cost vs. taking payouts in cash.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/lump-sum-vs-dca/" class="tool-card">
+      <a href="/lump-sum-vs-dca/" class="tool-card" data-category="investing" data-keywords="dollar cost averaging windfall cash drag hysa timing">
         <span class="tag">Investing Strategy</span>
         <h2>Lump Sum vs. DCA Comparator</h2>
         <p>Compare investing cash all at once vs. dollar-cost averaging across steady, crashing, and booming market paths.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
-      
-      <a href="/etf-fee-drag/" class="tool-card">
+
+      <a href="/etf-fee-drag/" class="tool-card" data-category="investing" data-keywords="mutual fund expense ratio management aum advisor cost">
         <span class="tag">Investing Fees</span>
         <h2>ETF Expense Ratio Fee Drag</h2>
         <p>Compare low-cost index ETFs vs. high-fee mutual funds to see direct fees paid and decades of lost compounding.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/yield-on-cost/" class="tool-card">
+      <a href="/yield-on-cost/" class="tool-card" data-category="investing" data-keywords="yoc dividend growth cost basis payback income">
         <span class="tag">Dividend Investing</span>
         <h2>Dividend Yield on Cost (YoC)</h2>
         <p>Measure your true dividend yield on original cost basis and project future YoC growth and cumulative cost payback.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
-      
-      <a href="/portfolio-rebalancing/" class="tool-card">
+
+      <a href="/portfolio-rebalancing/" class="tool-card" data-category="investing" data-keywords="asset allocation buy sell cash only tax efficient drift">
         <span class="tag">Portfolio Strategy</span>
         <h2>Portfolio Rebalancing</h2>
         <p>Calculate exact buy and sell trades to restore target asset weights, including a tax-efficient cash-only mode.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/position-size-calculator/" class="tool-card">
+      <a href="/position-size-calculator/" class="tool-card" data-category="investing" data-keywords="crypto bitcoin stocks stop loss leverage risk reward trade">
         <span class="tag">Risk Management</span>
         <h2>Position Size &amp; Risk</h2>
         <p>Calculate exact trade size, unit quantity, and risk-to-reward ratio for crypto and volatile assets.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
+
+      <!-- DEBT & REAL ESTATE -->
+      <a href="/loan-payoff-calculator/" class="tool-card" data-category="debt" data-keywords="mortgage auto personal amortization extra payment interest saved">
+        <span class="tag">Debt &amp; Amortization</span>
+        <h2>Loan &amp; Debt Payoff Simulator</h2>
+        <p>Calculate monthly loan payments and see how much total interest and time you save by adding extra monthly payments or a one-time lump sum.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
+
+      <a href="/credit-card-calculator/" class="tool-card" data-category="debt" data-keywords="apr minimum payment trap revolving debt interest">
+        <span class="tag">High-Interest Debt</span>
+        <h2>Credit Card Payoff Simulator</h2>
+        <p>See exact months to eliminate credit card debt and how much interest you save by escaping the minimum payment trap.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
+
+      <!-- INCOME & CAREER -->
+      <a href="/salary-calculator/" class="tool-card" data-category="income" data-keywords="hourly wage gross net take home tax savings rate pay">
+        <span class="tag">Income &amp; Budgeting</span>
+        <h2>Salary, Wage &amp; Savings Rate</h2>
+        <p>Convert between hourly, monthly, and annual pay after taxes and calculate your exact monthly net savings rate.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
     </main>
+
+    <section class="empty-state hidden" id="empty-state" aria-live="polite">
+      <h3>No matching calculators found</h3>
+      <p id="empty-msg">Try a different keyword or reset your active filters.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn-secondary hidden" id="show-all-cat">Search in All Tools</button>
+        <button type="button" class="btn-primary" id="reset-filters">Reset filters</button>
+      </div>
+    </section>
 
     <section class="about-box">
       <h2>About FinMath Tools</h2>
@@ -312,16 +432,123 @@
       <p><strong>Educational Disclaimer:</strong> All simulators are provided strictly for mathematical modeling and educational planning. Results are estimates based on user-entered assumptions and do not constitute financial, tax, or investment advice.</p>
     </section>
 
-    <!-- ALT BİLGİ (footer) -->
     <footer>
       <span>&copy; 2026 FinMath Tools</span>
       <div>
-        <a href="/about.html" style="margin-left:12px;">About</a>
-        <a href="/contact.html" style="margin-left:12px;">Contact</a>
-        <a href="/privacy.html" style="margin-left:12px;">Privacy Policy</a>
-        <a href="/terms.html" style="margin-left:12px;">Terms of Service</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
       </div>
     </footer>
   </div>
+
+  <script>
+    const searchInput = document.getElementById("tool-search");
+    const clearBtn = document.getElementById("clear-search");
+    const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+    const cards = Array.from(document.querySelectorAll(".tool-card"));
+    const resultsCount = document.getElementById("results-count");
+    const emptyState = document.getElementById("empty-state");
+    const emptyMsg = document.getElementById("empty-msg");
+    const resetBtn = document.getElementById("reset-filters");
+    const showAllCatBtn = document.getElementById("show-all-cat");
+
+    let activeCategory = "all";
+
+    // Precompute searchable text per card & populate dynamic category counts
+    const counts = { all: cards.length };
+    cards.forEach(card => {
+      const cat = card.dataset.category || "other";
+      counts[cat] = (counts[cat] || 0) + 1;
+      card._searchText = (
+        card.textContent + " " + (card.dataset.keywords || "")
+      ).toLowerCase();
+    });
+
+    filterBtns.forEach(btn => {
+      const cat = btn.dataset.filter;
+      const c = counts[cat] || 0;
+      const badge = btn.querySelector(".count");
+      if (badge) badge.textContent = c;
+      if (cat !== "all" && c === 0) {
+        btn.classList.add("hidden");
+      }
+    });
+
+    function setActiveCategory(cat) {
+      activeCategory = cat;
+      filterBtns.forEach(btn => {
+        const isActive = btn.dataset.filter === cat;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const rawQuery = searchInput.value.trim();
+      const tokens = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+
+      clearBtn.classList.toggle("hidden", rawQuery.length === 0);
+
+      let visibleCount = 0;
+      let globalSearchMatches = 0;
+
+      cards.forEach(card => {
+        const matchesText = tokens.length === 0 || tokens.every(t => card._searchText.includes(t));
+        if (matchesText) globalSearchMatches++;
+
+        const matchesCat = activeCategory === "all" || card.dataset.category === activeCategory;
+        const show = matchesText && matchesCat;
+
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      const total = cards.length;
+      if (activeCategory === "all" && tokens.length === 0) {
+        resultsCount.textContent = `Showing all ${total} calculators`;
+      } else {
+        resultsCount.textContent = `Showing ${visibleCount} of ${total} calculators`;
+      }
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove("hidden");
+        if (activeCategory !== "all" && globalSearchMatches > 0) {
+          emptyMsg.textContent = `No calculators match "${rawQuery}" in this category, but ${globalSearchMatches} match${globalSearchMatches > 1 ? "es" : ""} exist across All Tools.`;
+          showAllCatBtn.classList.remove("hidden");
+        } else {
+          emptyMsg.textContent = rawQuery
+            ? `No calculators match "${rawQuery}". Try another keyword or reset filters.`
+            : "No calculators found in this category.";
+          showAllCatBtn.classList.add("hidden");
+        }
+      } else {
+        emptyState.classList.add("hidden");
+      }
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => setActiveCategory(btn.dataset.filter));
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+
+    showAllCatBtn.addEventListener("click", () => setActiveCategory("all"));
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      setActiveCategory("all");
+    });
+
+    applyFilters();
+  </script>
 </body>
 </html>
