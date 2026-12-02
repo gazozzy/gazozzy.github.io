@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto &amp; Stock Position Size &amp; Risk Calculator — FinMath Tools</title>
+  <meta name="description" content="Calculate exact position size, coin or share quantity, stop-loss distance, trading fees, and risk-to-reward ratio for crypto, stocks, and high-volatility assets." />
+  <meta property="og:title" content="Position Size & Risk Calculator — FinMath Tools" />
+  <meta property="og:description" content="Size every trade by exact account risk percentage so no single stop-loss ever blows up your portfolio." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/position-size-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Crypto & High-Volatility Position Size & Risk Calculator",
+    "url": "https://gazozzy.github.io/position-size-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Calculate optimal trade position size, unit quantity, implied leverage, and risk-to-reward ratio based on account size, risk percentage, entry price, and stop-loss."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is Position Size calculated from Account Risk %?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "First multiply your Account Balance by your Risk % to get your Maximum Dollar Risk. Then divide that dollar risk by the distance between your Entry Price and Stop-Loss Price (plus trading fees) to find the exact number of shares or coins to buy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 1% to 2% Risk Rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Professional risk managers typically risk no more than 1% to 2% of total trading equity on any single position. Risking 1% per trade requires nearly 70 consecutive losing trades to cut your account in half—giving you statistical room to survive losing streaks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my calculated Position Value larger than my Account Balance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When your Stop-Loss is very tight (for example, 1% away from entry) and you risk 2% of your account, the math implies a position worth 200% of your account (2x leverage). If you trade spot without leverage, cap your position at 100% of account equity or widen your stop."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--warn); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent-2); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .hidden { display: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Crypto &amp; High-Volatility Position Size Calculator</h1>
+      <p>Calculate exact position size, unit quantity, and risk-to-reward ratio so a single volatile stop-out never damages your portfolio.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="account">Account Balance</label>
+            <input type="number" id="account" value="10000" min="1" step="500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="riskPct">Risk per Trade (%)</label>
+            <input type="number" id="riskPct" value="1.5" min="0.1" max="50" step="0.25" />
+          </div>
+          <div class="form-group">
+            <label for="feePct">Exchange Fee per Side (%)</label>
+            <input type="number" id="feePct" value="0.10" min="0" max="5" step="0.05" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Trade Setup (Auto-Detects Long / Short)</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="entry">Entry Price</label>
+            <input type="number" id="entry" value="100" min="0.000001" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="stop">Stop-Loss Price</label>
+            <input type="number" id="stop" value="92" min="0.000001" step="any" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="target">Take-Profit Target Price</label>
+          <input type="number" id="target" value="124" min="0.000001" step="any" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="warn-box hidden" id="warn-box"></div>
+
+        <div class="hero-result">
+          <div class="label" id="hero-label">Recommended Position Size (Long)</div>
+          <div class="value" id="hero-pos">$0</div>
+          <div class="sub" id="hero-sub">Quantity: 0 units · Max Risk: $0</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Stop Distance</div>
+            <div class="s-val" id="stat-stop">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Risk / Reward (R:R)</div>
+            <div class="s-val" id="stat-rr" style="color:var(--accent-2);">1 : 0.0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Est. Profit at Target</div>
+            <div class="s-val" id="stat-profit" style="color:var(--accent-2);">$0</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk %</th>
+                <th>Max Loss</th>
+                <th>Position Size</th>
+                <th>Units</th>
+                <th>Losses to -50%</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Why Position Sizing Beats Prediction</h2>
+      <p>
+        In volatile markets like crypto or high-beta growth stocks, a fixed dollar bet treats a 2% stop-loss the same as a 20% stop-loss—creating wildly inconsistent risk. By fixing your <strong>account risk percentage</strong> first and solving backward for position size, every trade carries the exact same controlled downside regardless of volatility.
+      </p>
+      <p>
+        The Risk Matrix table above also shows how many <strong>consecutive losing trades</strong> it takes to cut your account by 50% at each risk tier (using geometric drawdown math: <code>ln(0.5) / ln(1 − r)</code>).
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How does the calculator know if my trade is Long or Short?</summary>
+          <p>If your Stop-Loss is below your Entry Price, the simulator models a <strong>Long</strong> trade. If your Stop-Loss is above your Entry Price, it automatically switches to a <strong>Short</strong> trade.</p>
+        </details>
+        <details>
+          <summary>Are exchange entry and exit fees included in the max loss?</summary>
+          <p>Yes. The position size is slightly reduced to account for both the opening fee and the stop-loss closing fee so your actual realized loss stays right at your target risk dollar amount.</p>
+        </details>
+        <details>
+          <summary>How should high-volatility trades fit into a broader portfolio?</summary>
+          <p>Many investors cap speculative assets at 5%–10% of total net worth and keep the rest in diversified index funds. Balance your core holdings with our <a href="/portfolio-rebalancing/" style="color:var(--accent);">Portfolio Rebalancing Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      account: document.getElementById("account"),
+      riskPct: document.getElementById("riskPct"),
+      feePct: document.getElementById("feePct"),
+      entry: document.getElementById("entry"),
+      stop: document.getElementById("stop"),
+      target: document.getElementById("target"),
+      warnBox: document.getElementById("warn-box"),
+      heroLabel: document.getElementById("hero-label"),
+      heroPos: document.getElementById("hero-pos"),
+      heroSub: document.getElementById("hero-sub"),
+      statStop: document.getElementById("stat-stop"),
+      statRr: document.getElementById("stat-rr"),
+      statProfit: document.getElementById("stat-profit"),
+      tbody: document.getElementById("matrix-body")
+    };
+
+    function fmt(val, sym, dec = 0) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtUnits(u) {
+      if (!isFinite(u)) return "0";
+      if (u >= 1000) return u.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      if (u >= 1) return u.toLocaleString("en-US", { maximumFractionDigits: 4 });
+      return u.toLocaleString("en-US", { maximumFractionDigits: 6 });
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const acct = Math.max(0, parseFloat(els.account.value) || 0);
+      const riskP = Math.max(0.01, Math.min(99, parseFloat(els.riskPct.value) || 1));
+      const fee = Math.max(0, parseFloat(els.feePct.value) || 0) / 100;
+      const entry = parseFloat(els.entry.value) || 0;
+      const stop = parseFloat(els.stop.value) || 0;
+      const target = parseFloat(els.target.value) || 0;
+
+      els.warnBox.classList.add("hidden");
+
+      if (entry <= 0 || stop <= 0 || Math.abs(entry - stop) < 1e-12) {
+        els.heroPos.textContent = "Invalid Setup";
+        els.heroSub.textContent = "Entry Price and Stop-Loss Price must be positive and different.";
+        els.tbody.innerHTML = "";
+        return;
+      }
+
+      const isLong = entry > stop;
+      const dirLabel = isLong ? "Long" : "Short";
+      const stopDist = Math.abs(entry - stop);
+      const stopDistPct = (stopDist / entry) * 100;
+      const riskPerUnit = stopDist + (entry * fee) + (stop * fee);
+
+      const maxRiskAmt = acct * (riskP / 100);
+      const units = maxRiskAmt / riskPerUnit;
+      const posVal = units * entry;
+      const leverage = acct > 0 ? posVal / acct : 0;
+
+      const rawRewardPerUnit = isLong ? (target - entry) : (entry - target);
+      const netRewardPerUnit = rawRewardPerUnit - (entry * fee) - (target * fee);
+      const estProfit = units * netRewardPerUnit;
+      const rr = maxRiskAmt > 0 ? estProfit / maxRiskAmt : 0;
+
+      els.heroLabel.textContent = `Recommended Position Size (${dirLabel})`;
+      els.heroPos.textContent = fmt(posVal, sym, 0);
+      els.heroSub.textContent = `Quantity: ${fmtUnits(units)} units · Max Risk: ${fmt(maxRiskAmt, sym, 0)} (${(leverage * 100).toFixed(0)}% of account)`;
+
+      els.statStop.textContent = stopDistPct.toFixed(2) + "%";
+      els.statRr.textContent = rr > 0 ? `1 : ${rr.toFixed(2)}` : "Invalid Target";
+      els.statRr.style.color = rr >= 2 ? "var(--accent-2)" : (rr > 0 ? "var(--warn)" : "var(--danger)");
+      els.statProfit.textContent = fmt(estProfit, sym, 0);
+      els.statProfit.style.color = estProfit > 0 ? "var(--accent-2)" : "var(--danger)";
+
+      if (leverage > 1.001) {
+        els.warnBox.textContent = `Implied Leverage: ${leverage.toFixed(2)}x. Because your stop-loss (${stopDistPct.toFixed(2)}%) is tighter than your risk setting, full sizing exceeds 100% of your account balance.`;
+        els.warnBox.classList.remove("hidden");
+      }
+
+      const tiers = [0.5, 1.0, 1.5, 2.0, 3.0, 5.0];
+      els.tbody.innerHTML = tiers.map(t => {
+        const rAmt = acct * (t / 100);
+        const u = rAmt / riskPerUnit;
+        const pVal = u * entry;
+        const losses50 = Math.ceil(Math.log(0.5) / Math.log(1 - t / 100));
+        const highlight = Math.abs(t - riskP) < 0.01 ? ' style="background:rgba(56,189,248,0.08); font-weight:700;"' : "";
+        return `<tr${highlight}>
+          <td>${t.toFixed(1)}%</td>
+          <td style="color:var(--danger)">${fmt(rAmt, sym, 0)}</td>
+          <td>${fmt(pVal, sym, 0)}</td>
+          <td>${fmtUnits(u)}</td>
+          <td>${losses50} trades</td>
+        </tr>`;
+      }).join("");
+    }
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
