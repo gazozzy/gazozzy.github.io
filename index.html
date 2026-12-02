@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="3sCGxQMsgKL8AfselrK3Y4nYBHWYjf7Af1e7hR-f0sU" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinMath Tools — Free Financial &amp; Mathematical Calculators</title>
+  <meta name="description" content="Fast, clutter-free financial calculators built on exact math. Simulate compound growth, loan payoff interest savings, and FIRE early retirement timelines." />
+  <meta property="og:title" content="FinMath Tools — Financial & Mathematical Calculators" />
+  <meta property="og:description" content="Free, zero-bloat calculators for compound growth, accelerated loan payoff, and financial independence." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FinMath Tools",
+    "url": "https://gazozzy.github.io/",
+    "description": "Free, mathematically rigorous financial calculators for savings, debt payoff, and retirement planning."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      margin-right: auto;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .topnav a.nav-link {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .topnav a.nav-link:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .hero {
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 680px;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .tool-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .tool-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .tool-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .cta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+    .about-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .about-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .about-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="https://gazozzy.github.io/" class="brand">FinMath Tools</a>
+      <a href="https://gazozzy.github.io/compound-calculator/" class="nav-link">Compound Growth</a>
+      <a href="https://gazozzy.github.io/loan-payoff-calculator/" class="nav-link">Loan Payoff</a>
+      <a href="https://gazozzy.github.io/fire-calculator/" class="nav-link">FIRE Simulator</a>
+      <a href="https://gazozzy.github.io/privacy.html" class="nav-link">Privacy</a>
+    </nav>
+
+    <header class="hero">
+      <h1>Exact Financial &amp; Mathematical Simulators</h1>
+      <p>Fast, transparent calculators built without bloat. Model inflation-adjusted compound growth, accelerated debt payoff, and financial independence directly in your browser.</p>
+    </header>
+
+    <main class="tools-grid">
+      <a href="https://gazozzy.github.io/compound-calculator/" class="tool-card">
+        <span class="tag">Savings &amp; Investing</span>
+        <h2>Compound Growth &amp; Goal Simulator</h2>
+        <p>Project future portfolio value, calculate exact months to hit a savings target, or find required monthly deposits—with real purchasing power adjusted for inflation.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
+
+      <a href="https://gazozzy.github.io/loan-payoff-calculator/" class="tool-card">
+        <span class="tag">Debt &amp; Amortization</span>
+        <h2>Loan &amp; Debt Payoff Simulator</h2>
+        <p>Calculate monthly loan payments and see how much total interest and time you save by adding extra monthly payments or a one-time lump sum.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
+
+      <a href="https://gazozzy.github.io/fire-calculator/" class="tool-card">
+        <span class="tag">Early Retirement</span>
+        <h2>FIRE &amp; Safe Withdrawal Simulator</h2>
+        <p>Find your exact Financial Independence number using the 4% rule (or any custom SWR) and simulate your retirement timeline in real, inflation-adjusted terms.</p>
+        <span class="cta">Open Calculator &rarr;</span>
+      </a>
+    </main>
+
+    <section class="about-box">
+      <h2>About FinMath Tools</h2>
+      <p>FinMath Tools is an independent collection of browser-based financial and mathematical calculators designed for clarity and precision. Every calculation runs locally on your device using standard financial formulas—no account sign-ups, no spreadsheets, and no personal financial data ever leaves your browser.</p>
+      <p><strong>Educational Disclaimer:</strong> All simulators are provided strictly for mathematical modeling and educational planning. Results are estimates based on user-entered assumptions and do not constitute financial, tax, or investment advice.</p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <span><a href="https://gazozzy.github.io/privacy.html">Privacy Policy &amp; Disclaimer</a></span>
+    </footer>
+  </div>
+</body>
+</html>
