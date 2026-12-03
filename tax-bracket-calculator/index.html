@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Effective vs. Marginal Tax Rate Calculator (2026 &amp; 2027 Brackets)</title>
+  <meta name="description" content="Calculate your exact 2026 and 2027 US federal effective tax rate versus marginal tax bracket. See a dollar-by-dollar progressive bracket breakdown and headroom to the next tier." />
+  <meta property="og:title" content="Effective vs. Marginal Tax Bracket Calculator — FinMath Tools" />
+  <meta property="og:description" content="Understand how progressive federal tax brackets work with a full 2026 & 2027 dollar-by-dollar breakdown." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/tax-bracket-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Effective vs. Marginal Tax Bracket Calculator",
+    "url": "https://gazozzy.github.io/tax-bracket-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compute 2026 and 2027 US federal effective tax rate, marginal tax bracket, taxable income, and progressive tax owed per bracket."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between Marginal Tax Rate and Effective Tax Rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your marginal tax rate is the percentage charged only on the last (highest) dollar of your taxable income. Your effective tax rate is your total federal income tax divided by your gross income—the true average percentage you actually pay across all brackets combined."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can getting a raise push me into a higher tax bracket and lower my take-home pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Under progressive taxation, only the dollars earned above the new bracket threshold are taxed at the higher rate. Every dollar below that threshold continues to be taxed at the lower rates, so earning more gross wages always leaves you with more after-tax cash."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do pre-tax 401(k) or HSA contributions reduce my tax bill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pre-tax contributions reduce your taxable income from the top down—meaning every dollar you contribute saves taxes at your highest marginal tax rate rather than your lower effective rate."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 15px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.95rem; font-weight: 800; color: var(--accent); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent-2); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .active-row { background: rgba(56, 189, 248, 0.09); font-weight: 700; }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Effective vs. Marginal Tax Bracket Calculator</h1>
+      <p>See your exact 2026 or 2027 U.S. federal tax owed across every progressive bracket—and how much room remains before the next tier.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="taxYear">Tax Year (IRS Official)</label>
+            <select id="taxYear">
+              <option value="2026">2026 Tax Year</option>
+              <option value="2027">2027 Tax Year</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="status">Filing Status</label>
+            <select id="status">
+              <option value="single">Single</option>
+              <option value="mfj">Married Filing Jointly</option>
+              <option value="hoh">Head of Household</option>
+              <option value="mfs">Married Filing Separately</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="grossIncome">Gross Annual Income ($)</label>
+          <input type="number" id="grossIncome" value="95000" min="0" step="1000" />
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Pre-Tax &amp; Deductions</div>
+
+        <div class="form-group">
+          <label for="preTax">Pre-Tax 401(k) / HSA / Traditional IRA ($)</label>
+          <input type="number" id="preTax" value="6000" min="0" step="500" />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="dedMode">Deduction Type</label>
+            <select id="dedMode">
+              <option value="standard">Standard Deduction (Auto)</option>
+              <option value="itemized">Custom Itemized Deduction</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="customDed">Custom Deduction ($)</label>
+            <input type="number" id="customDed" value="16100" min="0" step="500" disabled />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="stateTax">Optional State Income Tax Rate (%)</label>
+          <input type="number" id="stateTax" value="0" min="0" max="15" step="0.5" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Effective Federal Rate vs. Marginal Bracket</div>
+          <div class="value" id="hero-rates">0.00% Eff · 0% Marg</div>
+          <div class="sub" id="hero-sub">Estimated Federal Tax: $0 · After-Tax Income: $0</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Taxable Income</div>
+            <div class="s-val" id="stat-taxable">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Total Tax Owed</div>
+            <div class="s-val" id="stat-tax" style="color:var(--warn);">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Next Bracket Room</div>
+            <div class="s-val" id="stat-room" style="color:var(--accent-2);">$0</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bracket</th>
+                <th>Taxable Range</th>
+                <th>Income Taxed</th>
+                <th>Tax Owed</th>
+              </tr>
+            </thead>
+            <tbody id="bracket-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>How Progressive Tax Brackets Actually Work</h2>
+      <p>
+        First, your pre-tax retirement contributions and your <strong>Standard Deduction</strong> (or itemized deductions) are subtracted from Gross Income—meaning those initial dollars are taxed at <strong>0%</strong>.
+      </p>
+      <p>
+        Your remaining <strong>Taxable Income</strong> fills each bracket bucket in order: 10%, then 12%, then 22%, and so on. That is why a single filer in the 22% marginal bracket often pays an actual effective federal rate of only 11% to 13% on total gross income.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Does this calculator include Social Security and Medicare (FICA) payroll taxes?</summary>
+          <p>No—the main breakdown isolates federal ordinary income tax (plus your optional state rate) so you can see exact IRS bracket math clearly. Remember that W-2 workers also pay 7.65% FICA on earned wages up to the Social Security cap.</p>
+        </details>
+        <details>
+          <summary>Why is my marginal rate important when taking overtime or a side hustle?</summary>
+          <p>Every extra dollar you earn sits on top of your existing income, so it is taxed at your <strong>marginal bracket</strong>—not your lower effective rate. Model your true net extra hourly pay in our <a href="/overtime-side-hustle/" style="color:var(--accent);">Overtime &amp; Side-Hustle After-Tax Calculator</a>.</p>
+        </details>
+        <details>
+          <summary>Comparing two job offers across different tax brackets?</summary>
+          <p>Plug your effective rates into our <a href="/job-offer-comparator/" style="color:var(--accent);">Job Offer &amp; Total Compensation Comparator</a> or test early 401(k) withdrawals in our <a href="/rule-of-55/" style="color:var(--accent);">Rule of 55 Penalty Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const TAX_DATA = {
+      "2026": {
+        std: { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 },
+        brackets: {
+          single: [12400, 50400, 105700, 201775, 256225, 640600, Infinity],
+          mfj:    [24800, 100800, 211400, 403550, 512450, 768700, Infinity],
+          hoh:    [17700, 67450, 105700, 201750, 256200, 640600, Infinity],
+          mfs:    [12400, 50400, 105700, 201775, 256225, 384350, Infinity]
+        }
+      },
+      "2027": {
+        std: { single: 16600, mfj: 33200, hoh: 24925, mfs: 16600 },
+        brackets: {
+          single: [12800, 52025, 109125, 208325, 264550, 661375, Infinity],
+          mfj:    [25600, 104050, 218250, 416650, 529100, 793650, Infinity],
+          hoh:    [18250, 69650, 109100, 208300, 264550, 661350, Infinity],
+          mfs:    [12800, 52025, 109125, 208325, 264550, 396825, Infinity]
+        }
+      }
+    };
+    const RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+
+    const els = {
+      taxYear: document.getElementById("taxYear"),
+      status: document.getElementById("status"),
+      grossIncome: document.getElementById("grossIncome"),
+      preTax: document.getElementById("preTax"),
+      dedMode: document.getElementById("dedMode"),
+      customDed: document.getElementById("customDed"),
+      stateTax: document.getElementById("stateTax"),
+      heroRates: document.getElementById("hero-rates"),
+      heroSub: document.getElementById("hero-sub"),
+      statTaxable: document.getElementById("stat-taxable"),
+      statTax: document.getElementById("stat-tax"),
+      statRoom: document.getElementById("stat-room"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("bracket-body")
+    };
+
+    function fmt(val) {
+      if (!isFinite(val)) return "N/A";
+      return "$" + Math.max(0, val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function calculate() {
+      const yr = els.taxYear.value;
+      const st = els.status.value;
+      const gross = Math.max(0, parseFloat(els.grossIncome.value) || 0);
+      const preTax = Math.max(0, parseFloat(els.preTax.value) || 0);
+      const statePct = Math.max(0, Math.min(20, parseFloat(els.stateTax.value) || 0)) / 100;
+
+      const stdDed = TAX_DATA[yr].std[st];
+      if (els.dedMode.value === "standard") {
+        els.customDed.disabled = true;
+        els.customDed.value = stdDed;
+      } else {
+        els.customDed.disabled = false;
+      }
+
+      const deduction = els.dedMode.value === "standard"
+        ? stdDed
+        : Math.max(0, parseFloat(els.customDed.value) || 0);
+
+      const taxable = Math.max(0, gross - preTax - deduction);
+      const caps = TAX_DATA[yr].brackets[st];
+
+      let fedTax = 0;
+      let prevCap = 0;
+      let marginalIdx = 0;
+      let rowsHtml = "";
+
+      for (let i = 0; i < RATES.length; i++) {
+        const cap = caps[i];
+        const rate = RATES[i];
+        const inBracket = Math.max(0, Math.min(taxable, cap) - prevCap);
+        const taxInBracket = inBracket * rate;
+        fedTax += taxInBracket;
+
+        if (taxable > prevCap) marginalIdx = i;
+
+        const rangeStr = isFinite(cap)
+          ? `${fmt(prevCap)} – ${fmt(cap)}`
+          : `Over ${fmt(prevCap)}`;
+
+        const isMarginal = taxable > 0 && taxable > prevCap && taxable <= cap;
+        const rowClass = isMarginal ? ' class="active-row"' : "";
+
+        rowsHtml += `<tr${rowClass}>
+          <td>${(rate * 100).toFixed(0)}%${isMarginal ? " ★" : ""}</td>
+          <td>${rangeStr}</td>
+          <td>${fmt(inBracket)}</td>
+          <td style="color:${taxInBracket > 0 ? 'var(--warn)' : 'var(--muted)'}">${fmt(taxInBracket)}</td>
+        </tr>`;
+
+        prevCap = cap;
+      }
+
+      const stateAmt = taxable * statePct;
+      const totalTax = fedTax + stateAmt;
+      const effFed = gross > 0 ? (fedTax / gross) * 100 : 0;
+      const effTotal = gross > 0 ? (totalTax / gross) * 100 : 0;
+      const margFed = taxable > 0 ? RATES[marginalIdx] * 100 : 0;
+      const afterTax = Math.max(0, gross - preTax - totalTax);
+
+      const nextCap = caps[marginalIdx];
+      const headroom = isFinite(nextCap) ? Math.max(0, nextCap - taxable) : Infinity;
+      const nextRate = marginalIdx < RATES.length - 1 ? RATES[marginalIdx + 1] * 100 : null;
+
+      els.heroRates.textContent = `${effFed.toFixed(2)}% Eff · ${margFed.toFixed(0)}% Marg`;
+      els.heroSub.textContent = statePct > 0
+        ? `Combined Effective Rate: ${effTotal.toFixed(2)}% · Net Take-Home (excl. FICA): ${fmt(afterTax)}`
+        : `Federal Tax: ${fmt(fedTax)} · Net Take-Home (excl. FICA): ${fmt(afterTax)}`;
+
+      els.statTaxable.textContent = fmt(taxable);
+      els.statTax.textContent = fmt(totalTax);
+      els.statRoom.textContent = isFinite(headroom) ? fmt(headroom) : "Top Tier";
+
+      const preTaxSavings = preTax * (margFed / 100);
+      if (taxable === 0) {
+        els.infoBox.innerHTML = `<strong>0% Federal Income Tax:</strong> Your ${fmt(deduction)} deduction and ${fmt(preTax)} pre-tax contributions reduce your ${yr} taxable income to <strong>$0</strong>.`;
+      } else if (nextRate !== null) {
+        els.infoBox.innerHTML = `<strong>Bracket Insight (${yr}):</strong> Your marginal rate is <strong>${margFed.toFixed(0)}%</strong>, yet your true effective federal rate is only <strong>${effFed.toFixed(2)}%</strong>. You can earn <strong>${fmt(headroom)}</strong> more before any dollar enters the ${nextRate.toFixed(0)}% bracket. Your ${fmt(preTax)} pre-tax contributions saved roughly <strong>${fmt(preTaxSavings)}</strong> in federal taxes.`;
+      } else {
+        els.infoBox.innerHTML = `<strong>Top Federal Bracket (${yr}):</strong> You are in the <strong>37%</strong> top marginal bracket, with a blended effective federal rate of <strong>${effFed.toFixed(2)}%</strong> across all lower tiers.`;
+      }
+
+      els.tbody.innerHTML = rowsHtml;
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
