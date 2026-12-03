@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Offer &amp; Total Compensation Comparator — COL &amp; Tax Adjusted</title>
+  <meta name="description" content="Compare two job offers side by side across base salary, bonuses, RSUs, retirement match, benefits, effective tax rates, and city Cost of Living (COL) differences." />
+  <meta property="og:title" content="Job Offer & Total Compensation Comparator — FinMath Tools" />
+  <meta property="og:description" content="Find which job offer truly pays more after taxes, benefits, retirement matching, and Cost of Living adjustments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/job-offer-comparator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Job Offer & Total Compensation Comparator",
+    "url": "https://gazozzy.github.io/job-offer-comparator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compare two job offers on total gross compensation, net after-tax value, and Cost-of-Living adjusted real purchasing power."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is included in Total Compensation (TC)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Total Compensation combines base salary, target annual cash bonuses, annualized stock or RSU grants, employer retirement matching (such as a 401(k) match), and the cash value of employer-paid benefits like health insurance and stipends."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Cost of Living (COL) Index work in this comparator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set Offer A's city to 100 as your baseline and enter Offer B's relative living cost (for example, 120 if Offer B's city is 20% more expensive, or 85 if it is 15% cheaper). The simulator converts Offer B's after-tax value into Offer A's local purchasing power."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are employer retirement match and health benefits not taxed in the same way as base salary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Employer-paid health insurance premiums are generally tax-free, and employer retirement matches enter tax-advantaged accounts without immediate income tax withholding—making them worth more dollar-for-dollar than taxable cash bonuses."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .section-tag.b { color: var(--accent-2); }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.85rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Job Offer &amp; Total Compensation Comparator</h1>
+      <p>Compare two job offers side by side across base salary, bonuses, RSUs, retirement match, taxes, and city Cost of Living.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+            <option value="C$">CAD (C$)</option>
+            <option value="A$">AUD (A$)</option>
+            <option value="₺">TRY (₺)</option>
+          </select>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Offer A (Current Job or Offer 1)</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="aBase">Base Salary</label>
+            <input type="number" id="aBase" value="95000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="aBonus">Annual Bonus + Equity</label>
+            <input type="number" id="aBonus" value="8000" min="0" step="500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="aMatch">Retirement Match (%)</label>
+            <input type="number" id="aMatch" value="4.0" min="0" max="25" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="aBen">Tax-Free Benefits / Yr</label>
+            <input type="number" id="aBen" value="6000" min="0" step="500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="aTax">Effective Tax Rate (%)</label>
+            <input type="number" id="aTax" value="24" min="0" max="70" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="aCol">City COL Index (Base=100)</label>
+            <input type="number" id="aCol" value="100" min="20" max="300" step="5" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag b">Offer B (New Offer or Offer 2)</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="bBase">Base Salary</label>
+            <input type="number" id="bBase" value="115000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="bBonus">Annual Bonus + Equity</label>
+            <input type="number" id="bBonus" value="15000" min="0" step="500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="bMatch">Retirement Match (%)</label>
+            <input type="number" id="bMatch" value="5.0" min="0" max="25" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="bBen">Tax-Free Benefits / Yr</label>
+            <input type="number" id="bBen" value="4500" min="0" step="500" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="bTax">Effective Tax Rate (%)</label>
+            <input type="number" id="bTax" value="28" min="0" max="70" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="bCol">City COL Index (vs. A)</label>
+            <input type="number" id="bCol" value="115" min="20" max="300" step="5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Real Purchasing Power Winner (COL &amp; Tax Adjusted)</div>
+          <div class="value" id="hero-winner">Calculating...</div>
+          <div class="sub" id="hero-sub">Comparing real net value...</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Offer A Total Comp</div>
+            <div class="s-val" id="stat-tc-a">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Offer B Total Comp</div>
+            <div class="s-val" id="stat-tc-b">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Monthly Real Gap</div>
+            <div class="s-val" id="stat-mo" style="color:var(--accent-2);">$0 / mo</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Compensation Item</th>
+                <th>Offer A</th>
+                <th>Offer B</th>
+                <th>Diff (B − A)</th>
+              </tr>
+            </thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Why Higher Nominal Offers Often Lose in Real Terms</h2>
+      <p>
+        A $20,000 raise on paper can vanish quickly when moving to a higher-tax state or a city with a 15%–25% higher Cost of Living—especially if the new employer offers weaker health coverage or a smaller retirement match.
+      </p>
+      <p>
+        This comparator isolates taxable cash from tax-advantaged match and benefits, then normalizes Offer B's after-tax value directly into Offer A's local purchasing power so you can negotiate with exact numbers.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How should I value RSUs or stock options in the Bonus + Equity field?</summary>
+          <p>For public company RSUs, divide the total 4-year grant by 4 to get the annual value. For private startup options with uncertain liquidity, many candidates apply a conservative 50%–100% discount so cash and guaranteed benefits drive the baseline decision.</p>
+        </details>
+        <details>
+          <summary>What if one offer is remote and the other requires a daily commute?</summary>
+          <p>Subtract annual commuting costs from the in-office offer's Benefits field (or add them as a perk to the remote offer), and run both jobs through our <a href="/true-hourly-wage/" style="color:var(--accent);">True Hourly Wage Calculator</a> to account for unpaid commute hours.</p>
+        </details>
+        <details>
+          <summary>Want to check if a counter-offer or raise actually beats inflation?</summary>
+          <p>Test your real purchasing power change in our <a href="/inflation-raise-calculator/" style="color:var(--accent);">Inflation-Adjusted Raise Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      aBase: document.getElementById("aBase"),
+      aBonus: document.getElementById("aBonus"),
+      aMatch: document.getElementById("aMatch"),
+      aBen: document.getElementById("aBen"),
+      aTax: document.getElementById("aTax"),
+      aCol: document.getElementById("aCol"),
+      bBase: document.getElementById("bBase"),
+      bBonus: document.getElementById("bBonus"),
+      bMatch: document.getElementById("bMatch"),
+      bBen: document.getElementById("bBen"),
+      bTax: document.getElementById("bTax"),
+      bCol: document.getElementById("bCol"),
+      heroWinner: document.getElementById("hero-winner"),
+      heroSub: document.getElementById("hero-sub"),
+      statTcA: document.getElementById("stat-tc-a"),
+      statTcB: document.getElementById("stat-tc-b"),
+      statMo: document.getElementById("stat-mo"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("compare-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function fmtDiff(val, sym) {
+      const sign = val > 0 ? "+" : (val < 0 ? "-" : "");
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function calcOffer(base, bonus, matchPct, ben, taxPct) {
+      const matchAmt = base * (matchPct / 100);
+      const taxable = base + bonus;
+      const totalGross = taxable + matchAmt + ben;
+      const taxes = taxable * (taxPct / 100);
+      const netCash = taxable - taxes;
+      const netTotal = netCash + matchAmt + ben;
+      return { base, bonus, matchAmt, ben, totalGross, taxes, netCash, netTotal };
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const aCol = Math.max(10, parseFloat(els.aCol.value) || 100);
+      const bCol = Math.max(10, parseFloat(els.bCol.value) || 100);
+
+      const A = calcOffer(
+        Math.max(0, parseFloat(els.aBase.value) || 0),
+        Math.max(0, parseFloat(els.aBonus.value) || 0),
+        Math.max(0, parseFloat(els.aMatch.value) || 0),
+        Math.max(0, parseFloat(els.aBen.value) || 0),
+        Math.max(0, Math.min(85, parseFloat(els.aTax.value) || 0))
+      );
+
+      const B = calcOffer(
+        Math.max(0, parseFloat(els.bBase.value) || 0),
+        Math.max(0, parseFloat(els.bBonus.value) || 0),
+        Math.max(0, parseFloat(els.bMatch.value) || 0),
+        Math.max(0, parseFloat(els.bBen.value) || 0),
+        Math.max(0, Math.min(85, parseFloat(els.bTax.value) || 0))
+      );
+
+      // Normalize Offer B's Net Total Value to Offer A's Cost of Living baseline
+      const aReal = A.netTotal;
+      const bReal = B.netTotal * (aCol / bCol);
+      const realDiff = bReal - aReal;
+      const realPct = aReal > 0 ? (realDiff / aReal) * 100 : 0;
+
+      els.statTcA.textContent = fmt(A.totalGross, sym);
+      els.statTcB.textContent = fmt(B.totalGross, sym);
+      els.statMo.textContent = fmtDiff(realDiff / 12, sym) + " / mo";
+      els.statMo.style.color = realDiff >= 0 ? "var(--accent-2)" : "var(--warn)";
+
+      if (Math.abs(realDiff) < 1) {
+        els.heroWinner.textContent = "Exact Purchasing Power Tie";
+        els.heroWinner.style.color = "var(--accent)";
+        els.heroSub.textContent = "Both offers deliver the same net real value.";
+      } else if (realDiff > 0) {
+        els.heroWinner.textContent = `Offer B Wins by +${fmt(realDiff, sym)}/yr`;
+        els.heroWinner.style.color = "var(--accent-2)";
+        els.heroSub.textContent = `Offer B delivers +${realPct.toFixed(1)}% more real purchasing power in Offer A's city dollars.`;
+      } else {
+        els.heroWinner.textContent = `Offer A Wins by +${fmt(Math.abs(realDiff), sym)}/yr`;
+        els.heroWinner.style.color = "var(--accent)";
+        els.heroSub.textContent = `Offer A keeps you +${Math.abs(realPct).toFixed(1)}% ahead after adjusting for taxes and Cost of Living.`;
+      }
+
+      const nomDiff = B.totalGross - A.totalGross;
+      const colRatioPct = ((bCol / aCol) - 1) * 100;
+      const colText = Math.abs(colRatioPct) < 0.1
+        ? "identical Cost of Living"
+        : (colRatioPct > 0 ? `a ${colRatioPct.toFixed(1)}% higher Cost of Living` : `a ${Math.abs(colRatioPct).toFixed(1)}% lower Cost of Living`);
+
+      els.infoBox.innerHTML = `<strong>Paper vs. Reality:</strong> On paper, Offer B's gross Total Comp is <strong>${fmtDiff(nomDiff, sym)}/yr</strong> vs. Offer A. After applying tax rates and ${colText}, the true purchasing power difference shifts to <strong>${fmtDiff(realDiff, sym)}/yr</strong>.`;
+
+      const rows = [
+        ["Base Salary", A.base, B.base],
+        ["Annual Bonus & Equity", A.bonus, B.bonus],
+        ["Employer Retirement Match", A.matchAmt, B.matchAmt],
+        ["Tax-Free Benefits & Perks", A.ben, B.ben],
+        ["Total Gross Comp (TC)", A.totalGross, B.totalGross, true],
+        ["Estimated Taxes", -A.taxes, -B.taxes],
+        ["Net Cash Take-Home", A.netCash, B.netCash],
+        ["Net Total Value (After Tax)", A.netTotal, B.netTotal],
+        ["COL-Adjusted Real Value", aReal, bReal, true]
+      ];
+
+      els.tbody.innerHTML = rows.map(([label, va, vb, bold]) => {
+        const d = vb - va;
+        const color = d > 0 ? "var(--accent-2)" : (d < 0 ? "var(--warn)" : "var(--muted)");
+        const wrap = (txt) => bold ? `<strong>${txt}</strong>` : txt;
+        return `<tr>
+          <td>${wrap(label)}</td>
+          <td>${wrap(fmt(va, sym))}</td>
+          <td>${wrap(fmt(vb, sym))}</td>
+          <td style="color:${color}">${wrap(fmtDiff(d, sym))}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
