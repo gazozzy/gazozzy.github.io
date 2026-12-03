@@ -330,7 +330,7 @@
       return sign + sym + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
     }
 
-    function pmt(principal, annualRatePct, months) {
+    function calcPmt(principal, annualRatePct, months) {
       if (principal <= 0 || months <= 0) return 0;
       const r = (annualRatePct / 100) / 12;
       if (r === 0) return principal / months;
@@ -352,18 +352,15 @@
       const refiM = refiY * 12;
       const newBal = Math.max(0, bal - lump);
 
-      // 1. Current Loan (no lump sum)
-      const currPmt = pmt(bal, currR, remM);
+      const currPmt = calcPmt(bal, currR, remM);
       const currInt = Math.max(0, currPmt * remM - bal);
 
-      // 2. Mortgage Recast (same rate, same remaining term, lower balance)
-      const recastPmt = pmt(newBal, currR, remM);
+      const recastPmt = calcPmt(newBal, currR, remM);
       const recastInt = Math.max(0, recastPmt * remM - newBal);
       const recastCost = recastInt + recastFee;
       const recastDrop = currPmt - recastPmt;
 
-      // 3. Refinance (new rate, new term, lower balance + closing costs)
-      const refiPmt = pmt(newBal, refiR, refiM);
+      const refiPmt = calcPmt(newBal, refiR, refiM);
       const refiInt = Math.max(0, refiPmt * refiM - newBal);
       const refiCost = refiInt + refiClose;
       const refiDrop = currPmt - refiPmt;
@@ -399,4 +396,28 @@
       }
 
       if (extraMoSaving > 0.5) {
-        els.infoBox.innerHTML = `<strong>Cash-Flow &amp; Break-Even:</strong> Recasting drops your monthly payment by <strong>${fmt(recastDrop, sym)}/mo</strong> for just
+        els.infoBox.innerHTML = `<strong>Cash-Flow &amp; Break-Even:</strong> Recasting drops your monthly payment by <strong>${fmt(recastDrop, sym)}/mo</strong> for just ${fmt(recastFee, sym)}. Refinancing drops it by <strong>${fmt(refiDrop, sym)}/mo</strong> (${fmt(extraMoSaving, sym)}/mo more than recasting), taking <strong>${beText}</strong> to recover the ${fmt(extraUpfront, sym)} extra closing costs.`;
+      } else {
+        els.infoBox.innerHTML = `<strong>Cash-Flow Note:</strong> Refinancing does not lower your monthly payment below the recast payment (${fmt(recastPmt, sym)}/mo). Check whether a shorter term is saving lifetime interest despite a higher monthly bill.`;
+      }
+
+      els.tbody.innerHTML = `
+        <tr><td>Principal After Lump Sum</td><td>${fmt(bal, sym)}</td><td>${fmt(newBal, sym)}</td><td>${fmt(newBal, sym)}</td></tr>
+        <tr><td>Interest Rate (APR)</td><td>${currR.toFixed(3)}%</td><td>${currR.toFixed(3)}%</td><td>${refiR.toFixed(3)}%</td></tr>
+        <tr><td>Remaining Term</td><td>${remY} yrs</td><td>${remY} yrs</td><td>${refiY} yrs</td></tr>
+        <tr><td>Monthly Payment (P&amp;I)</td><td>${fmt(currPmt, sym)}</td><td>${fmt(recastPmt, sym)}</td><td>${fmt(refiPmt, sym)}</td></tr>
+        <tr><td>Upfront Lender Fees</td><td>${fmt(0, sym)}</td><td>${fmt(recastFee, sym)}</td><td>${fmt(refiClose, sym)}</td></tr>
+        <tr><td>Total Remaining Interest</td><td>${fmt(currInt, sym)}</td><td>${fmt(recastInt, sym)}</td><td>${fmt(refiInt, sym)}</td></tr>
+        <tr><td><strong>Total Cost (Int + Fees)</strong></td><td><strong>${fmt(currInt, sym)}</strong></td><td><strong>${fmt(recastCost, sym)}</strong></td><td><strong>${fmt(refiCost, sym)}</strong></td></tr>
+      `;
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
