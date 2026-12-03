@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance &amp; Contractor Rate Calculator — Hourly &amp; Day Rate Converter</title>
+  <meta name="description" content="Convert a target full-time employee salary into the exact minimum billable hourly and daily freelance rate—accounting for self-employment tax, benefits, overhead, and non-billable hours." />
+  <meta property="og:title" content="Freelance & Contractor Rate Calculator — FinMath Tools" />
+  <meta property="og:description" content="Calculate your true freelance hourly and day rate so you don't undercharge when transitioning from a W-2 salary." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/freelance-rate-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freelance & Contractor Rate Calculator",
+    "url": "https://gazozzy.github.io/freelance-rate-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compute minimum break-even and target billable hourly and daily rates for freelancers and independent contractors based on equivalent full-time salary."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why must a freelance hourly rate be roughly 1.7x to 2.2x higher than an employee's hourly pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Employees receive paid time off, employer-subsidized health insurance, retirement matching, equipment, and half of their payroll taxes covered—and get paid for every hour spent in meetings or admin. Freelancers cover all benefits, overhead, and employer payroll taxes themselves while typically billing only 25 to 30 hours per week."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many billable hours per week should a freelancer assume?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most solo freelancers realistically bill 60% to 75% of a 40-hour week (roughly 24 to 30 billable hours/week). The remaining 10 to 16 hours go to client acquisition, proposals, invoicing, bookkeeping, and skill development."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is Extra Self-Employment Tax defaulted to 7.65%?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the United States, W-2 employers pay half of Social Security and Medicare taxes (7.65%), while independent contractors (1099) must pay both halves. If you live outside the U.S., adjust this field to match your country's employer social contribution difference or set it to 0%."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-2); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 2rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Freelance &amp; Contractor Rate Calculator</h1>
+      <p>Convert a target full-time salary into your true minimum billable hourly and day rate—including taxes, benefits, overhead, and non-billable time.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="targetSalary">Target Full-Time Salary</label>
+            <input type="number" id="targetSalary" value="90000" min="0" step="2000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="benefits">Annual Benefits &amp; Health Ins.</label>
+            <input type="number" id="benefits" value="8400" min="0" step="500" />
+          </div>
+          <div class="form-group">
+            <label for="overhead">Annual Business Overhead</label>
+            <input type="number" id="overhead" value="3600" min="0" step="250" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="seTax">Extra Self-Emp. Tax (%)</label>
+            <input type="number" id="seTax" value="7.65" min="0" max="30" step="0.25" />
+          </div>
+          <div class="form-group">
+            <label for="margin">Profit / Risk Buffer (%)</label>
+            <input type="number" id="margin" value="15" min="0" max="100" step="5" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Billable Capacity (Utilization)</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="billableWk">Billable Hours / Week</label>
+            <input type="number" id="billableWk" value="28" min="5" max="60" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="workWeeks">Working Weeks / Year</label>
+            <input type="number" id="workWeeks" value="46" min="10" max="52" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Recommended Billable Hourly Rate</div>
+          <div class="value" id="hero-rate">$0 / hr</div>
+          <div class="sub" id="hero-sub">Day Rate (8h): $0 · Break-Even Floor: $0/hr</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Target Gross Revenue</div>
+            <div class="s-val" id="stat-rev">$0 / yr</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Billable Hours / Yr</div>
+            <div class="s-val" id="stat-hrs">0 hrs</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">vs. W-2 Hourly Pay</div>
+            <div class="s-val" id="stat-mult" style="color:var(--accent);">0.0x</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Billable Hrs / Wk</th>
+                <th>Annual Billable</th>
+                <th>Break-Even / Hr</th>
+                <th>Target / Hr</th>
+                <th>Day Rate (8h)</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Avoiding the "Salary Divided by 2,080" Trap</h2>
+      <p>
+        The #1 mistake new freelancers make is dividing their old $90,000 salary by 2,080 hours and quoting $43/hour. That math ignores unpaid holidays, sick days, health insurance, software subscriptions, employer payroll taxes, and the 10+ hours every week spent finding clients and sending invoices.
+      </p>
+      <p>
+        Use the <strong>Utilization Matrix</strong> above to see how sensitive your rate is to client pipeline gaps: dropping from 30 billable hours/week to 20 requires charging 50% more per hour to preserve the same annual income.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What is the difference between Break-Even Rate and Recommended Rate?</summary>
+          <p>Your <strong>Break-Even Rate</strong> covers your target salary, extra self-employment tax, benefits replacement, and overhead with zero room for error. Your <strong>Recommended Rate</strong> adds your Profit / Risk Buffer to protect against late invoices, dry spells between clients, and business reinvestment.</p>
+        </details>
+        <details>
+          <summary>How should I calculate my monthly retainer rate for a client?</summary>
+          <p>Multiply your Recommended Hourly Rate by the estimated monthly hours reserved for that client (for example, 40 hours/month), or divide Target Gross Revenue by 12 to see your total monthly billing target across all clients.</p>
+        </details>
+        <details>
+          <summary>Comparing a remote freelance contract against an in-office W-2 offer?</summary>
+          <p>Run your in-office salary through our <a href="/true-hourly-wage/" style="color:var(--accent);">True Hourly Wage Calculator</a> to account for commuting time and expenses first, or check basic take-home math in our <a href="/salary-calculator/" style="color:var(--accent);">Salary &amp; Savings Rate Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      targetSalary: document.getElementById("targetSalary"),
+      benefits: document.getElementById("benefits"),
+      overhead: document.getElementById("overhead"),
+      seTax: document.getElementById("seTax"),
+      margin: document.getElementById("margin"),
+      billableWk: document.getElementById("billableWk"),
+      workWeeks: document.getElementById("workWeeks"),
+      heroRate: document.getElementById("hero-rate"),
+      heroSub: document.getElementById("hero-sub"),
+      statRev: document.getElementById("stat-rev"),
+      statHrs: document.getElementById("stat-hrs"),
+      statMult: document.getElementById("stat-mult"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("matrix-body")
+    };
+
+    function fmt(val, sym, dec = 0) {
+      if (!isFinite(val)) return "N/A";
+      return sym + Math.max(0, val).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const salary = Math.max(0, parseFloat(els.targetSalary.value) || 0);
+      const benefits = Math.max(0, parseFloat(els.benefits.value) || 0);
+      const overhead = Math.max(0, parseFloat(els.overhead.value) || 0);
+      const seTaxPct = Math.max(0, parseFloat(els.seTax.value) || 0) / 100;
+      const marginPct = Math.max(0, parseFloat(els.margin.value) || 0) / 100;
+      const billWk = Math.max(1, parseFloat(els.billableWk.value) || 28);
+      const weeks = Math.max(1, Math.min(52, parseFloat(els.workWeeks.value) || 46));
+
+      const seTaxAmt = salary * seTaxPct;
+      const breakEvenRev = salary + seTaxAmt + benefits + overhead;
+      const targetRev = breakEvenRev * (1 + marginPct);
+
+      const billHrsYr = billWk * weeks;
+      const breakEvenHr = breakEvenRev / billHrsYr;
+      const targetHr = targetRev / billHrsYr;
+      const dayRate = targetHr * 8;
+      const monthlyBilling = targetRev / 12;
+
+      const w2Hr = salary / 2080;
+      const mult = w2Hr > 0 ? targetHr / w2Hr : 0;
+      const hiddenBurden = seTaxAmt + benefits + overhead;
+
+      els.heroRate.textContent = fmt(targetHr, sym, 0) + " / hr";
+      els.heroSub.textContent = `Day Rate (8h): ${fmt(dayRate, sym, 0)} · Break-Even Floor: ${fmt(breakEvenHr, sym, 0)}/hr`;
+
+      els.statRev.textContent = fmt(targetRev, sym, 0) + " / yr";
+      els.statHrs.textContent = billHrsYr.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " hrs";
+      els.statMult.textContent = mult.toFixed(2) + "x";
+
+      els.infoBox.innerHTML = `<strong>Hidden Freelance Burden (${fmt(hiddenBurden, sym)}/yr):</strong> Covering ${fmt(seTaxAmt, sym)} extra self-employment tax, ${fmt(benefits, sym)} benefits, and ${fmt(overhead, sym)} overhead requires billing <strong>${fmt(monthlyBilling, sym)}/mo</strong> across ${billWk} billable hrs/wk (vs. ${fmt(w2Hr, sym, 2)}/hr on a W-2 paycheck).`;
+
+      const tiers = [20, 25, 28, 30, 35];
+      if (!tiers.includes(billWk)) {
+        tiers.push(billWk);
+        tiers.sort((a, b) => a - b);
+      }
+
+      els.tbody.innerHTML = tiers.map(h => {
+        const annH = h * weeks;
+        const beH = breakEvenRev / annH;
+        const tgH = targetRev / annH;
+        const dRate = tgH * 8;
+        const active = Math.abs(h - billWk) < 0.01 ? ' style="background:rgba(56,189,248,0.08); font-weight:700;"' : "";
+        return `<tr${active}>
+          <td>${h} hrs/wk${active ? " ★" : ""}</td>
+          <td>${annH.toLocaleString("en-US", { maximumFractionDigits: 0 })} hrs</td>
+          <td>${fmt(beH, sym, 0)}</td>
+          <td style="color:var(--accent-2)">${fmt(tgH, sym, 0)}</td>
+          <td>${fmt(dRate, sym, 0)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
