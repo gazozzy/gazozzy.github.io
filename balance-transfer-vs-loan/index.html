@@ -325,4 +325,124 @@
       loanTerm: document.getElementById("loanTerm"),
       heroWinner: document.getElementById("hero-winner"),
       heroSub: document.getElementById("hero-sub"),
-      statBt: document.getElementById("
+      statBt: document.getElementById("stat-bt"),
+      statLoan: document.getElementById("stat-loan"),
+      statZero: document.getElementById("stat-zero"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("compare-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "Never";
+      return sym + Math.max(0, val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function fmtYM(m) {
+      if (!isFinite(m) || m >= 600) return "50+ yrs";
+      const y = Math.floor(m / 12);
+      const rem = m % 12;
+      if (y === 0) return `${rem}m`;
+      if (rem === 0) return `${y}y`;
+      return `${y}y ${rem}m`;
+    }
+
+    function simRevolving(startBal, pay, promoM, aprAfter) {
+      let bal = startBal;
+      let totalInt = 0;
+      let months = 0;
+      let leftoverAfterPromo = 0;
+      const rM = (aprAfter / 100) / 12;
+      const maxM = 600;
+
+      while (bal > 0.01 && months < maxM) {
+        months++;
+        const interest = months <= promoM ? 0 : bal * rM;
+        if (months > promoM && pay <= interest) {
+          return { months: Infinity, totalInt: Infinity, leftoverAfterPromo };
+        }
+        totalInt += interest;
+        bal = Math.max(0, bal + interest - pay);
+        if (months === promoM) leftoverAfterPromo = bal;
+      }
+      return { months, totalInt, leftoverAfterPromo };
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const bal = Math.max(0, parseFloat(els.balance.value) || 0);
+      const planned = Math.max(1, parseFloat(els.plannedPay.value) || 1);
+      const currApr = Math.max(0, parseFloat(els.currApr.value) || 0);
+      const btFeePct = Math.max(0, parseFloat(els.btFee.value) || 0) / 100;
+      const promoM = Math.max(1, parseInt(els.promoMonths.value, 10) || 18);
+      const revertApr = Math.max(0, parseFloat(els.revertApr.value) || 0);
+      const loanApr = Math.max(0, parseFloat(els.loanApr.value) || 0);
+      const origFeePct = Math.max(0, parseFloat(els.origFee.value) || 0) / 100;
+      const loanTerm = Math.max(1, parseInt(els.loanTerm.value, 10) || 36);
+
+      const btFeeAmt = bal * btFeePct;
+      const btStartBal = bal + btFeeAmt;
+      const zeroIntTarget = btStartBal / promoM;
+      const btRes = simRevolving(btStartBal, planned, promoM, revertApr);
+      const btTotalCost = isFinite(btRes.totalInt) ? btFeeAmt + btRes.totalInt : Infinity;
+
+      const origFeeAmt = bal * origFeePct;
+      const rLoanM = (loanApr / 100) / 12;
+      let loanPmt = 0;
+      if (bal > 0) {
+        if (rLoanM === 0) loanPmt = bal / loanTerm;
+        else loanPmt = bal * (rLoanM * Math.pow(1 + rLoanM, loanTerm)) / (Math.pow(1 + rLoanM, loanTerm) - 1);
+      }
+      const loanInt = Math.max(0, (loanPmt * loanTerm) - bal);
+      const loanTotalCost = origFeeAmt + loanInt;
+
+      const currRes = simRevolving(bal, planned, 0, currApr);
+      const currTotalCost = currRes.totalInt;
+
+      els.statBt.textContent = fmt(btTotalCost, sym);
+      els.statLoan.textContent = fmt(loanTotalCost, sym);
+      els.statZero.textContent = fmt(Math.ceil(zeroIntTarget), sym) + " / mo";
+
+      const diff = Math.abs(btTotalCost - loanTotalCost);
+      if (!isFinite(btTotalCost)) {
+        els.heroWinner.textContent = "Personal Loan Wins";
+        els.heroWinner.style.color = "var(--accent-2)";
+        els.heroSub.textContent = "Planned payment is too low to cover revert interest on the transfer card.";
+      } else if (btTotalCost < loanTotalCost - 1) {
+        els.heroWinner.textContent = `0% Transfer Saves ${fmt(diff, sym)}`;
+        els.heroWinner.style.color = "var(--accent-2)";
+        els.heroSub.textContent = `Total cost ${fmt(btTotalCost, sym)} vs. ${fmt(loanTotalCost, sym)} for the Personal Loan.`;
+      } else if (loanTotalCost < btTotalCost - 1) {
+        els.heroWinner.textContent = `Personal Loan Saves ${fmt(diff, sym)}`;
+        els.heroWinner.style.color = "var(--accent)";
+        els.heroSub.textContent = `Total cost ${fmt(loanTotalCost, sym)} vs. ${fmt(btTotalCost, sym)} for the 0% Transfer Card.`;
+      } else {
+        els.heroWinner.textContent = "Exact Tie";
+        els.heroWinner.style.color = "var(--accent)";
+        els.heroSub.textContent = `Both options cost ${fmt(btTotalCost, sym)} in total fees and interest.`;
+      }
+
+      if (btRes.leftoverAfterPromo > 1) {
+        els.infoBox.innerHTML = `<strong>Promo Cliff Alert:</strong> At ${fmt(planned, sym)}/mo, you will still owe <strong>${fmt(btRes.leftoverAfterPromo, sym)}</strong> when the ${promoM}-month 0% promo expires, triggering <strong>${fmt(btRes.totalInt, sym)}</strong> in ${revertApr}% revert interest. Paying <strong>${fmt(Math.ceil(zeroIntTarget), sym)}/mo</strong> avoids all interest.`;
+      } else {
+        const vsCurr = isFinite(currTotalCost) ? Math.max(0, currTotalCost - btTotalCost) : 0;
+        els.infoBox.innerHTML = `<strong>Zero-Interest Payoff Achieved:</strong> Your ${fmt(planned, sym)}/mo payment clears the entire balance within ${promoM} months—paying <strong>$0 interest</strong> and saving <strong>${isFinite(currTotalCost) ? fmt(vsCurr, sym) : "thousands"}</strong> vs. keeping your current card.`;
+      }
+
+      els.tbody.innerHTML = `
+        <tr><td>Upfront Fee</td><td>${fmt(btFeeAmt, sym)}</td><td>${fmt(origFeeAmt, sym)}</td><td>${fmt(0, sym)}</td></tr>
+        <tr><td>Monthly Payment</td><td>${fmt(planned, sym)}</td><td>${fmt(loanPmt, sym)}</td><td>${fmt(planned, sym)}</td></tr>
+        <tr><td>Payoff Timeline</td><td>${fmtYM(btRes.months)}</td><td>${fmtYM(loanTerm)}</td><td>${fmtYM(currRes.months)}</td></tr>
+        <tr><td>Total Interest Paid</td><td>${fmt(btRes.totalInt, sym)}</td><td>${fmt(loanInt, sym)}</td><td>${fmt(currRes.totalInt, sym)}</td></tr>
+        <tr><td><strong>Total Cost (Fees + Int)</strong></td><td><strong>${fmt(btTotalCost, sym)}</strong></td><td><strong>${fmt(loanTotalCost, sym)}</strong></td><td><strong>${fmt(currTotalCost, sym)}</strong></td></tr>
+      `;
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
