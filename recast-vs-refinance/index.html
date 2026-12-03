@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Recast vs. Refinance Calculator — Payment &amp; Break-Even Simulator</title>
+  <meta name="description" content="Compare recasting your existing mortgage with a lump sum against refinancing to a lower rate. Calculate new monthly payments, total interest saved, and refinance break-even months." />
+  <meta property="og:title" content="Mortgage Recast vs. Refinance Calculator — FinMath Tools" />
+  <meta property="og:description" content="Decide whether a low-fee mortgage recast or a full refinance saves more money when applying a lump sum toward your home loan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/recast-vs-refinance/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mortgage Recast vs. Refinance Calculator",
+    "url": "https://gazozzy.github.io/recast-vs-refinance/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compare monthly payments, upfront fees, total remaining interest, and break-even timeline between a mortgage recast and a mortgage refinance."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a Mortgage Recast?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A mortgage recast (re-amortization) lets you make a large lump-sum principal payment and pay a small lender fee (typically $150–$500) to recalculate a lower monthly payment based on your new, smaller balance—while keeping your exact same interest rate and remaining loan term."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is a Mortgage Recast better than Refinancing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Recasting is ideal when you already hold a low mortgage rate (or rates have not dropped enough to justify $4,000–$8,000 in refinance closing costs), when you want to lower your monthly payment without restarting a 30-year clock, or when you plan to move before hitting a refinance break-even point."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do all mortgages qualify for recasting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most conventional conforming loans allow recasting (usually requiring a minimum lump sum of $5,000 to $10,000), whereas government-backed loans like FHA and VA mortgages typically do not permit recasting."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.85rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Mortgage Recast vs. Refinance Calculator</h1>
+      <p>Compare applying a lump sum to recast your existing mortgage against refinancing into a new rate and term.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="balance">Remaining Loan Balance</label>
+            <input type="number" id="balance" value="320000" min="1000" step="5000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currRate">Current Rate (APR %)</label>
+            <input type="number" id="currRate" value="6.75" min="0" max="25" step="0.125" />
+          </div>
+          <div class="form-group">
+            <label for="remYears">Remaining Term (Years)</label>
+            <input type="number" id="remYears" value="25" min="1" max="40" step="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lumpSum">Lump-Sum Principal Payment</label>
+          <input type="number" id="lumpSum" value="50000" min="0" step="5000" />
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Option A: Recast Fee</div>
+
+        <div class="form-group">
+          <label for="recastFee">Lender Recast Fee</label>
+          <input type="number" id="recastFee" value="250" min="0" step="50" />
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Option B: Refinance Terms</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="refiRate">New Refinance APR (%)</label>
+            <input type="number" id="refiRate" value="5.75" min="0" max="25" step="0.125" />
+          </div>
+          <div class="form-group">
+            <label for="refiYears">New Loan Term (Years)</label>
+            <input type="number" id="refiYears" value="25" min="5" max="40" step="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="refiClose">Refinance Closing Costs</label>
+          <input type="number" id="refiClose" value="5500" min="0" step="250" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Lifetime Cost Winner (Interest + Fees)</div>
+          <div class="value" id="hero-winner">Calculating...</div>
+          <div class="sub" id="hero-sub">Comparing Recast vs. Refinance...</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Recast Payment</div>
+            <div class="s-val" id="stat-recast">$0 / mo</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Refinance Payment</div>
+            <div class="s-val" id="stat-refi" style="color:var(--accent);">$0 / mo</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Refi Break-Even</div>
+            <div class="s-val" id="stat-be">N/A</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Current Loan</th>
+                <th>Mortgage Recast</th>
+                <th>Refinance</th>
+              </tr>
+            </thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Watch Out for the "Term Reset" Trap When Refinancing</h2>
+      <p>
+        Both options above apply your exact same lump sum to reduce the principal before re-amortizing. Notice what happens if you refinance a 25-year remaining loan back into a brand-new <strong>30-year</strong> loan: your monthly payment drops significantly, but adding 5 extra years of interest can wipe out your rate savings.
+      </p>
+      <p>
+        Always check the <strong>Refinance Break-Even</strong> metric above—if you plan to sell or move before recovering the higher closing costs, a simple low-fee recast is almost always the smarter move.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How is the Refinance Break-Even timeline calculated?</summary>
+          <p>It divides the extra upfront cost of refinancing (Refinance Closing Costs minus Recast Fee) by the extra monthly payment reduction that refinancing delivers over recasting.</p>
+        </details>
+        <details>
+          <summary>What if I make a lump sum payment WITHOUT recasting or refinancing?</summary>
+          <p>Your monthly payment stays the same, but your loan pays off years earlier and saves even more total interest. Model that exact scenario in our <a href="/loan-payoff-calculator/" style="color:var(--accent);">Loan &amp; Debt Payoff Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>Want to combine your mortgage with biweekly payments instead?</summary>
+          <p>Test how 26 half-payments per year accelerate mortgage payoff in our <a href="/biweekly-mortgage/" style="color:var(--accent);">Biweekly vs. Monthly Mortgage Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      balance: document.getElementById("balance"),
+      currRate: document.getElementById("currRate"),
+      remYears: document.getElementById("remYears"),
+      lumpSum: document.getElementById("lumpSum"),
+      recastFee: document.getElementById("recastFee"),
+      refiRate: document.getElementById("refiRate"),
+      refiYears: document.getElementById("refiYears"),
+      refiClose: document.getElementById("refiClose"),
+      heroWinner: document.getElementById("hero-winner"),
+      heroSub: document.getElementById("hero-sub"),
+      statRecast: document.getElementById("stat-recast"),
+      statRefi: document.getElementById("stat-refi"),
+      statBe: document.getElementById("stat-be"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("compare-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function pmt(principal, annualRatePct, months) {
+      if (principal <= 0 || months <= 0) return 0;
+      const r = (annualRatePct / 100) / 12;
+      if (r === 0) return principal / months;
+      return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const bal = Math.max(0, parseFloat(els.balance.value) || 0);
+      const currR = Math.max(0, parseFloat(els.currRate.value) || 0);
+      const remY = Math.max(1, parseInt(els.remYears.value, 10) || 25);
+      const lump = Math.max(0, Math.min(bal, parseFloat(els.lumpSum.value) || 0));
+      const recastFee = Math.max(0, parseFloat(els.recastFee.value) || 0);
+      const refiR = Math.max(0, parseFloat(els.refiRate.value) || 0);
+      const refiY = Math.max(1, parseInt(els.refiYears.value, 10) || 25);
+      const refiClose = Math.max(0, parseFloat(els.refiClose.value) || 0);
+
+      const remM = remY * 12;
+      const refiM = refiY * 12;
+      const newBal = Math.max(0, bal - lump);
+
+      // 1. Current Loan (no lump sum)
+      const currPmt = pmt(bal, currR, remM);
+      const currInt = Math.max(0, currPmt * remM - bal);
+
+      // 2. Mortgage Recast (same rate, same remaining term, lower balance)
+      const recastPmt = pmt(newBal, currR, remM);
+      const recastInt = Math.max(0, recastPmt * remM - newBal);
+      const recastCost = recastInt + recastFee;
+      const recastDrop = currPmt - recastPmt;
+
+      // 3. Refinance (new rate, new term, lower balance + closing costs)
+      const refiPmt = pmt(newBal, refiR, refiM);
+      const refiInt = Math.max(0, refiPmt * refiM - newBal);
+      const refiCost = refiInt + refiClose;
+      const refiDrop = currPmt - refiPmt;
+
+      els.statRecast.textContent = fmt(recastPmt, sym) + " / mo";
+      els.statRefi.textContent = fmt(refiPmt, sym) + " / mo";
+
+      const extraUpfront = Math.max(0, refiClose - recastFee);
+      const extraMoSaving = recastPmt - refiPmt;
+      let beText = "Never";
+      if (extraMoSaving > 0.5) {
+        if (extraUpfront === 0) beText = "Immediate";
+        else {
+          const beM = Math.ceil(extraUpfront / extraMoSaving);
+          beText = `${beM} mo (${(beM / 12).toFixed(1)} yrs)`;
+        }
+      }
+      els.statBe.textContent = beText;
+
+      const diff = Math.abs(recastCost - refiCost);
+      if (refiCost < recastCost - 1) {
+        els.heroWinner.textContent = `Refinance Saves ${fmt(diff, sym)}`;
+        els.heroWinner.style.color = "var(--accent-2)";
+        els.heroSub.textContent = `Total Refi cost (${fmt(refiCost, sym)}) beats Recast (${fmt(recastCost, sym)}) over the full term.`;
+      } else if (recastCost < refiCost - 1) {
+        els.heroWinner.textContent = `Recast Saves ${fmt(diff, sym)}`;
+        els.heroWinner.style.color = "var(--accent)";
+        els.heroSub.textContent = `Total Recast cost (${fmt(recastCost, sym)}) beats Refinance (${fmt(refiCost, sym)}).`;
+      } else {
+        els.heroWinner.textContent = "Exact Tie";
+        els.heroWinner.style.color = "var(--accent)";
+        els.heroSub.textContent = `Both options cost ${fmt(recastCost, sym)} in total remaining interest and fees.`;
+      }
+
+      if (extraMoSaving > 0.5) {
+        els.infoBox.innerHTML = `<strong>Cash-Flow &amp; Break-Even:</strong> Recasting drops your monthly payment by <strong>${fmt(recastDrop, sym)}/mo</strong> for just
