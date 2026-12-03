@@ -108,4 +108,12 @@
     <loc>https://gazozzy.github.io/freelance-rate-calculator/</loc>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://gazozzy.github.io/job-offer-comparator/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gazozzy.github.io/inflation-raise-calculator/</loc>
+    <priority>0.9</priority>
+  </url>
 </urlset>
