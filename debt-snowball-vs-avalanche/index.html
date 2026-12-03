@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt Snowball vs. Debt Avalanche Calculator — Payoff Comparator</title>
+  <meta name="description" content="Compare Debt Snowball (smallest balance first) against Debt Avalanche (highest APR first). Calculate total interest saved, payoff dates, and exact debt-free order." />
+  <meta property="og:title" content="Debt Snowball vs. Debt Avalanche Calculator — FinMath Tools" />
+  <meta property="og:description" content="Compare exact interest savings and payoff timelines between Debt Snowball and Debt Avalanche with automatic minimum payment rollover." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/debt-snowball-vs-avalanche/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Debt Snowball vs. Debt Avalanche Comparator",
+    "url": "https://gazozzy.github.io/debt-snowball-vs-avalanche/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Simulate multi-debt payoff using the Debt Snowball and Debt Avalanche methods with full minimum payment rollover to compare interest cost and speed."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between Debt Snowball and Debt Avalanche?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both methods pay the minimum on every debt and direct all extra cash toward one target debt at a time, rolling freed-up minimums into the next debt. Debt Snowball targets the smallest balance first for quick psychological wins, while Debt Avalanche targets the highest interest rate (APR) first to minimize total interest paid."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Debt Avalanche always save more money than Debt Snowball?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mathematically, yes—Debt Avalanche will always result in less or equal total interest paid compared to Debt Snowball. The only time both produce the exact same result is when your smallest balances happen to carry your highest interest rates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I choose Debt Snowball even if it costs slightly more interest?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the interest difference between the two methods is small and eliminating an entire account quickly keeps you motivated to stick with your debt payoff plan, Debt Snowball can deliver a better real-world outcome."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1.1fr 1.15fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .debt-header, .debt-row {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr 0.7fr 0.8fr;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .debt-header { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.9rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .method-grid { grid-template-columns: 1fr; } }
+    .method-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .method-box.aval { border-top: 3px solid var(--accent-2); }
+    .method-box.snow { border-top: 3px solid var(--accent); }
+    .m-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .m-main { font-size: 1.3rem; font-weight: 800; margin: 4px 0; color: var(--text); }
+    .m-meta { font-size: 0.81rem; color: var(--muted); line-height: 1.5; }
+    .warn-box {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .hidden { display: none; }
+    .compare-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .compare-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Debt Snowball vs. Debt Avalanche Comparator</h1>
+      <p>Compare exact interest savings, debt-free dates, and quick-win speed across all your loans and credit cards—with full payment rollover.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="extraPay">Extra Monthly Budget</label>
+            <input type="number" id="extraPay" value="350" min="0" step="50" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Your Debts (Leave Unused Rows at 0)</div>
+
+        <div class="debt-header">
+          <span>Debt Name</span>
+          <span>Balance</span>
+          <span>APR %</span>
+          <span>Min / Mo</span>
+        </div>
+
+        <div class="debt-row">
+          <input type="text" class="d-name" value="Store Card" />
+          <input type="number" class="d-bal" value="1800" min="0" step="100" />
+          <input type="number" class="d-apr" value="19.9" min="0" max="100" step="0.1" />
+          <input type="number" class="d-min" value="60" min="0" step="10" />
+        </div>
+        <div class="debt-row">
+          <input type="text" class="d-name" value="Credit Card A" />
+          <input type="number" class="d-bal" value="7500" min="0" step="100" />
+          <input type="number" class="d-apr" value="24.9" min="0" max="100" step="0.1" />
+          <input type="number" class="d-min" value="210" min="0" step="10" />
+        </div>
+        <div class="debt-row">
+          <input type="text" class="d-name" value="Personal Loan" />
+          <input type="number" class="d-bal" value="11000" min="0" step="500" />
+          <input type="number" class="d-apr" value="11.5" min="0" max="100" step="0.1" />
+          <input type="number" class="d-min" value="280" min="0" step="10" />
+        </div>
+        <div class="debt-row">
+          <input type="text" class="d-name" value="Auto Loan" />
+          <input type="number" class="d-bal" value="14500" min="0" step="500" />
+          <input type="number" class="d-apr" value="6.9" min="0" max="100" step="0.1" />
+          <input type="number" class="d-min" value="320" min="0" step="10" />
+        </div>
+        <div class="debt-row">
+          <input type="text" class="d-name" value="Student Loan" />
+          <input type="number" class="d-bal" value="0" min="0" step="500" />
+          <input type="number" class="d-apr" value="5.5" min="0" max="100" step="0.1" />
+          <input type="number" class="d-min" value="0" min="0" step="10" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="warn-box hidden" id="warn-box"></div>
+
+        <div class="hero-result">
+          <div class="label">Interest Saved by Choosing Avalanche</div>
+          <div class="value" id="hero-saved">$0</div>
+          <div class="sub" id="hero-sub">Total Monthly Debt Payment: $0</div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-box aval">
+            <div class="m-title">Debt Avalanche (Highest APR)</div>
+            <div class="m-main" id="aval-time">0y 0m</div>
+            <div class="m-meta" id="aval-meta">Total Interest: $0</div>
+          </div>
+          <div class="method-box snow">
+            <div class="m-title">Debt Snowball (Smallest Bal)</div>
+            <div class="m-main" id="snow-time">0y 0m</div>
+            <div class="m-meta" id="snow-meta">Total Interest: $0</div>
+          </div>
+        </div>
+
+        <div class="compare-box" id="compare-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Debt</th>
+                <th>Balance</th>
+                <th>APR</th>
+                <th>Avalanche Payoff</th>
+                <th>Snowball Payoff</th>
+              </tr>
+            </thead>
+            <tbody id="result-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Math vs. Momentum: How Rollover Accelerates Both Plans</h2>
+      <p>
+        The real power behind both Snowball and Avalanche is the <strong>payment rollover</strong>. Your total monthly outlay (all minimum payments combined plus your Extra Monthly Budget) stays locked at the same constant dollar amount from Month 1 until your final debt hits zero. Every time an account is eliminated, its old minimum payment automatically floods into the next debt in line.
+      </p>
+      <p>
+        Use the table above to compare the <strong>First Debt Paid Off</strong> milestone: if Snowball eliminates an account months earlier for only a small interest penalty, the behavioral win may be worth it. If Avalanche saves thousands, prioritize the highest APR first.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Why do both methods sometimes finish in the exact same month?</summary>
+          <p>Even when Avalanche saves hundreds of dollars in interest, that savings may be smaller than one full monthly rollover payment—meaning both methods finish in the same final calendar month, though Avalanche's final payment is noticeably smaller.</p>
+        </details>
+        <details>
+          <summary>What if I only have one high-APR credit card?</summary>
+          <p>For a single revolving card balance compared against minimum-payment traps, check our dedicated <a href="/credit-card-calculator/" style="color:var(--accent);">Credit Card Payoff Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>What if I want to model extra lump sums on a single mortgage or personal loan?</summary>
+          <p>Use our <a href="/loan-payoff-calculator/" style="color:var(--accent);">Loan &amp; Debt Payoff Simulator</a> for single-loan amortization with one-time lump sums.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const currencyEl = document.getElementById("currency");
+    const extraPayEl = document.getElementById("extraPay");
+    const warnBox = document.getElementById("warn-box");
+    const heroSaved = document.getElementById("hero-saved");
+    const heroSub = document.getElementById("hero-sub");
+    const avalTime = document.getElementById("aval-time");
+    const avalMeta = document.getElementById("aval-meta");
+    const snowTime = document.getElementById("snow-time");
+    const snowMeta = document.getElementById("snow-meta");
+    const compareBox = document.getElementById("compare-box");
+    const tbody = document.getElementById("result-body");
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+    }
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      return sym + Math.max(0, val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function fmtYM(m) {
+      if (m <= 0) return "0m";
+      if (m >= 600) return "50+ yrs";
+      const y = Math.floor(m / 12);
+      const rem = m % 12;
+      if (y === 0) return `${rem}m`;
+      if (rem === 0) return `${y}y`;
+      return `${y}y ${rem}m`;
+    }
+
+    function simulate(debtsInput, extraBudget, strategy) {
+      const debts = debtsInput.map(d => ({
+        id: d.id,
+        name: d.name,
+        bal: d.bal,
+        apr: d.apr,
+        min: d.min,
+        payoffMonth: 0
+      }));
+
+      const totalBudget = debts.reduce((s, d) => s + d.min, 0) + extraBudget;
+      let totalInterest = 0;
+      let firstWinMonth = 0;
+      let firstWinName = "";
+      let month = 0;
+      const maxMonths = 600;
+
+      while (month < maxMonths) {
+        const active = debts.filter(d => d.bal > 0.005);
+        if (active.length === 0) break;
+        month++;
+
+        // 1. Accrue monthly interest
+        active.forEach(d => {
+          const interest = d.bal * (d.apr / 100 / 12);
+          totalInterest += interest;
+          d.bal += interest;
+        });
+
+        let budgetLeft = totalBudget;
+
+        // 2. Pay required minimums on all active debts
+        active.forEach(d => {
+          const req = Math.min(d.bal, d.min, budgetLeft);
+          d.bal -= req;
+          budgetLeft -= req;
+          if (d.bal <= 0.005 && d.payoffMonth === 0) {
+            d.bal = 0;
+            d.payoffMonth = month;
+            if (firstWinMonth === 0) {
+              firstWinMonth = month;
+              firstWinName = d.name;
+            }
+          }
+        });
+
+        // 3. Apply remaining budget (extra + rolled-over minimums) to priority target
+        if (budgetLeft > 0.005) {
+          const stillActive = debts.filter(d => d.bal > 0.005);
+          if (strategy === "avalanche") {
+            stillActive.sort((a, b) => (b.apr - a.apr) || (a.bal - b.bal));
+          } else {
+            stillActive.sort((a, b) => (a.bal - b.bal) || (b.apr - a.apr));
+          }
+
+          for (const d of stillActive) {
+            if (budgetLeft <= 0.005) break;
+            const pay = Math.min(d.bal, budgetLeft);
+            d.bal -= pay;
+            budgetLeft -= pay;
+            if (d.bal <= 0.005 && d.payoffMonth === 0) {
+              d.bal = 0;
+              d.payoffMonth = month;
+              if (firstWinMonth === 0) {
+                firstWinMonth = month;
+                firstWinName = d.name;
+              }
+            }
+          }
+        }
+      }
+
+      const unfinished = debts.some(d => d.bal > 0.005);
+      return {
+        months: month,
+        totalInterest,
+        firstWinMonth,
+        firstWinName,
+        unfinished,
+        debts
+      };
+    }
+
+    function calculate() {
+      const sym = currencyEl.value;
+      const extra = Math.max(0, parseFloat(extraPayEl.value) || 0);
+
+      const activeInput = Array.from(document.querySelectorAll(".debt-row")).map((row, idx) => ({
+        id: idx,
+        name: row.querySelector(".d-name").value.trim() || `Debt ${idx + 1}`,
+        bal: Math.max(0, parseFloat(row.querySelector(".d-bal").value) || 0),
+        apr: Math.max(0, parseFloat(row.querySelector(".d-apr").value) || 0),
+        min: Math.max(0, parseFloat(row.querySelector(".d-min").value) || 0)
+      })).filter(d => d.bal > 0);
+
+      warnBox.classList.add("hidden");
+
+      if (activeInput.length === 0) {
+        heroSaved.textContent = fmt(0, sym);
+        heroSub.textContent = "Enter at least one debt balance above 0.";
+        tbody.innerHTML = "";
+        return;
+      }
+
+      const totalDebt = activeInput.reduce((s, d) => s + d.bal, 0);
+      const totalMins = activeInput.reduce((s, d) => s + d.min, 0);
+      const totalMonthly = totalMins + extra;
+      const firstMonthInt = activeInput.reduce((s, d) => s + d.bal * (d.apr / 100 / 12), 0);
+
+      if (totalMonthly <= firstMonthInt) {
+        warnBox.textContent = `Your combined monthly budget (${fmt(totalMonthly, sym)}) does not exceed first-month interest (${fmt(firstMonthInt, sym)}). Increase minimum payments or extra budget.`;
+        warnBox.classList.remove("hidden");
+      }
+
+      const aval = simulate(activeInput, extra, "avalanche");
+      const snow = simulate(activeInput, extra, "snowball");
+
+      if (aval.unfinished || snow.unfinished) {
+        warnBox.textContent = "One or more debts take over 50 years to pay off with current payments. Increase your monthly payment budget.";
+        warnBox.classList.remove("hidden");
+      }
+
+      const intSaved = Math.max(0, snow.totalInterest - aval.totalInterest);
+      const monthsSaved = Math.max(0, snow.months - aval.months);
+
+      heroSaved.textContent = intSaved < 1 ? "Tie ($0)" : fmt(intSaved, sym);
+      heroSub.textContent = `Total Debt: ${fmt(totalDebt, sym)} · Fixed Monthly Budget: ${fmt(totalMonthly, sym)}/mo`;
+
+      avalTime.textContent = fmtYM(aval.months);
+      avalMeta.innerHTML = `Total Interest: <strong>${fmt(aval.totalInterest, sym)}</strong><br>First Paid: ${aval.firstWinMonth ? fmtYM(aval.firstWinMonth) : 'N/A'}`;
+
+      snowTime.textContent = fmtYM(snow.months);
+      snowMeta.innerHTML = `Total Interest: <strong>${fmt(snow.totalInterest, sym)}</strong><br>First Paid: ${snow.firstWinMonth ? fmtYM(snow.firstWinMonth) : 'N/A'}`;
+
+      const quickWinDiff = aval.firstWinMonth - snow.firstWinMonth;
+      if (intSaved < 1 && monthsSaved === 0) {
+        compareBox.innerHTML = `<strong>Exact Tie:</strong> Your smallest balances also carry your highest APRs, so Snowball and Avalanche follow the exact same payoff path.`;
+      } else if (quickWinDiff > 0) {
+        compareBox.innerHTML = `<strong>Math vs. Psychology:</strong> Avalanche saves <strong>${fmt(intSaved, sym)}</strong>${monthsSaved > 0 ? ` and finishes <strong>${fmtYM(monthsSaved)} earlier</strong>` : ""}, while Snowball eliminates your first debt (<em>${escapeHtml(snow.firstWinName)}</em>) <strong>${fmtYM(quickWinDiff)} sooner</strong>.`;
+      } else {
+        compareBox.innerHTML = `<strong>Clear Avalanche Advantage:</strong> Avalanche saves <strong>${fmt(intSaved, sym)}</strong>${monthsSaved > 0 ? ` and finishes <strong>${fmtYM(monthsSaved)} faster</strong>` : ""} without delaying your first quick win.`;
+      }
+
+      tbody.innerHTML = activeInput.map((d, i) => {
+        const aM = aval.debts[i].payoffMonth;
+        const sM = snow.debts[i].payoffMonth;
+        return `<tr>
+          <td><strong>${escapeHtml(d.name)}</strong></td>
+          <td>${fmt(d.bal, sym)}</td>
+          <td>${d.apr.toFixed(1)}%</td>
+          <td style="color:var(--accent-2)">${aM ? "Month " + aM + " (" + fmtYM(aM) + ")" : "50+ yrs"}</td>
+          <td style="color:var(--accent)">${sM ? "Month " + sM + " (" + fmtYM(sM) + ")" : "50+ yrs"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
