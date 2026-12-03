@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inflation-Adjusted Raise Calculator — Real Pay Increase vs. Pay Cut</title>
+  <meta name="description" content="Check whether your salary raise actually beat inflation or resulted in a real pay cut. Calculate your break-even salary, real raise percentage, and 10-year purchasing power trend." />
+  <meta property="og:title" content="Inflation-Adjusted Raise Calculator — FinMath Tools" />
+  <meta property="og:description" content="See your exact real raise after inflation, the break-even salary needed to stay flat, and multi-year purchasing power drift." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/inflation-raise-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Inflation-Adjusted Raise & Purchasing Power Calculator",
+    "url": "https://gazozzy.github.io/inflation-raise-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compute real inflation-adjusted salary raises using the Fisher equation, break-even inflation salaries, and 10-year purchasing power projections."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you calculate a real (inflation-adjusted) salary raise?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using the exact Fisher equation: Real Raise = ((1 + Nominal Raise) / (1 + Cumulative Inflation)) - 1. Simply subtracting inflation from your raise is an approximation that becomes less accurate when inflation is elevated."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a 'real pay cut'?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your nominal raise is smaller than cumulative inflation over the same period (for example, a 3% raise during 4.5% inflation), your paycheck number rises on paper, but the goods and services it can actually buy shrink—resulting in a real pay cut."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I use this for a salary negotiation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your salary from when you were last promoted and the number of years elapsed. The Break-Even Salary shows the exact minimum number required just to restore your original purchasing power—before adding any merit raise for increased skills or responsibilities."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.95rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box.gain { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .info-box.loss { background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .info-box strong { color: var(--text); }
+    .table-wrap { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Inflation-Adjusted Raise Calculator</h1>
+      <p>Find out if your pay raise actually increased your purchasing power—or quietly delivered an inflation-driven pay cut.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="oldSalary">Previous Annual Salary</label>
+            <input type="number" id="oldSalary" value="75000" min="1" step="1000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="raisePct">Total Raise Received (%)</label>
+            <input type="number" id="raisePct" value="3.0" min="-50" max="300" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="infPct">Annual Inflation Rate (%)</label>
+            <input type="number" id="infPct" value="4.2" min="-5" max="150" step="0.1" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Time Span &amp; Tax Impact</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="years">Years Since Previous Salary</label>
+            <input type="number" id="years" value="1" min="1" max="15" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="margTax">Marginal Tax Rate on Raise (%)</label>
+            <input type="number" id="margTax" value="24" min="0" max="70" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label" id="hero-label">Real Purchasing Power Change</div>
+          <div class="value" id="hero-real">0.00%</div>
+          <div class="sub" id="hero-sub">Calculating inflation-adjusted salary...</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">New Nominal Salary</div>
+            <div class="s-val" id="stat-new">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Break-Even Salary</div>
+            <div class="s-val" id="stat-be" style="color:var(--accent);">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Real Value (Base $)</div>
+            <div class="s-val" id="stat-real-val">$0</div>
+          </div>
+        </div>
+
+        <div class="info-box loss" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>10-Yr Trend</th>
+                <th>Nominal Pay</th>
+                <th>Break-Even Pay</th>
+                <th>Real Value</th>
+                <th>Real Drift</th>
+              </tr>
+            </thead>
+            <tbody id="trend-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>The Silent Erosion of Sub-Inflation Raises</h2>
+      <p>
+        Even a tiny 1% gap between annual raises and inflation compounds steadily against you. Over a decade, receiving 3% annual raises during 4% inflation leaves you earning a much higher nominal number on paper while losing nearly <strong>10% of your real lifestyle purchasing power</strong>.
+      </p>
+      <p>
+        The 10-year trend table above projects what happens if your annualized raise pace and inflation rate continue into the future—giving you concrete data before your next performance review.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Why is my Marginal Tax Rate included in the insight box?</summary>
+          <p>Taxes apply to your nominal raise, not just your inflation-adjusted gain. If inflation rises 4% and you get a 4% nominal raise, higher marginal tax brackets (known as bracket creep) can leave your after-tax raise slightly behind rising living costs.</p>
+        </details>
+        <details>
+          <summary>What if I haven't received a raise in 3 years?</summary>
+          <p>Set <strong>Total Raise Received (%)</strong> to 0 and <strong>Years Since Previous Salary</strong> to 3 to see the exact cumulative purchasing power you have lost and the catch-up salary required to break even.</p>
+        </details>
+        <details>
+          <summary>Comparing an internal raise against switching companies?</summary>
+          <p>Compare your current job against an outside offer—including bonuses, RSUs, and Cost of Living—in our <a href="/job-offer-comparator/" style="color:var(--accent);">Job Offer &amp; Total Compensation Comparator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      oldSalary: document.getElementById("oldSalary"),
+      raisePct: document.getElementById("raisePct"),
+      infPct: document.getElementById("infPct"),
+      years: document.getElementById("years"),
+      margTax: document.getElementById("margTax"),
+      heroLabel: document.getElementById("hero-label"),
+      heroReal: document.getElementById("hero-real"),
+      heroSub: document.getElementById("hero-sub"),
+      statNew: document.getElementById("stat-new"),
+      statBe: document.getElementById("stat-be"),
+      statRealVal: document.getElementById("stat-real-val"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("trend-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function fmtSigned(val, sym) {
+      const sign = val > 0 ? "+" : (val < 0 ? "-" : "");
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const oldSal = Math.max(1, parseFloat(els.oldSalary.value) || 0);
+      const raiseDec = (parseFloat(els.raisePct.value) || 0) / 100;
+      const infDec = (parseFloat(els.infPct.value) || 0) / 100;
+      const yrs = Math.max(1, Math.min(15, parseInt(els.years.value, 10) || 1));
+      const margTax = Math.max(0, Math.min(85, parseFloat(els.margTax.value) || 0)) / 100;
+
+      const newSal = oldSal * (1 + raiseDec);
+      const nomGain = newSal - oldSal;
+      const netRaiseCash = nomGain * (1 - margTax);
+
+      const cumInfFactor = Math.pow(1 + infDec, yrs);
+      const cumInfPct = (cumInfFactor - 1) * 100;
+      const breakEvenSal = oldSal * cumInfFactor;
+
+      const realRatio = (1 + raiseDec) / cumInfFactor;
+      const realRaisePct = (realRatio - 1) * 100;
+      const realSalaryBase = newSal / cumInfFactor;
+      const realDollarDiff = realSalaryBase - oldSal;
+      const gapVsBe = newSal - breakEvenSal;
+
+      els.statNew.textContent = fmt(newSal, sym);
+      els.statBe.textContent = fmt(breakEvenSal, sym);
+      els.statRealVal.textContent = fmt(realSalaryBase, sym);
+
+      if (realRaisePct > 0.005) {
+        els.heroLabel.textContent = "Real Raise (Beat Inflation)";
+        els.heroReal.textContent = `+${realRaisePct.toFixed(2)}%`;
+        els.heroReal.style.color = "var(--accent-2)";
+        els.heroSub.textContent = `Real purchasing power gained: +${fmt(realDollarDiff, sym)}/yr (${fmt(gapVsBe, sym)} above break-even)`;
+        els.infoBox.className = "info-box gain";
+        els.infoBox.innerHTML = `<strong>Purchasing Power Gain:</strong> Your ${(raiseDec * 100).toFixed(1)}% raise outpaced ${cumInfPct.toFixed(1)}% cumulative inflation over ${yrs} year${yrs > 1 ? "s" : ""}. After ${(margTax * 100).toFixed(0)}% marginal tax, the nominal raise adds roughly <strong>${fmtSigned(netRaiseCash / 12, sym)}/mo</strong> to your take-home pay.`;
+      } else if (realRaisePct < -0.005) {
+        els.heroLabel.textContent = "Real Pay Cut (Below Inflation)";
+        els.heroReal.textContent = `${realRaisePct.toFixed(2)}%`;
+        els.heroReal.style.color = "var(--danger)";
+        els.heroSub.textContent = `Purchasing power lost: ${fmt(realDollarDiff, sym)}/yr (Short of break-even by ${fmt(Math.abs(gapVsBe), sym)})`;
+        els.infoBox.className = "info-box loss";
+        els.infoBox.innerHTML = `<strong>Hidden Inflation Pay Cut:</strong> Cumulative inflation over ${yrs} year${yrs > 1 ? "s" : ""} was <strong>${cumInfPct.toFixed(1)}%</strong>. You need a salary of <strong>${fmt(breakEvenSal, sym)}</strong> (+${cumInfPct.toFixed(1)}%) just to maintain your previous standard of living. After ${(margTax * 100).toFixed(0)}% marginal tax, your current raise adds only <strong>${fmtSigned(netRaiseCash / 12, sym)}/mo</strong> net.`;
+      } else {
+        els.heroLabel.textContent = "Exact Inflation Break-Even";
+        els.heroReal.textContent = "0.00%";
+        els.heroReal.style.color = "var(--accent)";
+        els.heroSub.textContent = "Your raise matches cumulative inflation exactly.";
+        els.infoBox.className = "info-box gain";
+        els.infoBox.innerHTML = `<strong>Flat Real Income:</strong> Your purchasing power stayed unchanged over ${yrs} year${yrs > 1 ? "s" : ""}.`;
+      }
+
+      // Annualized raise rate for 10-year projection
+      const annRaise = Math.pow(Math.max(0.01, 1 + raiseDec), 1 / yrs) - 1;
+      let rowsHtml = "";
+      for (let y = 1; y <= 10; y++) {
+        const nomY = oldSal * Math.pow(1 + annRaise, y);
+        const beY = oldSal * Math.pow(1 + infDec, y);
+        const realY = nomY / Math.pow(1 + infDec, y);
+        const driftPct = ((realY / oldSal) - 1) * 100;
+        const col = driftPct >= 0 ? "var(--accent-2)" : "var(--danger)";
+        rowsHtml += `<tr>
+          <td>Year ${y}</td>
+          <td>${fmt(nomY, sym)}</td>
+          <td>${fmt(beY, sym)}</td>
+          <td>${fmt(realY, sym)}</td>
+          <td style="color:${col}">${driftPct >= 0 ? "+" : ""}${driftPct.toFixed(1)}%</td>
+        </tr>`;
+      }
+      els.tbody.innerHTML = rowsHtml;
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
