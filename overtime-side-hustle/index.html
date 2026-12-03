@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overtime &amp; Side-Hustle After-Tax Calculator — True Net Extra Pay</title>
+  <meta name="description" content="Calculate how much you actually keep from overtime shifts or a side hustle after marginal income tax, payroll/self-employment taxes, and work expenses." />
+  <meta property="og:title" content="Overtime & Side-Hustle After-Tax Calculator — FinMath Tools" />
+  <meta property="og:description" content="Find your real net hourly pay for overtime or side gigs after marginal taxes—and see what investing it builds over 10 years." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/overtime-side-hustle/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Overtime & Side-Hustle After-Tax Calculator",
+    "url": "https://gazozzy.github.io/overtime-side-hustle/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compute net after-tax hourly pay, annual extra cash, and 10-year invested value of overtime shifts or side-hustle hours taxed at your marginal bracket."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does overtime or side-hustle income feel taxed more heavily than my regular paycheck?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your base salary already absorbs your 0% standard deduction and lowest tax brackets. Every extra dollar from overtime or a side hustle stacks on top of your existing income, so it gets taxed immediately at your highest marginal tax rate plus payroll or self-employment taxes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Payroll / Self-Employment Tax rate should I enter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For W-2 overtime in the U.S., employee FICA tax is 7.65%. For a 1099 side hustle or freelance gig, self-employment tax is roughly 14.13% to 15.3% on net profit. Adjust this field to match your country's social contribution rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are side-hustle expenses deducted before taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Ordinary and necessary business expenses (software, gas, supplies) reduce your taxable side-hustle profit before income and self-employment taxes are applied."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-2); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 2rem; font-weight: 800; color: var(--accent-2); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Overtime &amp; Side-Hustle After-Tax Calculator</h1>
+      <p>Find out whether extra shifts or weekend side gigs are truly worth your free time after marginal taxes, payroll taxes, and expenses.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="baseRate">Base Hourly Rate</label>
+            <input type="number" id="baseRate" value="35" min="0" step="1" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="mult">Pay Multiplier / Type</label>
+            <select id="mult">
+              <option value="1.5">1.5x Overtime (Time-and-a-Half)</option>
+              <option value="2.0">2.0x Overtime (Double Time)</option>
+              <option value="1.0">1.0x Side Hustle / Flat Rate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="extraHrs">Extra Hours / Week</label>
+            <input type="number" id="extraHrs" value="6" min="0.5" max="60" step="0.5" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="weeksYr">Active Weeks / Year</label>
+            <input type="number" id="weeksYr" value="48" min="1" max="52" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="expenses">Extra Work Expenses / Mo</label>
+            <input type="number" id="expenses" value="50" min="0" step="10" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Marginal Tax Burden on Extra Income</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="margTax">Marginal Income Tax (%)</label>
+            <input type="number" id="margTax" value="27" min="0" max="65" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="payrollTax">Payroll / SE Tax (%)</label>
+            <input type="number" id="payrollTax" value="7.65" min="0" max="30" step="0.25" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">True Net Take-Home per Extra Hour</div>
+          <div class="value" id="hero-net-hr">$0.00 / hr</div>
+          <div class="sub" id="hero-sub">Net Extra Cash: $0/mo · $0/yr</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Gross Extra / Hr</div>
+            <div class="s-val" id="stat-gross">$0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Tax Bite on Extra $</div>
+            <div class="s-val" id="stat-bite" style="color:var(--danger);">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">10-Yr Invested (8%)</div>
+            <div class="s-val" id="stat-inv" style="color:var(--accent);">$0</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Extra Hrs / Wk</th>
+                <th>Gross / Yr</th>
+                <th>Taxes &amp; Costs</th>
+                <th>Net / Yr</th>
+                <th>10-Yr @ 8%</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>Deciding Whether Extra Hours Are Worth Your Free Time</h2>
+      <p>
+        A $52.50/hr overtime rate sounds huge on paper—until 22% federal marginal tax, 5% state tax, and 7.65% payroll tax reduce your actual take-home pay to ~$34/hr. Even more importantly, 1099 side hustles face self-employment taxes and out-of-pocket expenses.
+      </p>
+      <p>
+        On the flip side, because your base salary already covers your fixed living costs, <strong>100% of your net overtime or side-hustle cash can go straight into investments</strong>. Check the 10-year 8% compounding column above to see how even 5–6 extra hours a week can accelerate financial independence.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How do I know my exact Marginal Income Tax rate?</summary>
+          <p>Run your base salary through our <a href="/tax-bracket-calculator/" style="color:var(--accent);">Effective vs. Marginal Tax Bracket Calculator</a> to find your exact federal marginal bracket, then add your state or local income tax percentage.</p>
+        </details>
+        <details>
+          <summary>How is the 10-Year Invested Value calculated?</summary>
+          <p>It models investing your exact monthly net extra cash every month for 10 years at an 8% nominal annual return compounded monthly. For inflation-adjusted simulations, use our <a href="/compound-calculator/" style="color:var(--accent);">Compound Growth Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>Planning to turn a side hustle into full-time freelancing?</summary>
+          <p>Calculate the full-time billable hourly and day rate needed to replace your benefits and W-2 salary in our <a href="/freelance-rate-calculator/" style="color:var(--accent);">Freelance &amp; Contractor Rate Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      baseRate: document.getElementById("baseRate"),
+      mult: document.getElementById("mult"),
+      extraHrs: document.getElementById("extraHrs"),
+      weeksYr: document.getElementById("weeksYr"),
+      expenses: document.getElementById("expenses"),
+      margTax: document.getElementById("margTax"),
+      payrollTax: document.getElementById("payrollTax"),
+      heroNetHr: document.getElementById("hero-net-hr"),
+      heroSub: document.getElementById("hero-sub"),
+      statGross: document.getElementById("stat-gross"),
+      statBite: document.getElementById("stat-bite"),
+      statInv: document.getElementById("stat-inv"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("matrix-body")
+    };
+
+    function fmt(val, sym, dec = 0) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fvMonthly(pmt, annualRate, years) {
+      if (pmt <= 0) return 0;
+      const rM = Math.pow(1 + annualRate, 1 / 12) - 1;
+      const n = years * 12;
+      return pmt * ((Math.pow(1 + rM, n) - 1) / rM);
+    }
+
+    function calcScenario(hrsWk, grossHr, weeks, annExp, totalTaxRate) {
+      const annHrs = hrsWk * weeks;
+      const grossAnn = annHrs * grossHr;
+      const taxableProfit = Math.max(0, grossAnn - annExp);
+      const taxes = taxableProfit * totalTaxRate;
+      const netAnn = grossAnn - annExp - taxes;
+      const netHr = annHrs > 0 ? netAnn / annHrs : 0;
+      const inv10 = fvMonthly(Math.max(0, netAnn) / 12, 0.08, 10);
+      return { annHrs, grossAnn, totalDrain: annExp + taxes, taxes, netAnn, netHr, inv10 };
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const base = Math.max(0, parseFloat(els.baseRate.value) || 0);
+      const mult = parseFloat(els.mult.value) || 1.5;
+      const hrsWk = Math.max(0.5, parseFloat(els.extraHrs.value) || 6);
+      const weeks = Math.max(1, Math.min(52, parseFloat(els.weeksYr.value) || 48));
+      const annExp = Math.max(0, parseFloat(els.expenses.value) || 0) * 12;
+      const marg = Math.max(0, Math.min(80, parseFloat(els.margTax.value) || 0)) / 100;
+      const pay = Math.max(0, Math.min(40, parseFloat(els.payrollTax.value) || 0)) / 100;
+
+      const totalTaxRate = Math.min(0.95, marg + pay);
+      const grossHr = base * mult;
+
+      const cur = calcScenario(hrsWk, grossHr, weeks, annExp, totalTaxRate);
+      const keepPct = cur.grossAnn > 0 ? (cur.netAnn / cur.grossAnn) * 100 : 0;
+
+      els.heroNetHr.textContent = fmt(cur.netHr, sym, 2) + " / hr";
+      els.heroNetHr.style.color = cur.netHr > 0 ? "var(--accent-2)" : "var(--danger)";
+      els.heroSub.textContent = `Net Extra Cash: ${fmt(cur.netAnn / 12, sym, 0)}/mo · ${fmt(cur.netAnn, sym, 0)}/yr`;
+
+      els.statGross.textContent = fmt(grossHr, sym, 2) + " / hr";
+      els.statBite.textContent = (totalTaxRate * 100).toFixed(1) + "%";
+      els.statInv.textContent = fmt(cur.inv10, sym, 0);
+
+      els.infoBox.innerHTML = `<strong>Keep vs. Tax Split:</strong> Out of <strong>${fmt(cur.grossAnn, sym, 0)}</strong> gross extra pay (${cur.annHrs.toFixed(0)} hrs/yr), taxes and expenses take <strong>${fmt(cur.totalDrain, sym, 0)}</strong>—leaving you <strong>${keepPct.toFixed(1)}%</strong> (${fmt(cur.netAnn, sym, 0)}). Investing that net cash at 8%/yr grows to <strong>${fmt(cur.inv10, sym, 0)}</strong> in 10 years.`;
+
+      const tiers = [2, 5, 8, 10, 15];
+      if (!tiers.includes(hrsWk)) {
+        tiers.push(hrsWk);
+        tiers.sort((a, b) => a - b);
+      }
+
+      els.tbody.innerHTML = tiers.map(h => {
+        const s = calcScenario(h, grossHr, weeks, annExp, totalTaxRate);
+        const active = Math.abs(h - hrsWk) < 0.01 ? ' style="background:rgba(56,189,248,0.08); font-weight:700;"' : "";
+        return `<tr${active}>
+          <td>${h} hrs/wk${active ? " ★" : ""}</td>
+          <td>${fmt(s.grossAnn, sym, 0)}</td>
+          <td style="color:var(--danger)">-${fmt(s.totalDrain, sym, 0)}</td>
+          <td style="color:var(--accent-2)">${fmt(s.netAnn, sym, 0)}</td>
+          <td style="color:var(--accent)">${fmt(s.inv10, sym, 0)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
