@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchase Cost in Life Hours Calculator — True Time &amp; Future Value</title>
+  <meta name="description" content="Convert any purchase price into exact hours and workdays of your life, pre-tax gross earnings needed, and long-term invested opportunity cost." />
+  <meta property="og:title" content="Purchase Cost in Life Hours Calculator — FinMath Tools" />
+  <meta property="og:description" content="Before you buy, see how many hours of your life an item truly costs—and what that money would grow to if invested instead." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/life-hours-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Purchase Cost in Life Hours & Future Value Calculator",
+    "url": "https://gazozzy.github.io/life-hours-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Translate any purchase price into net work hours, workdays, pre-tax gross earnings required, and inflation-adjusted future invested opportunity cost."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why should I measure purchases in Life Hours instead of dollars?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Money is a proxy for your finite time and energy. Asking 'Is this gadget worth 5.5 full workdays of my life?' creates an immediate psychological filter against impulse spending that a dollar price tag alone rarely triggers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I have to earn more than the sticker price before taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because purchases are paid with after-tax dollars. At a 25% effective tax rate, buying a $1,200 item requires earning $1,600 in gross pre-tax pay ($1,200 / (1 - 0.25))."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find my exact True Net Hourly Wage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you commute or have work-related costs, run your salary through our True Hourly Wage Calculator first so your Life Hours calculation reflects every unpaid hour your job requires."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; margin-bottom: 32px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+    .section-tag { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .hero-result .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 2rem; font-weight: 800; color: var(--warn); margin-top: 4px; line-height: 1.2; }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .stat-box .s-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.03rem; font-weight: 700; margin-top: 2px; }
+    .info-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <header>
+      <h1>Purchase Cost in Life Hours Calculator</h1>
+      <p>Convert any price tag into hours of your life energy, pre-tax income required, and what that cash would grow into if invested instead.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="price">Purchase Price (After Sales Tax)</label>
+            <input type="number" id="price" value="1200" min="0" step="50" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="netWage">Your Net Hourly Wage</label>
+            <input type="number" id="netWage" value="28" min="0.5" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="taxRate">Effective Income Tax (%)</label>
+            <input type="number" id="taxRate" value="24" min="0" max="75" step="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dayHrs">Hours per Workday</label>
+          <input type="number" id="dayHrs" value="8" min="1" max="16" step="0.5" />
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Invested Opportunity Cost Assumptions</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="returnRate">Expected Annual Return (%)</label>
+            <input type="number" id="returnRate" value="8.0" min="0" max="25" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="inflation">Annual Inflation (%)</label>
+            <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.5" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="years">Primary Horizon (Years)</label>
+          <input type="number" id="years" value="20" min="1" max="50" step="1" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">True Life-Energy Cost</div>
+          <div class="value" id="hero-hrs">0.0 Hours</div>
+          <div class="sub" id="hero-sub">0.0 Workdays (0.0 Workweeks) of your time</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Pre-Tax Pay Needed</div>
+            <div class="s-val" id="stat-gross">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label" id="lbl-fv-nom">20-Yr Future Value</div>
+            <div class="s-val" id="stat-fv-nom" style="color:var(--accent-2);">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label" id="lbl-fv-real">In Today's Money</div>
+            <div class="s-val" id="stat-fv-real" style="color:var(--accent);">$0</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="info-box"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>If Invested For</th>
+                <th>Nominal Value</th>
+                <th>Real (Today's $)</th>
+                <th>Real Multiplier</th>
+              </tr>
+            </thead>
+            <tbody id="horizon-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>The 10-Second Impulse Purchase Filter</h2>
+      <p>
+        Inspired by Vicki Robin's classic concept of <em>life energy</em>, this calculator reframes every purchase through two objective questions: <strong>How many full workdays must I trade for this item today?</strong> and <strong>How much future freedom am I giving up by not investing this cash?</strong>
+      </p>
+      <p>
+        If a purchase genuinely improves your health, career, or daily happiness, the trade is well worth it. If it is a short-lived impulse buy, seeing the real hour count and 20-year multiplier makes saying no effortless.
+      </p>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Not sure what your real after-tax hourly wage is?</summary>
+          <p>Factor in commuting time, unpaid prep, and hidden job expenses first using our <a href="/true-hourly-wage/" style="color:var(--accent);">True Hourly Wage Calculator</a>, then paste that exact number into Net Hourly Wage above.</p>
+        </details>
+        <details>
+          <summary>What if the expense repeats every month instead of once?</summary>
+          <p>For recurring bills, memberships, or weekly habits, use our <a href="/subscription-opportunity-cost/" style="color:var(--accent);">Subscription Creep &amp; Habit Opportunity Cost Calculator</a>.</p>
+        </details>
+        <details>
+          <summary>Why is the Real Multiplier lower than the Nominal growth factor?</summary>
+          <p>Inflation erodes future dollars over decades. Dividing nominal growth by cumulative inflation shows how many times your <em>actual purchasing power</em> multiplies—the only number that matters for future retirement spending.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      price: document.getElementById("price"),
+      netWage: document.getElementById("netWage"),
+      taxRate: document.getElementById("taxRate"),
+      dayHrs: document.getElementById("dayHrs"),
+      returnRate: document.getElementById("returnRate"),
+      inflation: document.getElementById("inflation"),
+      years: document.getElementById("years"),
+      heroHrs: document.getElementById("hero-hrs"),
+      heroSub: document.getElementById("hero-sub"),
+      statGross: document.getElementById("stat-gross"),
+      lblFvNom: document.getElementById("lbl-fv-nom"),
+      statFvNom: document.getElementById("stat-fv-nom"),
+      lblFvReal: document.getElementById("lbl-fv-real"),
+      statFvReal: document.getElementById("stat-fv-real"),
+      infoBox: document.getElementById("info-box"),
+      tbody: document.getElementById("horizon-body")
+    };
+
+    function fmt(val, sym) {
+      if (!isFinite(val)) return "N/A";
+      return sym + Math.max(0, val).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const price = Math.max(0, parseFloat(els.price.value) || 0);
+      const wage = Math.max(0.01, parseFloat(els.netWage.value) || 1);
+      const tax = Math.max(0, Math.min(85, parseFloat(els.taxRate.value) || 0)) / 100;
+      const dayH = Math.max(1, parseFloat(els.dayHrs.value) || 8);
+      const rNom = Math.max(0, parseFloat(els.returnRate.value) || 0) / 100;
+      const inf = Math.max(0, parseFloat(els.inflation.value) || 0) / 100;
+      const yrs = Math.max(1, Math.min(50, parseInt(els.years.value, 10) || 20));
+
+      const rReal = ((1 + rNom) / (1 + inf)) - 1;
+      const lifeHrs = price / wage;
+      const workDays = lifeHrs / dayH;
+      const workWeeks = workDays / 5;
+      const grossNeeded = tax < 1 ? price / (1 - tax) : price;
+
+      const fvNom = price * Math.pow(1 + rNom, yrs);
+      const fvReal = price * Math.pow(1 + rReal, yrs);
+
+      els.heroHrs.textContent = `${lifeHrs.toFixed(1)} Hours`;
+      els.heroSub.textContent = `${workDays.toFixed(1)} Workdays (${workWeeks.toFixed(2)} Workweeks) at ${sym}${wage}/hr net`;
+
+      els.statGross.textContent = fmt(grossNeeded, sym);
+      els.lblFvNom.textContent = `${yrs}-Yr Future Value`;
+      els.statFvNom.textContent = fmt(fvNom, sym);
+      els.lblFvReal.textContent = `${yrs}-Yr Today's ${sym}`;
+      els.statFvReal.textContent = fmt(fvReal, sym);
+
+      els.infoBox.innerHTML = `<strong>Reality Check:</strong> To pay <strong>${fmt(price, sym)}</strong> after taxes, you must earn <strong>${fmt(grossNeeded, sym)}</strong> in gross pay and trade <strong>${workDays.toFixed(1)} full workdays</strong>—or give up <strong>${fmt(fvNom, sym)}</strong> (<strong>${fmt(fvReal, sym)}</strong> in today's purchasing power) in ${yrs} years.`;
+
+      const horizons = [5, 10, 15, 20, 30, 40];
+      if (!horizons.includes(yrs)) {
+        horizons.push(yrs);
+        horizons.sort((a, b) => a - b);
+      }
+
+      els.tbody.innerHTML = horizons.map(h => {
+        const nom = price * Math.pow(1 + rNom, h);
+        const real = price * Math.pow(1 + rReal, h);
+        const mult = price > 0 ? real / price : 0;
+        const active = h === yrs ? ' style="background:rgba(56,189,248,0.08); font-weight:700;"' : "";
+        return `<tr${active}>
+          <td>${h} Years${active ? " ★" : ""}</td>
+          <td style="color:var(--accent-2)">${fmt(nom, sym)}</td>
+          <td style="color:var(--accent)">${fmt(real, sym)}</td>
+          <td>${mult.toFixed(2)}x</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
