@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coast FIRE Calculator — Inflation-Adjusted Retirement Simulator</title>
   <meta name="description" content="Calculate your exact Coast FIRE number and find out when you can stop saving for retirement and let compound growth carry your portfolio to your target age." />
+  <link rel="canonical" href="https://usefinmath.com/coast-fire/" />
   <meta property="og:title" content="Coast FIRE Calculator — FinMath Tools" />
   <meta property="og:description" content="Find your Coast FIRE number in today's dollars and see how many years until compound growth does the rest." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/coast-fire/" />
+  <meta property="og:url" content="https://usefinmath.com/coast-fire/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Coast FIRE Calculator",
-    "url": "https://gazozzy.github.io/coast-fire/",
+    "url": "https://usefinmath.com/coast-fire/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate your Coast FIRE target portfolio, projected balance at retirement with zero additional contributions, and time left to reach Coast FIRE."
@@ -32,7 +33,15 @@
         "name": "What is Coast FIRE?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Coast FIRE is the point where you already have enough money invested that, even if you never contribute another dollar to your retirement accounts, compound growth alone will grow your portfolio to your full FIRE number by your target retirement age."
+          "text": "Coast FIRE is the financial milestone where you already have enough invested that, even if you never contribute another dollar to your retirement accounts, compound growth alone will grow your portfolio to your full FIRE number by your target retirement age."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Coast FIRE, Traditional FIRE, and Barista FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Traditional FIRE means you can stop working completely today and live off portfolio withdrawals. Coast FIRE means you stop saving for retirement today but continue earning enough to cover 100% of current living expenses without touching your portfolio. Barista FIRE sits in between: you downshift to part-time work and partially withdraw from your portfolio to bridge the remaining gap."
         }
       },
       {
@@ -40,23 +49,39 @@
         "name": "How is the Coast FIRE Number calculated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your Coast FIRE Number is your full FIRE target discounted back to today using your expected inflation-adjusted real return: Coast FIRE = FIRE Number / (1 + r_real)^t, where t is the number of years until retirement."
+          "text": "Your Coast FIRE Number is your full FIRE target (Annual Retirement Expenses divided by your Safe Withdrawal Rate) discounted back to today using your expected inflation-adjusted real return: Coast FIRE = FIRE Number / (1 + r_real)^t, where t is the number of years until retirement."
         }
       },
       {
         "@type": "Question",
-        "name": "Do I still need to work after reaching Coast FIRE?",
+        "name": "Why does my Coast FIRE Number increase every year?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, you still earn enough to cover your current living expenses until your target retirement age, because you are not withdrawing from your investments yet. However, you no longer need to save for retirement—allowing you to downshift, switch careers, or work fewer hours."
+          "text": "Each passing year leaves one fewer year for compound growth before your target retirement age. Because the discounting exponent t shrinks by 1 every year, your required Coast FIRE threshold grows at the real return rate each year until it converges with your full FIRE number at retirement."
         }
       },
       {
         "@type": "Question",
-        "name": "Why does this calculator use real (inflation-adjusted) returns?",
+        "name": "What return rate should I use for a realistic Coast FIRE plan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Using the Fisher real return equation keeps your Coast FIRE number, retirement expenses, and future portfolio values in today's purchasing power, eliminating guesswork about inflated future dollars."
+          "text": "Many long-term equity planners model a 7% to 8% nominal annual return with 2.5% to 3% inflation, which produces roughly a 4.4% to 5.4% real return. Because Coast FIRE relies heavily on multi-decade compounding, testing a conservative 1% lower return helps ensure your plan stays resilient if markets underperform."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I still need to account for taxes and healthcare after reaching Coast FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Your Annual Retirement Expenses input should include estimated retirement taxes and healthcare costs so your full FIRE target is not underestimated. While coasting, your active income must cover your current living expenses, taxes, and health insurance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if real return is 0% or negative?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If expected investment returns do not exceed inflation, compounding cannot increase your real purchasing power. In that scenario, your Coast FIRE number equals or exceeds your full FIRE number, making coasting mathematically impossible without higher real growth."
         }
       }
     ]
@@ -82,6 +107,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -221,18 +247,27 @@
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
     .note { margin-top: 12px; font-size: 0.82rem; color: var(--warn); }
     .hidden { display: none; }
+
+    /* Content & Editorial Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section ul { margin: 8px 0 16px 20px; color: var(--muted); font-size: 0.93rem; }
+    .content-section li { margin-bottom: 8px; }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
     .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     @media (max-width: 700px) { .formula-grid { grid-template-columns: 1fr; } }
     .formula-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 16px;
     }
-    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 6px; }
+    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-top: 0; margin-bottom: 6px; }
     .formula-box code {
       display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -244,6 +279,99 @@
       margin: 8px 0;
       overflow-x: auto;
     }
+
+    .case-study {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .case-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+    .case-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 680px) { .case-metrics { grid-template-columns: repeat(2, 1fr); } }
+    .case-metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .case-metric span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .case-metric strong { font-size: 1rem; color: var(--text); }
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 3px solid var(--warn);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.89rem;
+      color: #fde68a;
+    }
+    .callout-warn strong { color: #fef3c7; }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .compare-table th, .compare-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .compare-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .compare-table td:first-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details {
       background: var(--card-2);
@@ -407,20 +535,118 @@
     <section class="card content-section">
       <h2>How Coast FIRE Math Works</h2>
       <p>
-        Unlike traditional retirement where you save steadily until age 65, Coast FIRE front-loads your investing early in life. Once your portfolio crosses your Coast FIRE threshold, time and compounding do the heavy lifting—allowing you to drop your retirement savings rate to <strong>0%</strong> and only earn enough to cover current expenses.
+        Traditional retirement planning assumes you save steadily until age 65. <strong>Coast FIRE</strong> flips that timeline by front-loading your investments early in your career. Once your invested portfolio crosses your Coast FIRE threshold, time and compound growth handle the rest—allowing you to drop your retirement savings rate to <strong>0%</strong> and earn only enough to cover your current lifestyle.
       </p>
+      <p>
+        To keep every projection meaningful across 20 to 40 years, this calculator works exclusively in <strong>real (inflation-adjusted) terms</strong>. That means your Full FIRE Target, your Coast FIRE Number today, and every row in the age-by-age schedule are expressed in today's purchasing power—so you never have to guess what groceries or housing will cost decades from now.
+      </p>
+
       <div class="formula-grid">
         <div class="formula-box">
-          <h3>Coast FIRE Number</h3>
+          <h3>1. Coast FIRE Number</h3>
           <code>Coast FIRE = (Expenses / SWR) / (1 + r_real)^t</code>
-          <p>Discounts your full FIRE target back <em>t</em> years to today using the inflation-adjusted real return rate.</p>
+          <p>Takes your full FIRE portfolio target (Annual Expenses ÷ Safe Withdrawal Rate) and discounts it backward by <em>t</em> years remaining until retirement.</p>
         </div>
         <div class="formula-box">
-          <h3>Real Return (Fisher Equation)</h3>
+          <h3>2. Exact Real Return (Fisher Equation)</h3>
           <code>r_real = ((1 + r_nominal) / (1 + inflation)) − 1</code>
-          <p>Keeps all balances and retirement expense goals expressed in today's exact purchasing power.</p>
+          <p>More precise than simple subtraction (<em>r − i</em>), the Fisher equation captures the true compounding rate of your real purchasing power.</p>
         </div>
       </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Worked Case Study: Reaching Coast FIRE in Your 30s</h2>
+      <p>
+        To see how these formulas behave in practice, walk through the default scenario loaded in the simulator above:
+      </p>
+
+      <div class="case-study">
+        <div class="case-header">
+          <span class="case-title">Scenario: Maya, Age 30 — Targeting Full Retirement at Age 65</span>
+          <span class="case-badge">35-Year Compounding Horizon</span>
+        </div>
+        <p>
+          Maya wants <strong>$50,000/year</strong> (in today's dollars) in retirement at age 65 using a standard <strong>4.0% Safe Withdrawal Rate</strong>. She currently has <strong>$120,000</strong> invested in low-cost index funds and contributes <strong>$1,200/month</strong>. She assumes an <strong>8.0%</strong> nominal return and <strong>2.5%</strong> annual inflation.
+        </p>
+
+        <div class="case-metrics">
+          <div class="case-metric">
+            <span>Full FIRE Target</span>
+            <strong>$1,250,000</strong>
+          </div>
+          <div class="case-metric">
+            <span>Fisher Real Return</span>
+            <strong>5.37% / yr</strong>
+          </div>
+          <div class="case-metric">
+            <span>Coast FIRE Today (Age 30)</span>
+            <strong>$200,639</strong>
+          </div>
+          <div class="case-metric">
+            <span>Time to Coast FIRE</span>
+            <strong>6y 8m (Age 36.7)</strong>
+          </div>
+        </div>
+
+        <p>
+          <strong>Step-by-step math:</strong> Dividing $50,000 by 0.04 sets Maya's full retirement target at <strong>$1,250,000</strong>. With a Fisher real return of <code>(1.08 / 1.025) − 1 = 5.366%</code> over 35 years, the 35-year real growth multiplier is <code>(1.05366)^35 ≈ 6.23×</code>. Dividing $1,250,000 by 6.23 gives her Coast FIRE Number today: <strong>$200,639</strong>.
+        </p>
+        <p style="margin-bottom:0;">
+          Because Maya already has $120,000 invested, her current gap is <strong>$80,639</strong>. By continuing to invest $1,200/month, she crosses her rising Coast FIRE line in <strong>6 years and 8 months</strong>—before turning 37. From that point on, she can switch to a lower-stress career, launch a business, or work fewer hours as long as she covers her current living expenses.
+        </p>
+
+        <div class="callout-warn">
+          <strong>Sensitivity Check (Why Conservative Assumptions Matter):</strong> If Maya's nominal return turns out to be just 1% lower (<strong>7.0%</strong> instead of 8.0%, or <strong>4.39%</strong> real), her 35-year multiplier drops from 6.23× to 4.50×—pushing her Coast FIRE Number at age 30 up from <strong>$200,639</strong> to <strong>$277,852</strong> (a ~$77,200 jump). Always stress-test your plan with a 1% lower return before cutting contributions to zero.
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Coast FIRE vs. Traditional FIRE vs. Barista FIRE</h2>
+      <p>
+        Coast FIRE is one of several paths inside the Financial Independence movement. Understanding how it compares to adjacent strategies helps you choose the right milestone for your career and lifestyle:
+      </p>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Still Saving for Retirement?</th>
+              <th>Touching Portfolio Early?</th>
+              <th>Primary Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Coast FIRE</td>
+              <td>No (0% required)</td>
+              <td>No — left untouched to compound</td>
+              <td>Career freedom decades before full retirement without draining investments.</td>
+            </tr>
+            <tr>
+              <td>Barista FIRE</td>
+              <td>No</td>
+              <td>Yes — partial withdrawals</td>
+              <td>Allows immediate transition to low-hour part-time work and health benefits.</td>
+            </tr>
+            <tr>
+              <td>Traditional FIRE</td>
+              <td>No</td>
+              <td>Yes — 100% portfolio-funded</td>
+              <td>Complete work optionality at any age once you hit 25×–30× expenses.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Key Real-World Risks to Factor Into Your Plan</h3>
+      <ul>
+        <li><strong>Investment Fees &amp; Expense Ratios:</strong> Over a 30-year coasting window, a 1% annual advisory or fund fee silently compounds against you and can cut your final portfolio by more than 20%. Model the exact impact using our <a href="/etf-fee-drag/">ETF Fee Drag Calculator</a>.</li>
+        <li><strong>Lifestyle Creep While Coasting:</strong> Your Coast FIRE number is anchored to your projected retirement spending. If higher income during your coasting years permanently raises your baseline lifestyle from $50,000 to $75,000/year, your Full FIRE target rises by 50% and you will need to resume saving.</li>
+        <li><strong>Sequence of Returns Risk Near Retirement:</strong> Even if your average return hits 8% over 35 years, a severe market crash in the final 3–5 years before your target retirement age can delay full retirement. Stress-test your withdrawal phase with our <a href="/sequence-of-returns/">Sequence of Returns Risk Simulator</a>.</li>
+        <li><strong>Taxes &amp; Account Location:</strong> Withdrawals from pre-tax accounts (such as a traditional 401(k) or IRA) are taxed as ordinary income. Make sure your Annual Retirement Expenses input includes an estimate for future taxes and healthcare premiums.</li>
+      </ul>
     </section>
 
     <section class="card content-section">
@@ -428,20 +654,50 @@
       <div class="faq-list">
         <details open>
           <summary>What is the difference between Coast FIRE and regular FIRE?</summary>
-          <p>Regular FIRE means you can stop working completely today. Coast FIRE means you can stop <em>saving for retirement</em> today, while still working to cover your current bills until your portfolio compounds to full FIRE. Compare both with our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a>.</p>
+          <p>Regular FIRE means you can stop working completely today and fund 100% of your living expenses from your portfolio. Coast FIRE means you can stop <em>saving for retirement</em> today, while continuing to earn enough to cover your current bills until compounding carries your portfolio to full FIRE. Compare both timelines with our <a href="/fire-calculator/">FIRE Simulator</a>.</p>
         </details>
         <details>
           <summary>What if I want to downshift to a part-time job right now?</summary>
-          <p>If you plan to partially withdraw from your portfolio while working a low-stress job to cover the rest, check our <a href="/barista-fire/" style="color:var(--accent);">Barista FIRE Calculator</a>.</p>
+          <p>If your part-time job covers 100% of your current living expenses, you are executing pure Coast FIRE. If you need to withdraw a small portion of your portfolio each year to supplement part-time income, model that scenario in our <a href="/barista-fire/">Barista FIRE Calculator</a>.</p>
         </details>
         <details>
           <summary>Why does my Coast FIRE Number increase every year?</summary>
-          <p>Because each passing year leaves one fewer year for compounding before your target retirement age. If you have not hit Coast FIRE yet, your investments must grow faster than the Coast threshold rises.</p>
+          <p>Because each passing year leaves one fewer year for compounding before your target retirement age. Mathematically, as the remaining horizon <em>t</em> shrinks by 1, your Coast FIRE threshold rises by your real return rate each year until it equals your Full FIRE Number at retirement.</p>
+        </details>
+        <details>
+          <summary>What expected return rate is realistic for Coast FIRE?</summary>
+          <p>For a globally diversified, low-cost equity portfolio, many planners model 7%–8% nominal returns and 2.5%–3% inflation (roughly 4.4%–5.4% real). Because Coast FIRE leaves zero margin from new contributions, testing a conservative 4% real return—or building a 10%–15% buffer above your Coast number—provides meaningful downside protection.</p>
+        </details>
+        <details>
+          <summary>Should I stop contributing to my employer 401(k) match after hitting Coast FIRE?</summary>
+          <p>Generally, no. An employer match is an immediate 50% to 100% guaranteed return on those dollars. Even after reaching Coast FIRE, most planners continue contributing just enough to capture the full employer match as a built-in safety margin against lower market returns.</p>
+        </details>
+        <details>
+          <summary>How does Safe Withdrawal Rate (SWR) affect my Coast FIRE target?</summary>
+          <p>Lowering your SWR from 4.0% to 3.5% raises your Full FIRE target from 25× to 28.6× annual expenses—which increases your Coast FIRE Number today by roughly 14.3%. If you plan to retire earlier than 65 or want flexible spending guardrails, explore our <a href="/dynamic-swr/">Dynamic SWR Simulator</a>.</p>
         </details>
         <details>
           <summary>What happens if real return is 0% or negative?</summary>
-          <p>If expected return does not exceed inflation, compounding cannot grow your purchasing power—meaning your Coast FIRE number equals (or exceeds) your full FIRE number.</p>
+          <p>If your expected investment return does not exceed inflation, compounding cannot grow your purchasing power—meaning your Coast FIRE number equals (or exceeds) your full FIRE number and coasting cannot close the gap.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Financial Independence Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE &amp; Early Retirement &rarr;</strong>
+          <span>Calculate your exact years to full Financial Independence with ongoing contributions.</span>
+        </a>
+        <a class="related-card" href="/barista-fire/">
+          <strong>Barista FIRE Calculator &rarr;</strong>
+          <span>Model semi-retirement by pairing part-time income with partial portfolio withdrawals.</span>
+        </a>
+        <a class="related-card" href="/sequence-of-returns/">
+          <strong>Sequence of Returns Risk &rarr;</strong>
+          <span>See how an early bear market impacts portfolio longevity near retirement.</span>
+        </a>
       </div>
     </section>
 
