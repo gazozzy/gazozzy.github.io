@@ -3,24 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy &amp; Disclaimer — FinMath Tools</title>
-  <meta name="description" content="Privacy Policy, cookie notice, and educational disclaimer for FinMath Tools." />
+  <title>Privacy Policy — FinMath Tools</title>
+  <meta name="description" content="Read the FinMath Tools Privacy Policy covering local client-side calculations, GitHub Pages hosting logs, Google AdSense cookies, and GDPR/CCPA rights." />
+  <link rel="canonical" href="https://usefinmath.com/privacy.html" />
+  <meta property="og:title" content="Privacy Policy — FinMath Tools" />
+  <meta property="og:description" content="How FinMath Tools protects your privacy with client-side calculations, transparent cookie disclosures, and user data rights." />
+  <meta property="og:url" content="https://usefinmath.com/privacy.html" />
+  <meta property="og:type" content="website" />
   <style>
     :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:20px 16px 48px; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:20px 16px 48px; -webkit-font-smoothing:antialiased; }
     .container { max-width:820px; margin:0 auto; }
     .topnav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:28px; padding-bottom:14px; border-bottom:1px solid var(--border); }
-    .topnav .brand { font-weight:800; color:var(--text); text-decoration:none; margin-right:auto; }
-    .topnav a.nav-link { color:var(--muted); text-decoration:none; font-size:0.86rem; font-weight:600; padding:6px 10px; border-radius:6px; }
+    .topnav .brand { font-weight:800; color:var(--text); text-decoration:none; margin-right:auto; font-size:1.05rem; }
+    .topnav a.nav-link { color:var(--muted); text-decoration:none; font-size:0.86rem; font-weight:600; padding:6px 10px; border-radius:6px; transition:color 0.15s, background 0.15s; }
     .topnav a.nav-link:hover, .topnav a.nav-link.active { color:var(--text); background:var(--card); }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:28px; }
-    h1 { font-size:1.65rem; margin-bottom:6px; }
-    .updated { font-size:0.85rem; color:var(--muted); margin-bottom:20px; }
-    h2 { font-size:1.15rem; margin-top:22px; margin-bottom:8px; color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:32px; }
+    .eyebrow { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px; }
+    h1 { font-size:1.75rem; line-height:1.25; margin-bottom:6px; color:var(--text); }
+    .updated { font-size:0.85rem; color:var(--muted); margin-bottom:18px; }
+    .lead { color:#cbd5e1; font-size:0.96rem; margin-bottom:22px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    h2 { font-size:1.15rem; margin-top:24px; margin-bottom:10px; color:var(--accent); }
     p { color:var(--muted); font-size:0.95rem; margin-bottom:12px; }
+    p strong, li strong { color:var(--text); }
+    ul { margin:10px 0 16px 20px; color:var(--muted); font-size:0.95rem; }
+    li { margin-bottom:9px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .highlight-box { background:rgba(56,189,248,0.08); border-left:3px solid var(--accent); border-radius:6px; padding:16px 18px; margin:16px 0 18px; }
+    .highlight-box p { margin-bottom:0; color:#cbd5e1; font-size:0.94rem; }
     footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:var(--muted); font-size:0.82rem; }
     footer a { color:var(--accent); text-decoration:none; margin-left:12px; }
+    footer a:hover { text-decoration:underline; }
+    @media (max-width:600px) { .card { padding:22px 18px; } h1 { font-size:1.45rem; } }
   </style>
 </head>
 <body>
@@ -33,20 +49,82 @@
     </nav>
 
     <article class="card">
-      <h1>Privacy Policy &amp; Disclaimer</h1>
-      <p class="updated">Last updated: December 2026</p>
+      <span class="eyebrow">Legal &amp; Privacy</span>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last Updated: December 4, 2026</p>
+      <p class="lead">
+        At FinMath Tools (<strong>https://usefinmath.com</strong>), we respect your privacy and are committed to transparency regarding how information is handled when you visit our website. This Privacy Policy explains what data is—and is not—collected, how third-party services operate on our site, and what rights you have under applicable privacy laws.
+      </p>
 
-      <h2>1. Local Calculation Privacy</h2>
-      <p>All calculations performed on FinMath Tools run entirely inside your web browser using client-side JavaScript. Numbers you enter into any calculator (such as income, savings, loan balances, or interest rates) are never transmitted to, stored on, or logged by our servers.</p>
+      <h2>1. Local Client-Side Calculations (No Storage of Financial Inputs)</h2>
+      <div class="highlight-box">
+        <p>
+          All financial and mathematical calculators on FinMath Tools run entirely on the client side (locally within your web browser). Any figures you enter—such as income, savings, debt balances, interest rates, or age—are processed exclusively on your device and are never transmitted to, logged by, or stored on our servers.
+        </p>
+      </div>
+      <p>
+        We do not require user accounts, logins, subscriptions, or personal profiles to access any tool on this website.
+      </p>
 
-      <h2>2. Cookies &amp; Third-Party Services</h2>
-      <p>FinMath Tools is hosted as a static website. We do not require user accounts or collect personally identifiable information directly. Third-party services—such as search engines, analytics providers, or advertising networks (including Google AdSense, if enabled)—may use cookies or web beacons to serve relevant content and measure site traffic in accordance with their own privacy policies.</p>
+      <h2>2. Automatically Collected Technical Information (Hosting &amp; Server Logs)</h2>
+      <p>
+        FinMath Tools is hosted on <strong>GitHub Pages</strong>, a static web hosting service provided by GitHub, Inc. When you access this website, GitHub Pages may automatically collect and log standard technical information—such as your IP address, browser type, operating system, referring URL, and access timestamps—for security, abuse prevention, and service reliability.
+      </p>
+      <p>
+        This technical infrastructure processing is governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+      </p>
 
-      <h2>3. Financial &amp; Educational Disclaimer</h2>
-      <p>All calculators, formulas, and explanations provided on FinMath Tools are for informational and educational purposes only. They do not constitute financial, investment, legal, or tax advice. Always verify critical financial decisions with a qualified professional or your financial institution.</p>
+      <h2>3. Information You Voluntarily Provide</h2>
+      <p>
+        If you contact us directly via email or through our <a href="/contact.html">Contact page</a>, we receive only the information you choose to share (such as your name, email address, and message content). We use this information solely to respond to your inquiry, resolve technical feedback, or improve our calculators. We never add your email address to marketing lists, nor do we sell or rent it to third parties.
+      </p>
 
-      <h2>4. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy as new tools or features are added. Any updates will be posted directly on this page.</p>
+      <h2>4. Cookies, Third-Party Advertising, and Google AdSense</h2>
+      <p>
+        To keep FinMath Tools free to use, we may partner with third-party advertising networks, including <strong>Google AdSense</strong>. Please note the following regarding advertising cookies:
+      </p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies and similar technologies to serve ads based on a user's prior visits to this website or other websites across the internet.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve personalized ads to you based on your browsing activity on this site and/or other sites on the internet.</li>
+        <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+        <li>Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a> (U.S.) or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">Your Online Choices</a> (European Union).</li>
+        <li>For more details on how Google collects and processes data when you visit partner websites, please review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+      </ul>
+      <p>
+        You may also disable, block, or clear cookies at any time through your individual web browser settings. Disabling cookies does not affect the core mathematical functionality of our calculators.
+      </p>
+
+      <h2>5. External Links</h2>
+      <p>
+        Our website may include links to external documentation, reference sources, or third-party websites. We do not control and are not responsible for the privacy practices, security, or content of external sites. We encourage you to review the privacy policy of any external website you visit.
+      </p>
+
+      <h2>6. Your Privacy Rights (GDPR &amp; CCPA/CPRA)</h2>
+      <p>
+        Depending on your jurisdiction, you may have specific legal rights regarding personal data processed in connection with your visit:
+      </p>
+      <ul>
+        <li><strong>European Economic Area (EEA) &amp; UK Residents (GDPR):</strong> You have the right to request access to, rectification of, or erasure of personal data we may hold (such as direct email correspondence), to restrict or object to certain processing, and to withdraw consent for non-essential advertising cookies at any time.</li>
+        <li><strong>California Residents (CCPA/CPRA):</strong> You have the right to know what categories of personal information are collected, to request deletion of personal information, to opt out of the "sale" or "sharing" of personal information for cross-context behavioral advertising (via the opt-out links in Section 4), and not to receive discriminatory treatment for exercising your privacy rights.</li>
+      </ul>
+      <p>
+        Because FinMath Tools does not maintain user accounts or store calculator inputs on servers, we generally do not possess personally identifiable data about visitors beyond direct correspondence you voluntarily initiate.
+      </p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        FinMath Tools is intended for a general audience and is not directed to children under the age of 13 (or 16 in the EEA). We do not knowingly collect personally identifiable information from children. If you believe a child has submitted personal information via direct contact, please notify us so we can promptly delete it.
+      </p>
+
+      <h2>8. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy periodically to reflect changes in our practices, technologies, or applicable legal requirements. Any updates will be published on this page with a revised "Last Updated" date. Continued use of the website after changes are posted constitutes acceptance of the updated policy.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions regarding this Privacy Policy or wish to exercise any applicable privacy rights, please contact us through our <a href="/contact.html">Contact page</a>.
+      </p>
     </article>
 
     <footer>
