@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Variable Safe Withdrawal Rate (Dynamic SWR) Calculator — Guardrails Simulator</title>
   <meta name="description" content="Compare a fixed inflation-adjusted withdrawal rate against a dynamic guardrails (Guyton-Klinger) strategy across bear markets and volatile cycles." />
-  <meta property="og:title" content="Dynamic SWR & Guardrails Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/dynamic-swr/" />
+  <meta property="og:title" content="Dynamic SWR &amp; Guardrails Calculator — FinMath Tools" />
   <meta property="og:description" content="Simulate how flexible spending guardrails protect your retirement portfolio compared to the rigid 4% rule." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/dynamic-swr/" />
+  <meta property="og:url" content="https://usefinmath.com/dynamic-swr/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Variable Safe Withdrawal Rate (Dynamic SWR) Calculator",
-    "url": "https://gazozzy.github.io/dynamic-swr/",
+    "url": "https://usefinmath.com/dynamic-swr/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Simulate dynamic retirement withdrawal guardrails vs. fixed inflation-adjusted withdrawals under different market crash scenarios."
@@ -45,10 +46,34 @@
       },
       {
         "@type": "Question",
+        "name": "When does Dynamic SWR outperform the fixed 4% rule most?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dynamic guardrails deliver their biggest advantage during severe early bear markets or prolonged flat decades. Small, temporary 10% spending trims prevent you from liquidating too many shares at depressed prices, stopping the depletion spiral that exhausts a rigid fixed-withdrawal portfolio."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "What is the main trade-off of Variable SWR?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Income variability. You trade guaranteed flat annual spending for higher portfolio survival and potentially higher lifetime spending during bull markets. It works best when a portion of your retirement budget is flexible (travel, dining, hobbies)."
+          "text": "Income variability. You trade guaranteed flat annual spending for higher portfolio survival and potentially higher lifetime spending during bull markets. It works best when at least 20% to 25% of your retirement budget is flexible discretionary spending such as travel, dining, or hobbies."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can multiple spending cuts happen in consecutive years?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. During a deep multi-year bear market, your current withdrawal rate may remain above the upper guardrail for two or three consecutive years, triggering stacked 10% trims. Many retirees pair guardrails with a hard spending floor—covering essential bills—or a 1–2 year cash reserve to cushion consecutive cuts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do guardrails interact with Social Security or pension income?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Guaranteed inflation-adjusted income like Social Security or a pension covers a baseline slice of your fixed expenses. Because your portfolio only funds the remaining gap, a 10% guardrail cut to portfolio withdrawals translates into a much smaller percentage change to your total household spending."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -137,9 +163,142 @@
     .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
     .badge-cut { background: rgba(244, 63, 94, 0.2); color: var(--danger); }
     .badge-raise { background: rgba(34, 197, 94, 0.2); color: var(--accent-2); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section ul { margin: 8px 0 16px 20px; color: var(--muted); font-size: 0.93rem; }
+    .content-section li { margin-bottom: 8px; }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* 3-Zone Guardrail Decision Strip */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 740px) { .zone-grid { grid-template-columns: 1fr; } }
+    .zone-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .zone-card.cut { border-top-color: var(--danger); }
+    .zone-card.hold { border-top-color: var(--accent); }
+    .zone-card.raise { border-top-color: var(--accent-2); }
+    .zone-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .zone-card.cut .zone-label { color: var(--danger); }
+    .zone-card.hold .zone-label { color: var(--accent); }
+    .zone-card.raise .zone-label { color: var(--accent-2); }
+    .zone-trigger { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .zone-card p { font-size: 0.86rem; margin-bottom: 0; line-height: 1.5; }
+
+    /* Step-by-Step Stress Test Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .timeline { grid-template-columns: 1fr; } }
+    .tl-step {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tl-head strong { color: var(--text); font-size: 0.92rem; }
+    .tl-ret { font-size: 0.8rem; font-weight: 700; }
+    .tl-ret.neg { color: var(--danger); }
+    .tl-ret.pos { color: var(--accent-2); }
+    .tl-step p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.5; }
+
+    /* Flexible Budget Split */
+    .budget-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) { .budget-split { grid-template-columns: 1fr; } }
+    .budget-col {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .budget-col h3 { margin-top: 0; font-size: 0.96rem; margin-bottom: 8px; }
+    .budget-col.core h3 { color: var(--accent); }
+    .budget-col.flex h3 { color: var(--accent-2); }
+    .budget-col ul { margin-bottom: 0; font-size: 0.88rem; }
+
+    /* Strategy Comparison Table */
+    .strat-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .strat-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    .strat-table th, .strat-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .strat-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .strat-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .strat-table tr:last-child td { border-bottom: none; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -275,13 +434,128 @@
     </div>
 
     <section class="card content-section">
-      <h2>How Guardrails (Guyton-Klinger) Rules Work</h2>
+      <h2>The 3 Decision Zones of Guyton-Klinger Guardrails</h2>
       <p>
-        With a <strong>±20% guardrail band</strong> and a <strong>10% adjustment</strong> on a 5.0% initial withdrawal rate, your upper trigger is 6.0% and your lower trigger is 4.0%.
+        The classic 4% rule acts like an autopilot that ignores market storms—withdrawing the same inflation-adjusted paycheck even if your portfolio drops 40%. Developed by Jonathan Guyton and William Klinger, the <strong>Guardrails Strategy</strong> replaces blind withdrawals with a simple annual check: divide your planned inflation-adjusted withdrawal by your current portfolio balance (<span class="inline-code">Current WR = Planned Draw / Balance</span>) and act only if it crosses a boundary.
       </p>
       <p>
-        Each year, if a market drop pushes your current withdrawal rate above 6.0%, you trim that year's spending by 10% to preserve capital. Conversely, if strong returns push your withdrawal rate below 4.0%, you reward yourself with a 10% spending raise.
+        Using the simulator's default <strong>5.0% initial rate</strong> with a <strong>±20% guardrail band</strong> and <strong>10% adjustment</strong>, every year falls into one of three zones:
       </p>
+
+      <div class="zone-grid">
+        <div class="zone-card cut">
+          <div class="zone-label">Capital Preservation Rule</div>
+          <div class="zone-trigger">Current WR &gt; 6.0%</div>
+          <p>A market drop has pushed your withdrawal rate too high. You trim this year's planned spending by <strong>10%</strong> to avoid selling too many shares at depressed prices.</p>
+        </div>
+        <div class="zone-card hold">
+          <div class="zone-label">Neutral Comfort Zone</div>
+          <div class="zone-trigger">4.0% &le; Current WR &le; 6.0%</div>
+          <p>Your plan is on track. You take your normal inflation-adjusted raise (e.g., <strong>+2.5%</strong>) with zero disruption to your retirement lifestyle.</p>
+        </div>
+        <div class="zone-card raise">
+          <div class="zone-label">Prosperity Rule</div>
+          <div class="zone-trigger">Current WR &lt; 4.0%</div>
+          <p>Strong market gains have grown your portfolio ahead of schedule. You give yourself a <strong>+10% raise</strong> so you can enjoy your wealth rather than over-saving.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Inside the Stress Test: How Guardrails Stop an Early Bear Market Spiral</h2>
+      <p>
+        In the default <strong>Early Bear Market</strong> scenario loaded above ($1,000,000 starting portfolio, 5.0% initial draw, 2.5% inflation), watch what happens in the critical first three years when returns hit <strong>-28%</strong>, <strong>-14%</strong>, and <strong>+5%</strong>:
+      </p>
+
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-head">
+            <strong>Year 1: The Crash Hits</strong>
+            <span class="tl-ret neg">-28.0%</span>
+          </div>
+          <p>Both strategies withdraw <strong>$50,000</strong> at the start of Year 1. After the -28% drop, both portfolios finish Year 1 at exactly <strong>$684,000</strong>.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-head">
+            <strong>Year 2: Upper Guardrail Fires</strong>
+            <span class="tl-ret neg">-14.0%</span>
+          </div>
+          <p>The fixed rule raises spending to <strong>$51,250</strong> (7.49% of the portfolio). Guardrails sees 7.49% &gt; 6.0% and trims Year 2 spending by 10% to <strong>$46,125</strong>, preserving $5,125 of invested capital.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-head">
+            <strong>Year 3+: Breaking the Spiral</strong>
+            <span class="tl-ret pos">+5.0%</span>
+          </div>
+          <p>Fixed spending climbs again to <strong>$52,531</strong> (9.65% of remaining balance) and eventually exhausts the portfolio. Guardrails trims to <strong>$42,550</strong> and keeps moderating until recovery pushes the rate safely back inside the 4%–6% zone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>How to Structure a Retirement Budget for Dynamic SWR</h2>
+      <p>
+        Dynamic guardrails fail in real life only when 100% of a retiree's withdrawal goes toward rigid fixed bills. Before choosing a 4.5%–5.0% starting rate, separate your annual spending into two buckets—if your <strong>flexible bucket makes up at least 20%–25%</strong> of your withdrawals, a 10% bear-market trim requires zero sacrifice to your core security:
+      </p>
+
+      <div class="budget-split">
+        <div class="budget-col core">
+          <h3>Core Essential Floor (75%–80%)</h3>
+          <ul>
+            <li>Housing, property taxes, and home maintenance</li>
+            <li>Groceries, utilities, and baseline transportation</li>
+            <li>Health insurance premiums and medical out-of-pocket costs</li>
+            <li>Estimated taxes on retirement withdrawals</li>
+          </ul>
+        </div>
+        <div class="budget-col flex">
+          <h3>Flexible Guardrail Buffer (20%–25%)</h3>
+          <ul>
+            <li>International travel and discretionary vacations</li>
+            <li>Dining out, entertainment, and hobby upgrades</li>
+            <li>Early vehicle replacements or optional home renovations</li>
+            <li>Charitable giving or family gifts that can pause in down years</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Comparing the 3 Major Retirement Withdrawal Methods</h3>
+      <div class="strat-wrap">
+        <table class="strat-table">
+          <thead>
+            <tr>
+              <th>Withdrawal Method</th>
+              <th>Starting Rate</th>
+              <th>Year-to-Year Paycheck</th>
+              <th>Depletion Risk</th>
+              <th>Best Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fixed Rule (4% Rule)</td>
+              <td>Low (3.5%–4.0%)</td>
+              <td>Smooth (tracks inflation)</td>
+              <td>Moderate in early crashes</td>
+              <td>Retirees with mostly fixed bills who want predictable income.</td>
+            </tr>
+            <tr>
+              <td>Dynamic Guardrails</td>
+              <td>Higher (4.5%–5.2%)</td>
+              <td>Mostly smooth; rare ±10% shifts</td>
+              <td>Very Low</td>
+              <td>Retirees with 20%+ discretionary spending who want higher starting pay.</td>
+            </tr>
+            <tr>
+              <td>Constant Percentage</td>
+              <td>Any (e.g., 5% of balance)</td>
+              <td>Highly volatile (tracks market)</td>
+              <td>Mathematically Zero</td>
+              <td>Investors with large pension/Social Security floors covering core bills.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -289,16 +563,46 @@
       <div class="faq-list">
         <details open>
           <summary>When does Dynamic SWR outperform the fixed 4% rule most?</summary>
-          <p>During severe early bear markets or prolonged flat decades. Select "Early Bear Market" or "Lost First Decade" above to watch how small 10% temporary cuts prevent total portfolio depletion while the fixed strategy runs out of money.</p>
+          <p>During severe early bear markets or prolonged flat decades. Select "Early Bear Market" or "Lost First Decade" above to watch how temporary 10% cuts prevent total portfolio depletion while the rigid fixed strategy runs out of money.</p>
+        </details>
+        <details>
+          <summary>Why can dynamic withdrawal strategies start higher than 4%?</summary>
+          <p>The fixed 4% rule has to survive the worst historical market crashes without ever reducing spending by a single dollar. Agreeing to trim discretionary spending by 10% during deep downturns removes the worst tail risk, allowing many retirees to start safely at 4.5% to 5.0%.</p>
+        </details>
+        <details>
+          <summary>Can multiple 10% cuts happen back-to-back in a severe crash?</summary>
+          <p>Yes. As seen in the Early Bear Market scenario above, if markets fall for two or more consecutive years, the upper guardrail can trigger in consecutive years until the withdrawal rate drops back below the ceiling. Pairing guardrails with a 1–2 year cash bucket helps smooth out back-to-back cuts.</p>
         </details>
         <details>
           <summary>How does this relate to Sequence of Returns Risk?</summary>
-          <p>Dynamic guardrails are one of the strongest mathematical defenses against early crashes. To see the pure impact of return ordering on a fixed rule, test our <a href="/sequence-of-returns/" style="color:var(--accent);">Sequence of Returns Risk Simulator</a>.</p>
+          <p>Dynamic guardrails are one of the strongest mathematical defenses against early crashes. To isolate the pure impact of return ordering on a fixed withdrawal rule, test our <a href="/sequence-of-returns/">Sequence of Returns Risk Simulator</a>.</p>
         </details>
         <details>
-          <summary>What if I need to know my base FIRE number first?</summary>
-          <p>Calculate your baseline portfolio target in our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a>, then come back here to test whether a flexible 4.5%–5.0% starting rate fits your risk tolerance.</p>
+          <summary>How do guardrails work if I also have Social Security or a pension?</summary>
+          <p>Guaranteed income covers a portion of your core essential bills, reducing how much you draw from investments. For example, if Social Security covers half of your total budget, a 10% guardrail trim to your portfolio withdrawal only reduces your total household spending by 5%.</p>
         </details>
+        <details>
+          <summary>What if I need to know my base FIRE number or early withdrawal rules first?</summary>
+          <p>Calculate your baseline portfolio target in our <a href="/fire-calculator/">FIRE Simulator</a>, or if you plan to retire before age 59.5, check penalty-free 401(k) access rules in our <a href="/rule-of-55/">Rule of 55 Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Retirement &amp; Withdrawal Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/sequence-of-returns/">
+          <strong>Sequence of Returns Risk &rarr;</strong>
+          <span>See how identical average returns produce wildly different outcomes when crashes hit early.</span>
+        </a>
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE &amp; Early Retirement &rarr;</strong>
+          <span>Calculate your baseline FIRE target and years to Financial Independence.</span>
+        </a>
+        <a class="related-card" href="/barista-fire/">
+          <strong>Barista FIRE Calculator &rarr;</strong>
+          <span>Lower your portfolio withdrawal rate by pairing part-time work with semi-retirement.</span>
+        </a>
       </div>
     </section>
 
@@ -409,7 +713,6 @@
           }
         }
 
-        // Fixed execution
         let actualFixW = 0;
         if (balFix > 0) {
           actualFixW = Math.min(balFix, wFix);
@@ -421,7 +724,6 @@
           }
         }
 
-        // Dynamic execution
         let actualDynW = 0;
         if (balDyn > 0) {
           actualDynW = Math.min(balDyn, wDyn);
