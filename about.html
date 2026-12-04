@@ -3,217 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — FinMath Tools</title>
-  <meta name="description" content="Learn about FinMath Tools, our mission to provide 35 free, accurate, privacy-first financial and mathematical calculators directly in your browser." />
+  <title>About Us &amp; Methodology — FinMath Tools</title>
+  <meta name="description" content="Learn about FinMath Tools, our mathematical modeling standards, and how we build 35 transparent, privacy-first financial calculators." />
   <link rel="canonical" href="https://usefinmath.com/about.html" />
-  <meta property="og:title" content="About Us — FinMath Tools" />
+  <meta property="og:title" content="About Us &amp; Methodology — FinMath Tools" />
   <meta property="og:description" content="Independent, browser-based suite of 35 specialized financial and mathematical calculators designed for clarity, speed, and privacy." />
   <meta property="og:url" content="https://usefinmath.com/about.html" />
   <meta property="og:type" content="website" />
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --navy: #0f172a;
-      --text: #1e293b;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.72;
-      -webkit-font-smoothing: antialiased;
-    }
-    header {
-      background: var(--navy);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .nav-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.02em;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-    nav a:hover, nav a.active {
-      color: #ffffff;
-    }
-    main {
-      max-width: 820px;
-      margin: 36px auto 56px;
-      padding: 0 20px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 40px 44px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 2rem;
-      line-height: 1.25;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-    .lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-    h2 {
-      font-size: 1.28rem;
-      color: var(--navy);
-      margin-top: 30px;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    p {
-      margin-bottom: 14px;
-      color: var(--text);
-    }
-    ul {
-      margin: 12px 0 18px 22px;
-    }
-    li {
-      margin-bottom: 10px;
-    }
-    li strong {
-      color: var(--navy);
-    }
-    .highlight-box {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      padding: 18px 20px;
-      margin: 24px 0;
-    }
-    .highlight-box p {
-      margin-bottom: 0;
-      font-size: 0.97rem;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    a:hover {
-      color: #1d4ed8;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 28px 20px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .footer-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .footer-links a:hover {
-      color: var(--navy);
-      text-decoration: underline;
-    }
-    @media (max-width: 640px) {
-      .card { padding: 26px 20px; }
-      h1 { font-size: 1.65rem; }
-    }
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:20px 16px 48px; -webkit-font-smoothing:antialiased; }
+    .container { max-width:820px; margin:0 auto; }
+    .topnav { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:28px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    .topnav .brand { font-weight:800; color:var(--text); text-decoration:none; margin-right:auto; font-size:1.05rem; }
+    .topnav a.nav-link { color:var(--muted); text-decoration:none; font-size:0.86rem; font-weight:600; padding:6px 10px; border-radius:6px; transition:color 0.15s, background 0.15s; }
+    .topnav a.nav-link:hover, .topnav a.nav-link.active { color:var(--text); background:var(--card); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:32px; }
+    .eyebrow { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px; }
+    h1 { font-size:1.75rem; line-height:1.25; margin-bottom:14px; color:var(--text); }
+    .lead { color:#cbd5e1; font-size:1rem; margin-bottom:22px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    h2 { font-size:1.15rem; margin-top:24px; margin-bottom:10px; color:var(--accent); }
+    p { color:var(--muted); font-size:0.95rem; margin-bottom:12px; }
+    p strong, li strong { color:var(--text); }
+    ul { margin:10px 0 16px 20px; color:var(--muted); font-size:0.95rem; }
+    li { margin-bottom:9px; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .highlight-box { background:rgba(56,189,248,0.08); border-left:3px solid var(--accent); border-radius:6px; padding:16px 18px; margin:20px 0; }
+    .highlight-box p { margin-bottom:0; color:#cbd5e1; font-size:0.94rem; }
+    footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:var(--muted); font-size:0.82rem; }
+    footer a { color:var(--accent); text-decoration:none; margin-left:12px; }
+    footer a:hover { text-decoration:underline; }
+    @media (max-width:600px) { .card { padding:22px 18px; } h1 { font-size:1.45rem; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">
-        <span class="brand-badge">FM</span>
-        <span>FinMath Tools</span>
-      </a>
-      <nav aria-label="Main Navigation">
-        <a href="/">All Calculators</a>
-        <a href="/about.html" class="active">About</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Use</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <div class="container">
+    <nav class="topnav">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link active">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
 
-  <main>
     <article class="card">
       <span class="eyebrow">About FinMath Tools</span>
       <h1>Clear, Transparent Financial Math—Free for Everyone</h1>
       <p class="lead">
-        FinMath Tools (<strong>usefinmath.com</strong>) is an independent, browser-based suite of 35 specialized financial and mathematical calculators built to make rigorous personal finance modeling fast, understandable, and accessible without paywalls or sign-ups.
+        FinMath Tools (<strong>usefinmath.com</strong>) is an independent, browser-based suite of 35 specialized financial and mathematical calculators built to replace bloated, ad-heavy spreadsheets with fast, transparent, and accessible modeling—without paywalls or sign-ups.
       </p>
 
       <h2>Our Mission</h2>
@@ -221,7 +59,7 @@
         Meaningful financial decisions—whether evaluating a mortgage, planning for early retirement, comparing compensation packages, or structuring a debt payoff plan—depend on multi-variable math that is often locked behind complex spreadsheets, subscriptions, or lead-generation funnels.
       </p>
       <p>
-        FinMath Tools exists to remove that friction. Every calculator on this platform is completely free to use, requires no account registration, and provides immediate, transparent projections without sales pitches or hidden prompts.
+        FinMath Tools exists to eliminate that friction. Every calculator on this platform is completely free to use, requires no account registration, and provides immediate, transparent projections without sales pitches or hidden prompts.
       </p>
 
       <h2>What We Cover</h2>
@@ -229,30 +67,30 @@
         Our portfolio of 35 interactive calculators spans five core areas of personal finance and quantitative planning:
       </p>
       <ul>
-        <li><strong>Retirement &amp; FIRE Planning:</strong> Traditional retirement models alongside specialized frameworks including Coast FIRE, Barista FIRE, Lean vs. Fat FIRE, Sequence of Returns Risk, Dynamic Safe Withdrawal Rates (SWR), and the Rule of 55.</li>
-        <li><strong>Investing &amp; Wealth Growth:</strong> Compound interest projections, inflation-adjusted return modeling, opportunity cost analysis, and long-term portfolio growth scenarios.</li>
-        <li><strong>Debt &amp; Loan Management:</strong> Amortization schedules, loan payoff comparisons, credit card interest projections, and structured debt reduction strategies.</li>
-        <li><strong>Income, Compensation &amp; Taxes:</strong> Salary breakdowns, marginal vs. effective tax bracket modeling, and net take-home pay estimates.</li>
-        <li><strong>Budgeting &amp; Everyday Finance:</strong> Practical allocation frameworks, emergency fund sizing, rent-versus-buy comparisons, and recurring expense opportunity cost calculators.</li>
+        <li><strong>FIRE &amp; Retirement Planning:</strong> Traditional retirement models alongside specialized frameworks including Coast FIRE, Barista FIRE, Lean vs. Fat FIRE, Sequence of Returns Risk, Dynamic Safe Withdrawal Rates (SWR), and the Rule of 55.</li>
+        <li><strong>Investing &amp; Portfolio Growth:</strong> Compound interest projections, Fisher inflation-adjusted real returns, ETF fee drag, opportunity cost analysis, and long-term wealth scenarios.</li>
+        <li><strong>Debt &amp; Real Estate:</strong> Full loan amortization schedules, rent-versus-buy comparisons, credit card interest modeling, and structured debt reduction strategies.</li>
+        <li><strong>Income &amp; Career:</strong> Salary breakdowns, marginal vs. effective tax bracket modeling, and net take-home pay estimates.</li>
+        <li><strong>Budgeting &amp; Habits:</strong> Practical allocation frameworks, emergency fund sizing, and recurring expense opportunity cost calculators.</li>
       </ul>
 
-      <h2>Methodology &amp; Mathematical Standards</h2>
+      <h2>Our Mathematical Standards</h2>
       <p>
-        Every tool on FinMath Tools is engineered around established, peer-recognized financial and mathematical formulas—including standard time-value-of-money equations, periodic compounding models, loan amortization identities, and marginal tax step functions.
+        Every simulator on FinMath Tools is engineered around established, peer-recognized financial and mathematical formulas—including time-value-of-money equations, periodic compounding models, loan amortization identities, and marginal tax step functions.
       </p>
       <p>
-        Where practical, each calculator page includes clear explanations of underlying assumptions, key definitions, and frequently asked questions so you can understand not only <em>what</em> the output is, but <em>why</em> the numbers behave the way they do. Reference parameters and formulas are reviewed periodically to maintain clarity and reliability.
+        Where practical, each calculator page exposes the underlying assumptions, key definitions, and frequently asked questions so you can understand not only <em>what</em> the output is, but <em>why</em> the numbers behave the way they do. Reference parameters and formulas are reviewed periodically to maintain clarity and reliability.
       </p>
 
       <div class="highlight-box">
         <p>
-          <strong>Privacy-First Engineering:</strong> Personal finance involves sensitive numbers. Unlike platforms that transmit your income, savings, or debt balances to remote servers for profiling, FinMath Tools executes all calculations locally inside your web browser using client-side JavaScript. Your financial inputs are never stored in a database, never tied to a personal profile, and never sold to third parties.
+          <strong>Zero-Tracking Architecture:</strong> Personal finance involves sensitive numbers. Unlike platforms that transmit your income, savings, or debt balances to remote servers for profiling, FinMath Tools executes all calculations 100% client-side inside your web browser. Your financial inputs are never stored in a database, never tied to a personal profile, and never sold to third parties.
         </p>
       </div>
 
       <h2>Editorial Independence &amp; How We Stay Free</h2>
       <p>
-        FinMath Tools operates independently. We do not accept paid placements to manipulate calculator outputs, nor do we skew financial models to promote specific lenders, brokerages, or financial products.
+        FinMath Tools operates independently. We do not sell financial products, originate loans, or accept paid placements to manipulate calculator outputs or skew financial models toward specific lenders or brokerages.
       </p>
       <p>
         To cover domain registration, maintenance, and ongoing development costs while keeping all 35 tools free, this website may display non-intrusive third-party advertisements (such as Google AdSense). Advertising partners have zero influence over our mathematical formulas, assumptions, or editorial explanations.
@@ -260,22 +98,19 @@
 
       <h2>Feedback &amp; Continuous Improvement</h2>
       <p>
-        Accuracy, speed, and usability are ongoing priorities. If you spot an edge case, want to suggest a new financial calculator, or would like to report a technical issue, please get in touch through our <a href="/contact.html">Contact page</a>.
+        Accuracy, speed, and usability are ongoing priorities. If you spot an edge case, want to suggest a new financial calculator, or would like to report a technical issue, please reach out through our <a href="/contact.html">Contact page</a>.
       </p>
     </article>
-  </main>
 
-  <footer>
-    <div class="footer-wrap">
-      <span>&copy; 2026 FinMath Tools. All rights reserved.</span>
-      <div class="footer-links">
-        <a href="/">Home</a>
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
         <a href="/about.html">About</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Use</a>
         <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
