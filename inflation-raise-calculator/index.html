@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inflation-Adjusted Raise Calculator — Real Pay Increase vs. Pay Cut</title>
   <meta name="description" content="Check whether your salary raise actually beat inflation or resulted in a real pay cut. Calculate your break-even salary, real raise percentage, and 10-year purchasing power trend." />
+  <link rel="canonical" href="https://usefinmath.com/inflation-raise-calculator/" />
   <meta property="og:title" content="Inflation-Adjusted Raise Calculator — FinMath Tools" />
   <meta property="og:description" content="See your exact real raise after inflation, the break-even salary needed to stay flat, and multi-year purchasing power drift." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/inflation-raise-calculator/" />
+  <meta property="og:url" content="https://usefinmath.com/inflation-raise-calculator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Inflation-Adjusted Raise & Purchasing Power Calculator",
-    "url": "https://gazozzy.github.io/inflation-raise-calculator/",
+    "url": "https://usefinmath.com/inflation-raise-calculator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute real inflation-adjusted salary raises using the Fisher equation, break-even inflation salaries, and 10-year purchasing power projections."
@@ -32,7 +33,7 @@
         "name": "How do you calculate a real (inflation-adjusted) salary raise?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Using the exact Fisher equation: Real Raise = ((1 + Nominal Raise) / (1 + Cumulative Inflation)) - 1. Simply subtracting inflation from your raise is an approximation that becomes less accurate when inflation is elevated."
+          "text": "Using the exact Fisher equation: Real Raise = ((1 + Nominal Raise) / (1 + Cumulative Inflation)) - 1. Simply subtracting inflation from your raise is an approximation that becomes noticeably inaccurate when inflation is elevated or spans multiple years."
         }
       },
       {
@@ -40,7 +41,7 @@
         "name": "What is a 'real pay cut'?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If your nominal raise is smaller than cumulative inflation over the same period (for example, a 3% raise during 4.5% inflation), your paycheck number rises on paper, but the goods and services it can actually buy shrink—resulting in a real pay cut."
+          "text": "If your nominal raise is smaller than cumulative inflation over the same period (for example, a 3% raise during 4.2% inflation), your paycheck number rises on paper, but the goods and services it can actually buy shrink—resulting in a real pay cut."
         }
       },
       {
@@ -49,6 +50,30 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Enter your salary from when you were last promoted and the number of years elapsed. The Break-Even Salary shows the exact minimum number required just to restore your original purchasing power—before adding any merit raise for increased skills or responsibilities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my Marginal Tax Rate included in the insight box?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Income taxes apply to your nominal raise, not just your inflation-adjusted gain. Even when a nominal raise matches inflation, paying your top marginal tax rate on the extra dollars (bracket creep) can leave your after-tax purchasing power slightly behind rising living costs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I haven't received a raise in 3 years?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set Total Raise Received (%) to 0 and Years Since Previous Salary to 3. The calculator will show the exact cumulative purchasing power you have lost and the catch-up Break-Even Salary required to restore your original standard of living."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I use official CPI or my own personal inflation rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Official CPI is a helpful baseline for employer discussions, but your personal inflation rate may be higher or lower depending on whether your rent, childcare, or groceries rose faster than the national average. Test both numbers to see your true household impact."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -134,9 +160,126 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* 3-Step Default Pay Cut Breakdown */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .step-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .step-card.s1 { border-top-color: var(--accent); }
+    .step-card.s2 { border-top-color: var(--danger); }
+    .step-card.s3 { border-top-color: var(--warn); }
+    .s-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .step-card.s1 .s-tag { color: var(--accent); }
+    .step-card.s2 .s-tag { color: var(--danger); }
+    .step-card.s3 .s-tag { color: var(--warn); }
+    .s-val { font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .step-card p { font-size: 0.84rem; margin-bottom: 0; line-height: 1.48; }
+
+    /* 10-Year Erosion Matrix */
+    .drift-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .drift-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .drift-table th, .drift-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .drift-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .drift-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .drift-table th.num, .drift-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .drift-table td.good { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .drift-table td.bad { text-align: right; color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .drift-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Negotiation Levers 2x2 Grid */
+    .neg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .neg-grid { grid-template-columns: 1fr; } }
+    .neg-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .neg-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .neg-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -250,13 +393,111 @@
     </div>
 
     <section class="card content-section">
-      <h2>The Silent Erosion of Sub-Inflation Raises</h2>
+      <h2>The Fisher Equation: Why a 3% Raise Can Be a Real Pay Cut</h2>
       <p>
-        Even a tiny 1% gap between annual raises and inflation compounds steadily against you. Over a decade, receiving 3% annual raises during 4% inflation leaves you earning a much higher nominal number on paper while losing nearly <strong>10% of your real lifestyle purchasing power</strong>.
+        In the default scenario above, a <strong>$75,000</strong> salary receives a standard <strong>3.0%</strong> annual raise (+$2,250) during <strong>4.2%</strong> inflation. While your paycheck grows on paper, your actual purchasing power shrinks:
       </p>
+
+      <div class="step-grid">
+        <div class="step-card s1">
+          <div class="s-tag">On Paper · Nominal</div>
+          <div class="s-val">$77,250</div>
+          <p>A +3.0% headline raise adds <strong>$2,250/yr</strong> gross—or roughly <strong>+$143/month</strong> net after 24% marginal tax.</p>
+        </div>
+        <div class="step-card s2">
+          <div class="s-tag">Inflation Reality</div>
+          <div class="s-val">-1.15% Real</div>
+          <p>In last year's dollars, $77,250 buys only <strong>$74,136</strong> worth of goods—a hidden <strong>-$864/yr</strong> real pay cut.</p>
+        </div>
+        <div class="step-card s3">
+          <div class="s-tag">Break-Even Floor</div>
+          <div class="s-val">$78,150</div>
+          <p>You needed <strong>+$3,150 (+4.2%)</strong> just to tread water—before earning a single dollar of true merit pay.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Exact Fisher Real Raise Formula Used Above:</strong></p>
+        <code>Real Raise % = [ (1 + Nominal Raise) ÷ (1 + Inflation)^Years ] − 1</code>
+        <p>Simple subtraction (<code>Raise − Inflation</code>) is only a rough shortcut. In high-inflation environments or multi-year gaps, the Fisher equation prevents overstating real gains or understating real losses.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The 10-Year Silent Erosion Matrix ($75,000 Starting Pay · 4.2% Inflation)</h2>
       <p>
-        The 10-year trend table above projects what happens if your annualized raise pace and inflation rate continue into the future—giving you concrete data before your next performance review.
+        A 1% or 2% annual shortfall feels harmless in a single year, but compounding works in reverse too. Watch what happens to a $75,000 salary over 5 and 10 years under <strong>4.2% annual inflation</strong> depending on your yearly raise pace:
       </p>
+
+      <div class="drift-wrap">
+        <table class="drift-table">
+          <thead>
+            <tr>
+              <th>Annual Raise Pace</th>
+              <th class="num">Year 5 Real Value</th>
+              <th class="num">Year 10 Nominal</th>
+              <th class="num">Year 10 Real Value</th>
+              <th class="num">10-Yr Real Drift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2.0% / yr (Stagnant)</td>
+              <td class="num">$67,406</td>
+              <td class="num">$91,425</td>
+              <td class="bad">$60,588</td>
+              <td class="bad">-19.2%</td>
+            </tr>
+            <tr>
+              <td>3.0% / yr (Default)</td>
+              <td class="num">$70,775</td>
+              <td class="num">$100,794</td>
+              <td class="bad">$66,796</td>
+              <td class="bad">-10.9%</td>
+            </tr>
+            <tr>
+              <td>4.2% / yr (Break-Even)</td>
+              <td class="num">$75,000</td>
+              <td class="num">$113,172</td>
+              <td class="num">$75,000</td>
+              <td class="num">0.0%</td>
+            </tr>
+            <tr>
+              <td>6.0% / yr (Real Growth)</td>
+              <td class="good">$81,701</td>
+              <td class="num">$134,314</td>
+              <td class="good">$89,011</td>
+              <td class="good">+18.7%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Smart Ways to Use This Data in Your Next Review</h2>
+      <p>
+        Walking into a compensation conversation with exact purchasing-power math changes the tone from emotional to objective:
+      </p>
+
+      <div class="neg-grid">
+        <div class="neg-card">
+          <h3>1. Separate COLA From a Merit Raise</h3>
+          <p>Frame your <em>Break-Even Salary</em> as a Cost-of-Living Adjustment (COLA) that simply preserves your prior pay—then negotiate your <strong>merit raise</strong> on top of that baseline based on expanded scope, revenue impact, or new skills.</p>
+        </div>
+        <div class="neg-card">
+          <h3>2. Calculate Your Personal Inflation Rate</h3>
+          <p>Headline CPI averages the whole economy, but if your rent jumped 8% and groceries rose 6%, your personal cost of living rose faster than national averages. Run both official CPI and your household's actual expense growth above.</p>
+        </div>
+        <div class="neg-card">
+          <h3>3. Account for Marginal Tax "Bracket Creep"</h3>
+          <p>Every extra dollar of your raise is taxed at your top marginal bracket. Verify your exact marginal rate—and whether IRS bracket inflation adjustments offset it—in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>.</p>
+        </div>
+        <div class="neg-card">
+          <h3>4. Benchmark Internal Raises Against External Offers</h3>
+          <p>Many employers cap internal raises at 3%–5% while paying 12%–20% more to external hires. If your real pay keeps drifting negative, compare an outside offer apples-to-apples in our <a href="/job-offer-comparator/">Job Offer Comparator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -271,9 +512,39 @@
           <p>Set <strong>Total Raise Received (%)</strong> to 0 and <strong>Years Since Previous Salary</strong> to 3 to see the exact cumulative purchasing power you have lost and the catch-up salary required to break even.</p>
         </details>
         <details>
-          <summary>Comparing an internal raise against switching companies?</summary>
-          <p>Compare your current job against an outside offer—including bonuses, RSUs, and Cost of Living—in our <a href="/job-offer-comparator/" style="color:var(--accent);">Job Offer &amp; Total Compensation Comparator</a>.</p>
+          <summary>How is the 10-Year Trend table calculated when Years Since Previous Salary is greater than 1?</summary>
+          <p>The simulator converts your multi-year total raise into an annualized compound raise rate (<code>(1 + Total Raise)^(1/Years) − 1</code>) and projects that annual pace forward for 10 years against your entered annual inflation rate.</p>
         </details>
+        <details>
+          <summary>Does this work for high-inflation currencies like TRY or EUR/GBP?</summary>
+          <p>Yes. Because the calculator uses the exact Fisher division formula rather than rough subtraction, it remains mathematically accurate even at 20%, 50%, or 100%+ annual inflation—just select your currency symbol above.</p>
+        </details>
+        <details>
+          <summary>How do I translate my new salary into monthly net take-home pay?</summary>
+          <p>Plug your new nominal salary and effective tax rate into our <a href="/salary-calculator/">Salary, Hourly Wage &amp; Savings Rate Calculator</a> to see exact monthly net cash flow and savings rate.</p>
+        </details>
+        <details>
+          <summary>Comparing an internal raise against switching companies?</summary>
+          <p>Compare your current job against an outside offer—including bonuses, RSUs, retirement match, and city Cost of Living—in our <a href="/job-offer-comparator/">Job Offer &amp; Total Compensation Comparator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Income &amp; Career Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/job-offer-comparator/">
+          <strong>Job Offer Comparator &rarr;</strong>
+          <span>Compare an internal raise against an external offer across total comp, taxes, and COL.</span>
+        </a>
+        <a class="related-card" href="/tax-bracket-calculator/">
+          <strong>Tax Bracket Calculator &rarr;</strong>
+          <span>Find your exact marginal tax rate on a raise and check headroom to the next bracket.</span>
+        </a>
+        <a class="related-card" href="/salary-calculator/">
+          <strong>Salary &amp; Savings Rate &rarr;</strong>
+          <span>Convert your new annual salary into net monthly take-home pay and hourly wage.</span>
+        </a>
       </div>
     </section>
 
@@ -366,7 +637,6 @@
         els.infoBox.innerHTML = `<strong>Flat Real Income:</strong> Your purchasing power stayed unchanged over ${yrs} year${yrs > 1 ? "s" : ""}.`;
       }
 
-      // Annualized raise rate for 10-year projection
       const annRaise = Math.pow(Math.max(0.01, 1 + raiseDec), 1 / yrs) - 1;
       let rowsHtml = "";
       for (let y = 1; y <= 10; y++) {
