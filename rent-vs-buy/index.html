@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rent vs. Buy Break-Even Calculator — True Net Worth Simulator</title>
   <meta name="description" content="Calculate the exact break-even year for buying vs. renting a home—factoring in mortgage interest, property taxes, maintenance, closing costs, and investment opportunity cost." />
+  <link rel="canonical" href="https://usefinmath.com/rent-vs-buy/" />
   <meta property="og:title" content="Rent vs. Buy Break-Even Simulator — FinMath Tools" />
   <meta property="og:description" content="Compare true net worth of buying a home versus renting and investing your down payment and monthly savings." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/rent-vs-buy/" />
+  <meta property="og:url" content="https://usefinmath.com/rent-vs-buy/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Rent vs. Buy Break-Even Simulator",
-    "url": "https://gazozzy.github.io/rent-vs-buy/",
+    "url": "https://usefinmath.com/rent-vs-buy/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compare buyer net equity against renter investment portfolio value over 1–30 years to determine the exact rent vs. buy break-even point."
@@ -32,7 +33,7 @@
         "name": "How is the Rent vs. Buy break-even year calculated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The break-even year is the first year in which a homeowner's net worth (home value minus selling costs and remaining mortgage, plus any invested cash-flow savings) overtakes a renter's net worth (the down payment, buying closing costs, and any monthly cost savings compounded in the market)."
+          "text": "The break-even year is the first year in which a homeowner's net worth (home value minus selling costs and remaining mortgage balance, plus any invested cash-flow savings) overtakes a renter's net worth (the down payment, buying closing costs, and any monthly cost savings compounded in the market)."
         }
       },
       {
@@ -40,7 +41,7 @@
         "name": "Why does renting often beat buying over short timelines (under 5 years)?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Buying and selling real estate carries heavy upfront and exit transaction costs (typically 2%–4% to buy and 5%–7% to sell), while early mortgage payments go predominantly toward interest rather than principal. It usually takes several years of home appreciation and rent inflation to recover those friction costs."
+          "text": "Buying and selling real estate carries heavy upfront and exit transaction costs (typically 2% to 4% to buy and 5% to 7% to sell), while early mortgage payments go predominantly toward interest rather than principal. It usually takes several years of home appreciation and rent inflation to recover those friction costs."
         }
       },
       {
@@ -48,7 +49,31 @@
         "name": "Why is Investment Opportunity Cost included for the renter?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A 20% down payment plus closing costs tied up in a house cannot be invested in index funds. Modeling what that same cash would earn in the market ensures a fair, apples-to-apples net worth comparison."
+          "text": "A 20% down payment plus closing costs tied up in a house cannot be invested in diversified index funds. Modeling what that same cash would earn in the market—alongside any monthly cost difference—ensures a fair, apples-to-apples net worth comparison."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Price-to-Rent Ratio and what is a good benchmark?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Price-to-Rent Ratio divides the home purchase price by 12 months of comparable rent. Ratios under 15x generally favor buying, ratios between 15x and 20x depend heavily on how long you plan to stay and mortgage rates, and ratios above 20x strongly favor renting and investing the difference."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I enter for Tax, Insurance & Maintenance (%/yr)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A realistic baseline is 1.0% to 1.5% for property taxes, 0.3% to 0.5% for homeowners insurance, and 1.0% for annual maintenance and repairs—roughly 2.2% to 3.0% of the home's value per year (plus HOA fees if applicable)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this simulator include mortgage interest tax deductions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—because high standard deductions mean most homeowners do not itemize mortgage interest, and capital gains exemptions vary by country and tax bracket. Omitting tax deductions provides a clean, conservative baseline."
         }
       }
     ]
@@ -64,6 +89,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --danger: #f43f5e;
       --warn: #f59e0b;
       --border: #334155;
     }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 980px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -133,9 +160,132 @@
     th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section ul { margin: 8px 0 16px 20px; color: var(--muted); font-size: 0.92rem; }
+    .content-section li { margin-bottom: 7px; }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* Unrecoverable Costs Split */
+    .unrec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .unrec-grid { grid-template-columns: 1fr; } }
+    .unrec-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .unrec-card.rent { border-top-color: var(--warn); }
+    .unrec-card.buy { border-top-color: var(--accent); }
+    .unrec-card h3 { margin-top: 0; font-size: 0.98rem; margin-bottom: 8px; }
+    .unrec-card.rent h3 { color: var(--warn); }
+    .unrec-card.buy h3 { color: var(--accent); }
+    .unrec-card ul { margin-bottom: 0; font-size: 0.87rem; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Price-to-Rent Ratio Benchmark Table */
+    .ratio-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .ratio-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .ratio-table th, .ratio-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .ratio-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .ratio-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .ratio-table th.num, .ratio-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ratio-table td.buy-fav { color: var(--accent-2); font-weight: 700; }
+    .ratio-table td.mid-fav { color: var(--accent); font-weight: 700; }
+    .ratio-table td.rent-fav { color: var(--warn); font-weight: 700; }
+    .ratio-table tr:last-child td { border-bottom: none; }
+
+    .rule5-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.89rem;
+      color: #cbd5e1;
+    }
+    .rule5-box strong { color: var(--text); }
+
+    /* 4 Key Sensitivity Drivers 2x2 Grid */
+    .driver-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .driver-grid { grid-template-columns: 1fr; } }
+    .driver-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .driver-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .driver-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -247,7 +397,7 @@
 
       <div class="card">
         <div class="hero-result">
-          <div class="label" id="hero-label">Net Worth Winner After 15 Years</div>
+          <div class="label" id="hero-label">Net Worth Outcome After 15 Years</div>
           <div class="value" id="hero-verdict">Calculating...</div>
           <div class="sub" id="hero-sub">Break-Even Point: Calculating...</div>
         </div>
@@ -287,13 +437,102 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Cash-Flow Parity Matters in Rent vs. Buy Math</h2>
+      <h2>The Unrecoverable Costs Reality: Why Renting Isn't "Throwing Money Away"</h2>
       <p>
-        Comparing a mortgage payment directly to rent misses the biggest wealth drivers on both sides. Homeowners pay upfront closing costs, property taxes, insurance, and ongoing maintenance—but lock in a fixed principal-and-interest payment while building leveraged equity.
+        Comparing a monthly mortgage payment directly against monthly rent misses half the math. Every housing choice has <strong>unrecoverable costs</strong>—money spent on shelter that never builds equity. The only fair way to compare both paths is to measure <em>total net worth under strict cash-flow parity</em>:
       </p>
+
+      <div class="unrec-grid">
+        <div class="unrec-card rent">
+          <h3>Renter's Unrecoverable Costs</h3>
+          <ul>
+            <li><strong>Monthly Rent:</strong> Your sole major housing expense (default: $2,200/mo), which rises with local rent inflation over time.</li>
+            <li><strong>Renter's Insurance:</strong> Typically a modest $15–$30/month.</li>
+            <li><strong>What Builds Wealth:</strong> Your entire $92,000 upfront cash ($80k down + $12k closing) plus every monthly dollar saved ($556/mo in Year 1) stays liquid and compounds in diversified investments.</li>
+          </ul>
+        </div>
+        <div class="unrec-card buy">
+          <h3>Homeowner's Unrecoverable Costs</h3>
+          <ul>
+            <li><strong>Mortgage Interest:</strong> In Year 1 of a 6.5% loan, ~86% of your $2,023 P&amp;I check goes purely to bank interest.</li>
+            <li><strong>Property Taxes, Insurance &amp; Maintenance:</strong> Ongoing ownership overhead (default 2.2%/yr = $733/mo in Year 1) that grows as home values rise.</li>
+            <li><strong>Round-Trip Transaction Friction:</strong> ~3% to buy plus ~6% to sell—roughly 9% of home value lost when moving.</li>
+            <li><strong>Opportunity Cost of Equity:</strong> Cash locked in the house cannot earn 7%–8% in index funds.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Cash-Flow Parity Net Worth Equations Used Above:</strong></p>
+        <code>Buyer Net Worth_t = [Home Value_t × (1 − Sell Cost %)] − Remaining Mortgage_t + Buyer Side Investments_t</code>
+        <p>Whenever buying costs more in a month, the renter invests the exact difference; once rising rent overtakes the homeowner's fixed mortgage + upkeep, the buyer invests the savings at the exact same return rate.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The Price-to-Rent Ratio &amp; 5% Rule Quick Benchmark</h2>
       <p>
-        This simulator enforces strict <strong>cash-flow parity</strong>: whenever buying costs more in a given month, the renter invests the exact difference at your Investment Return rate; whenever future rent surpasses the homeowner's monthly cost, the buyer invests the savings. At every year, Buyer Net Worth equals home value minus selling costs and remaining mortgage balance, plus any side investments.
+        Before even running a 15-year simulation, you can gauge whether your local market leans toward renting or buying using the <strong>Price-to-Rent Ratio</strong> (<code style="color:var(--text);">Home Price ÷ Annual Rent</code>). In the default scenario above, <strong>$400,000 ÷ ($2,200 × 12) = 15.2×</strong>—right on the borderline where holding period and investment returns decide the winner:
       </p>
+
+      <div class="ratio-wrap">
+        <table class="ratio-table">
+          <thead>
+            <tr>
+              <th>Price-to-Rent Ratio</th>
+              <th class="num">Example ($2,200/mo Rent)</th>
+              <th>Typical Market Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Under 15×</td>
+              <td class="num">Home under $396,000</td>
+              <td class="buy-fav">Favors Buying (typically breaks even in 4–7 years)</td>
+            </tr>
+            <tr>
+              <td>15× to 20×</td>
+              <td class="num">$396,000 – $528,000</td>
+              <td class="mid-fav">Neutral Zone (depends on holding period, APR &amp; investment discipline)</td>
+            </tr>
+            <tr>
+              <td>Over 20×</td>
+              <td class="num">Home over $528,000</td>
+              <td class="rent-fav">Strongly Favors Renting + Investing the difference</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rule5-box">
+        <strong>The 5% Rule Shortcut:</strong> A popular financial-planning heuristic estimates a homeowner's annual unrecoverable costs (property tax + maintenance + cost of capital) at roughly <strong>5% of the home's value per year</strong>. Multiply a home's price by 5% and divide by 12: on a $400,000 home, that equals <strong>$1,667/month</strong>. If you can rent a comparable home for less than that benchmark, renting is usually cheaper; if comparable rent is much higher, buying pulls ahead faster.
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Variables That Flip Rent vs. Buy Fastest</h2>
+      <p>
+        Small changes to four inputs above can swing the 15-year outcome by six figures. Test each of these in the simulator before signing a lease or purchase contract:
+      </p>
+
+      <div class="driver-grid">
+        <div class="driver-card">
+          <h3>1. Your Actual Holding Period</h3>
+          <p>Round-trip buying (3%) and selling (6%) costs create an immediate 9% drag. If there is a strong chance you will relocate for work or upgrade homes within <strong>3 to 5 years</strong>, renting almost always wins mathematically.</p>
+        </div>
+        <div class="driver-card">
+          <h3>2. Renter Investment Discipline</h3>
+          <p>The "Rent &amp; Invest" math only works if you actually invest your down payment and monthly cash-flow savings. If you leave that cash in a 0% checking account or spend it, homeownership's forced savings wins by default.</p>
+        </div>
+        <div class="driver-card">
+          <h3>3. Mortgage Rate vs. Market Return</h3>
+          <p>Higher mortgage rates (6.5%–7.5%) dramatically raise unrecoverable interest in Years 1–10. If you buy at a high rate and refinance later when rates drop, check break-even math in our <a href="/recast-vs-refinance/">Mortgage Recast vs. Refinance Calculator</a>.</p>
+        </div>
+        <div class="driver-card">
+          <h3>4. Lumpy Maintenance &amp; HOA Fees</h3>
+          <p>Home maintenance does not arrive as a neat monthly bill—it shows up as a $15,000 roof or $9,000 HVAC replacement. If your target property has a monthly HOA fee, convert that annual HOA cost into a percentage of home price and add it to <em>Tax, Ins. &amp; Maint. (%/yr)</em>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -301,16 +540,46 @@
       <div class="faq-list">
         <details open>
           <summary>What should I enter for Tax, Insurance &amp; Maintenance (%/yr)?</summary>
-          <p>A common rule of thumb is 1.0%–1.5% for property taxes, 0.3%–0.5% for homeowners insurance, and 1.0% for annual maintenance (roughly 2.2%–3.0% total of the home's value per year).</p>
+          <p>A realistic rule of thumb is 1.0%–1.5% for property taxes, 0.3%–0.5% for homeowners insurance, and 1.0% for annual maintenance (roughly 2.2%–3.0% of the home's value per year). Remember to add annual HOA dues as a percentage of home price if buying a condo or HOA property.</p>
         </details>
         <details>
-          <summary>What if I plan to accelerate my mortgage payoff with biweekly payments?</summary>
-          <p>Once you decide to buy, see how switching from monthly to biweekly payments slashes years off your mortgage in our <a href="/biweekly-mortgage/" style="color:var(--accent);">Biweekly vs. Monthly Mortgage Calculator</a> or test lump-sum prepayments in our <a href="/loan-payoff-calculator/" style="color:var(--accent);">Loan Payoff Simulator</a>.</p>
+          <summary>Why does buying look worse in Years 1 to 4 even if monthly rent is high?</summary>
+          <p>Because the buyer immediately absorbs buying closing costs (3%) and faces selling costs (6%) upon exit, while early mortgage payments build very little equity. It typically takes 5 to 10+ years of home appreciation and rising rents for buying to overcome that initial friction.</p>
+        </details>
+        <details>
+          <summary>Does a larger down payment make buying beat renting faster?</summary>
+          <p>Not always. A larger down payment reduces mortgage interest at your loan APR (e.g., 6.5%), but it also pulls more cash out of the stock market where it could earn your expected Investment Return (e.g., 7.5%). Test 10% vs. 20% vs. 30% above to see the exact net-worth shift.</p>
         </details>
         <details>
           <summary>Does this model include mortgage interest tax deductions?</summary>
-          <p>No—because standard deductions in many countries mean most homeowners do not itemize mortgage interest, and capital gains exemptions vary by jurisdiction. Leaving tax deductions out provides a clean, conservative baseline.</p>
+          <p>No—because high standard deductions in many countries mean most homeowners do not itemize mortgage interest, and capital gains exemptions vary by jurisdiction. Leaving tax deductions out provides a clean, conservative baseline.</p>
         </details>
+        <details>
+          <summary>What if I plan to accelerate my mortgage payoff after buying?</summary>
+          <p>Once you decide to buy, see how switching from monthly to biweekly payments cuts years off your loan in our <a href="/biweekly-mortgage/">Biweekly vs. Monthly Mortgage Calculator</a>, or model extra monthly/lump-sum prepayments in our <a href="/loan-payoff-calculator/">Loan Payoff Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>How do I project my renter investment portfolio separately?</summary>
+          <p>Use our <a href="/compound-calculator/">Compound Growth &amp; Real Purchasing Power Simulator</a> to model your invested down payment and monthly savings in today's inflation-adjusted dollars.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Real Estate &amp; Mortgage Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/recast-vs-refinance/">
+          <strong>Recast vs. Refinance &rarr;</strong>
+          <span>Compare lowering your mortgage payment via a low-fee recast versus full refinancing.</span>
+        </a>
+        <a class="related-card" href="/biweekly-mortgage/">
+          <strong>Biweekly Mortgage Calculator &rarr;</strong>
+          <span>See how paying half your mortgage every two weeks adds one extra payment per year.</span>
+        </a>
+        <a class="related-card" href="/loan-payoff-calculator/">
+          <strong>Loan &amp; Mortgage Payoff &rarr;</strong>
+          <span>Simulate extra monthly or lump-sum payments to slash decades of mortgage interest.</span>
+        </a>
       </div>
     </section>
 
