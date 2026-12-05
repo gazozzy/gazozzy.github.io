@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Emergency Fund &amp; Financial Runway Calculator — HYSA Timeline Simulator</title>
   <meta name="description" content="Calculate your exact 3 to 12-month emergency fund target based on essential expenses, measure your current cash runway, and project your payoff timeline with HYSA interest." />
-  <meta property="og:title" content="Emergency Fund & Runway Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/emergency-fund-calculator/" />
+  <meta property="og:title" content="Emergency Fund &amp; Runway Calculator — FinMath Tools" />
   <meta property="og:description" content="Find out how many months of essential survival runway you have today and how quickly you can fully fund your safety net." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/emergency-fund-calculator/" />
+  <meta property="og:url" content="https://usefinmath.com/emergency-fund-calculator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Emergency Fund & Financial Runway Calculator",
-    "url": "https://gazozzy.github.io/emergency-fund-calculator/",
+    "url": "https://usefinmath.com/emergency-fund-calculator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute target emergency fund size from essential monthly expenses, current cash runway in months, and months to reach full coverage with high-yield savings interest."
@@ -32,7 +33,7 @@
         "name": "How many months of expenses should an emergency fund cover?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Dual-income households with stable jobs often target 3 to 6 months of essential expenses. Single-income earners, freelancers, commission-based workers, or households with dependents generally target 6 to 12 months of coverage."
+          "text": "Dual-income households with stable jobs often target 3 to 6 months of essential expenses. Single-income earners, homeowners, freelancers, commission-based workers, or households with dependents generally target 6 to 12 months of coverage."
         }
       },
       {
@@ -40,7 +41,7 @@
         "name": "Should my emergency fund be based on total spending or only essential expenses?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Base it strictly on bare-bones essential expenses—housing, utilities, basic groceries, healthcare, insurance, transportation, and minimum debt payments. Discretionary spending like vacations and dining out can be paused immediately during a job loss."
+          "text": "Base it strictly on bare-bones essential expenses—housing, utilities, basic groceries, healthcare, insurance, transportation, and minimum debt payments. Discretionary spending like vacations, dining out, and entertainment can be paused immediately during an income disruption."
         }
       },
       {
@@ -48,7 +49,31 @@
         "name": "Where should I keep my emergency fund?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Keep emergency cash liquid, safe from stock market drops, and earning yield—such as in an FDIC/FSCS-insured High-Yield Savings Account (HYSA) or short-term Treasury money market fund."
+          "text": "Keep emergency cash liquid, protected from stock market drops, and earning interest—such as in an FDIC/FSCS-insured High-Yield Savings Account (HYSA) or a short-term Treasury money market fund. Many planners keep 1 month of cash in instant checking and the remainder in an HYSA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between an emergency fund and a sinking fund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An emergency fund covers unpredictable, high-impact shocks like job loss or urgent medical bills. A sinking fund covers predictable irregular expenses—such as annual car insurance, holiday gifts, or routine home and vehicle maintenance—so you do not drain your emergency safety net for expected bills."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I build an emergency fund before paying off high-APR credit cards?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most planners build a starter cushion of 1 to 2 months of bare-bones essentials first so unexpected bills do not force you right back onto credit cards, then aggressively pay down high-APR debt before finishing the full 6-month emergency fund."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I ever invest my emergency fund in the stock market?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Stock market downturns and job layoffs frequently happen at the exact same time during recessions. Keeping your core 3 to 12 months of essential runway in cash or short-term treasuries ensures you never have to sell equities at a 30% loss just to pay rent."
         }
       }
     ]
@@ -65,6 +90,7 @@
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --warn: #f59e0b;
+      --danger: #f43f5e;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -138,9 +165,139 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section ul { margin: 8px 0 16px 20px; color: var(--muted); font-size: 0.92rem; }
+    .content-section li { margin-bottom: 7px; }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3-Tier Coverage Sizing Cards */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .profile-card.t3 { border-top-color: var(--accent); }
+    .profile-card.t6 { border-top-color: var(--accent-2); }
+    .profile-card.t12 { border-top-color: var(--warn); }
+    .p-months {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .profile-card.t3 .p-months { color: var(--accent); }
+    .profile-card.t6 .p-months { color: var(--accent-2); }
+    .profile-card.t12 .p-months { color: var(--warn); }
+    .p-who { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .profile-card p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.48; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Include vs. Exclude Bare-Bones Burn Split */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) { .audit-grid { grid-template-columns: 1fr; } }
+    .audit-col {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .audit-col.inc { border-left-color: var(--accent-2); }
+    .audit-col.exc { border-left-color: var(--danger); }
+    .audit-col h3 { margin-top: 0; font-size: 0.96rem; margin-bottom: 8px; }
+    .audit-col.inc h3 { color: var(--accent-2); }
+    .audit-col.exc h3 { color: var(--danger); }
+    .audit-col ul { margin-bottom: 0; font-size: 0.87rem; }
+
+    /* Where to Park Cash Table */
+    .park-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .park-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .park-table th, .park-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .park-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .park-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .park-table tr:last-child td { border-bottom: none; }
+
+    .callout-tip {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.89rem;
+      color: #cbd5e1;
+    }
+    .callout-tip strong { color: var(--text); }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -284,13 +441,119 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Emergency Runway Protects Your Investments Too</h2>
+      <h2>How Many Months of Runway Do You Actually Need?</h2>
       <p>
-        An emergency fund is not designed to maximize returns—it is insurance against being forced to sell stocks during a recession or put unexpected medical and car bills onto a 25% APR credit card.
+        An emergency fund is not designed to beat the stock market—it is financial insurance that stops you from liquidating investments during a recession or putting urgent bills onto 24% APR credit cards. The right target depends on how quickly you could replace your household income:
       </p>
+
+      <div class="profile-grid">
+        <div class="profile-card t3">
+          <div class="p-months">3 Months</div>
+          <div class="p-who">Dual-Income &amp; High Stability</div>
+          <p>Best for households with two separate paychecks, low fixed rent/mortgage obligations, in-demand skills, and no dependents.</p>
+        </div>
+        <div class="profile-card t6">
+          <div class="p-months">6 Months</div>
+          <div class="p-who">Standard Baseline (Most Households)</div>
+          <p>Ideal for single-income earners, homeowners facing potential roof/HVAC repairs, or families with children and predictable W-2 jobs.</p>
+        </div>
+        <div class="profile-card t12">
+          <div class="p-months">9–12 Months</div>
+          <div class="p-who">Variable Income &amp; Solo Business</div>
+          <p>Recommended for freelancers, commission-based roles, specialized executives with longer job searches, or single earners in cyclical industries.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Core Financial Runway Formula:</strong></p>
+        <code>Current Runway (Months) = Liquid Emergency Savings ÷ Bare-Bones Monthly Essential Burn</code>
+        <p>In the default scenario above, $6,000 in savings divided by $2,900/month of essential bills yields <strong>2.1 months</strong> of runway—and saving $600/month at 4.0% APY closes the remaining $11,400 gap to 6 months in <strong>1 year and 6 months</strong>.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The Bare-Bones Burn Audit: What to Include vs. Exclude</h2>
       <p>
-        Once your target safety net is fully funded inside a High-Yield Savings Account (HYSA), redirect 100% of your monthly contribution straight into long-term wealth building.
+        A common mistake is multiplying your <em>entire</em> current paycheck by 6, which inflates your target and leaves too much cash sitting idle. Size your emergency fund strictly around your <strong>crisis-mode survival budget</strong>:
       </p>
+
+      <div class="audit-grid">
+        <div class="audit-col inc">
+          <h3>Include in Essential Burn</h3>
+          <ul>
+            <li>Rent or mortgage payment, property taxes, and essential utilities</li>
+            <li>Basic home-cooked groceries and household necessities</li>
+            <li>Health insurance premiums (including COBRA/marketplace cost if laid off)</li>
+            <li>Auto insurance, fuel, or bare-minimum transit to interview/work</li>
+            <li>Required minimum payments on credit cards and loans</li>
+          </ul>
+        </div>
+        <div class="audit-col exc">
+          <h3>Exclude (Pause During a Crisis)</h3>
+          <ul>
+            <li>Dining out, coffee shops, bars, and entertainment</li>
+            <li>Vacations, weekend travel, and non-essential shopping</li>
+            <li>Optional streaming bundles, gym upgrades, and subscriptions</li>
+            <li>Extra debt prepayments above the required minimum</li>
+            <li>Ongoing retirement or brokerage investment contributions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Where to Park Your Emergency Fund</h2>
+      <p>
+        Your emergency cash needs two non-negotiable traits: <strong>principal safety</strong> (zero stock market volatility) and <strong>fast liquidity</strong> (accessible within 1–3 business days). Compare the four most common parking spots:
+      </p>
+
+      <div class="park-wrap">
+        <table class="park-table">
+          <thead>
+            <tr>
+              <th>Account Type</th>
+              <th>Access Speed</th>
+              <th>Principal Risk</th>
+              <th>Yield Potential</th>
+              <th>Best Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Checking Account</td>
+              <td>Instant (Debit/ATM)</td>
+              <td>Insured (FDIC/FSCS)</td>
+              <td>Near 0%</td>
+              <td>Hold 1 month of cash for same-day urgent bills.</td>
+            </tr>
+            <tr>
+              <td>High-Yield Savings (HYSA)</td>
+              <td>1–2 Business Days</td>
+              <td>Insured (FDIC/FSCS)</td>
+              <td>High (Variable)</td>
+              <td>Best all-around home for your core 3–6 month fund.</td>
+            </tr>
+            <tr>
+              <td>Treasury Money Market / T-Bills</td>
+              <td>1–3 Business Days</td>
+              <td>Ultra-Low (Gov-Backed)</td>
+              <td>High (Often State-Tax Exempt)</td>
+              <td>Strong choice for high-tax states and 6–12 month buffers.</td>
+            </tr>
+            <tr>
+              <td>No-Penalty CD</td>
+              <td>2–5 Business Days</td>
+              <td>Insured (FDIC)</td>
+              <td>Fixed Rate</td>
+              <td>Locks in today's yield if interest rates are expected to drop.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-tip">
+        <strong>Two-Tier Cash Setup + Sinking Funds:</strong> Keep <strong>1 month</strong> of essentials in your checking account for immediate access and park the remaining <strong>2–11 months</strong> in an HYSA or Treasury fund. Separate predictable irregular bills—like car tires, annual insurance renewals, or holiday gifts—into dedicated buckets using our <a href="/sinking-fund-calculator/" style="color:var(--accent-2); text-decoration:underline;">Sinking Fund Calculator</a> so routine expenses never raid your emergency safety net.
+      </div>
     </section>
 
     <section class="card content-section">
@@ -298,16 +561,46 @@
       <div class="faq-list">
         <details open>
           <summary>How much should freelancers or single-income earners save?</summary>
-          <p>If your income fluctuates seasonally or relies on a single paycheck, a <strong>6 to 12-month</strong> runway provides crucial breathing room to wait for the right job or client without panicking.</p>
+          <p>If your income fluctuates seasonally or relies on a single paycheck, a <strong>6 to 12-month</strong> runway provides crucial breathing room to wait for the right job or client without panicking or taking bad offers.</p>
         </details>
         <details>
-          <summary>How do I free up monthly cash to build my emergency fund faster?</summary>
-          <p>Audit your essential vs. discretionary spending buckets in our <a href="/budget-50-30-20/" style="color:var(--accent);">50/30/20 Budget &amp; Custom Split Calculator</a>.</p>
+          <summary>What is the difference between an emergency fund and a sinking fund?</summary>
+          <p>An emergency fund is strictly for unexpected shocks (job loss, ER visits, sudden home damage). Predictable non-monthly costs—like car maintenance, annual insurance bills, or replacing a laptop—belong in a separate <a href="/sinking-fund-calculator/">Sinking Fund</a> so your safety net stays untouched.</p>
         </details>
         <details>
           <summary>Should I build an emergency fund before paying off high-APR credit cards?</summary>
-          <p>Most planners build a starter cushion (1–2 months of essentials) first so new emergencies don't create new debt, then attack high-APR balances aggressively using our <a href="/debt-snowball-vs-avalanche/" style="color:var(--accent);">Debt Snowball vs. Avalanche Comparator</a> before finishing the full 6-month fund.</p>
+          <p>Most planners build a starter cushion (1–2 months of bare-bones essentials) first so new emergencies don't create new debt, then attack high-APR balances aggressively using our <a href="/debt-snowball-vs-avalanche/">Debt Snowball vs. Avalanche Comparator</a> before finishing the full 6-month fund.</p>
         </details>
+        <details>
+          <summary>What should I do once my emergency fund is 100% full?</summary>
+          <p>Stop adding cash to your HYSA—holding 24 months of cash creates unnecessary inflation drag. Redirect 100% of your monthly contribution into long-term wealth building and project its growth in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>How do I free up monthly cash to build my emergency fund faster?</summary>
+          <p>Audit your essential vs. discretionary spending buckets in our <a href="/budget-50-30-20/">50/30/20 Budget &amp; Custom Split Calculator</a>—temporarily trimming discretionary spending for 6–12 months can cut your build timeline in half.</p>
+        </details>
+        <details>
+          <summary>Should I adjust my emergency fund every year for inflation?</summary>
+          <p>Yes. Review your rent, groceries, and insurance premiums once a year. Leaving your HYSA interest inside the account automatically helps offset 2%–4% annual inflation without requiring extra out-of-pocket deposits.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Budgeting &amp; Safety-Net Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/budget-50-30-20/">
+          <strong>50/30/20 Budget Calculator &rarr;</strong>
+          <span>Split take-home pay across essentials, wants, and savings to fund your safety net faster.</span>
+        </a>
+        <a class="related-card" href="/sinking-fund-calculator/">
+          <strong>Sinking Fund Calculator &rarr;</strong>
+          <span>Plan monthly targets for predictable irregular bills so they never drain your emergency cash.</span>
+        </a>
+        <a class="related-card" href="/debt-snowball-vs-avalanche/">
+          <strong>Debt Snowball vs. Avalanche &rarr;</strong>
+          <span>Once your starter cushion is ready, eliminate high-APR debt in the optimal order.</span>
+        </a>
       </div>
     </section>
 
