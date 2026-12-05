@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Net Worth &amp; Asset Allocation Calculator — Balance Sheet Snapshot</title>
   <meta name="description" content="Calculate your exact net worth, liquid assets, home equity, debt-to-asset ratio, and personal asset allocation breakdown directly in your browser with full privacy." />
-  <meta property="og:title" content="Net Worth & Asset Allocation Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/net-worth-calculator/" />
+  <meta property="og:title" content="Net Worth &amp; Asset Allocation Calculator — FinMath Tools" />
   <meta property="og:description" content="Build a private personal balance sheet to track total assets, liabilities, liquid net worth, and debt-to-asset ratio." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/net-worth-calculator/" />
+  <meta property="og:url" content="https://usefinmath.com/net-worth-calculator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Net Worth & Asset Allocation Calculator",
-    "url": "https://gazozzy.github.io/net-worth-calculator/",
+    "url": "https://usefinmath.com/net-worth-calculator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute total net worth, liquid investable assets, debt-to-asset ratio, and asset class allocation completely locally in your browser."
@@ -32,7 +33,7 @@
         "name": "How is Net Worth calculated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Net Worth equals Total Assets (everything you own with financial value: cash, investments, retirement accounts, real estate, vehicles) minus Total Liabilities (everything you owe: mortgages, loans, credit card balances)."
+          "text": "Net Worth equals Total Assets (everything you own with financial value: cash, investments, retirement accounts, real estate, and vehicles) minus Total Liabilities (everything you owe: mortgages, auto loans, student loans, and credit card balances)."
         }
       },
       {
@@ -41,6 +42,30 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Total Net Worth includes illiquid assets like your primary home or vehicles. Liquid (Investable) Assets focus strictly on cash, brokerage accounts, and retirement investments—the capital that actually funds emergencies and generates retirement withdrawals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a healthy Debt-to-Asset Ratio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lower is stronger. Early-career homeowners with a recent mortgage often sit between 50% and 75%. As you build investments and pay down principal, driving your Debt-to-Asset ratio below 30%—and eventually toward 0% by retirement—creates substantial financial resilience."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I include my primary home equity when calculating my FIRE number?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Generally no. While home equity increases your Total Net Worth, you cannot withdraw 4% per year from your living room walls to pay for groceries unless you downsize or sell. Use strictly your Liquid Investable Assets when modeling retirement withdrawals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I include depreciating assets like my car?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you list an auto loan under Liabilities, include the vehicle's conservative private-party resale value (not the original purchase price) under Vehicles & Other Assets so your balance sheet stays accurate. Many conservative planners omit paid-off vehicles altogether."
         }
       },
       {
@@ -76,6 +101,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -87,8 +113,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -144,9 +170,116 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3 Lenses of Net Worth */
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .lens-grid { grid-template-columns: 1fr; } }
+    .lens-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .lens-card.total { border-top-color: var(--accent-2); }
+    .lens-card.liq { border-top-color: var(--accent); }
+    .lens-card.eq { border-top-color: var(--warn); }
+    .l-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .lens-card.total .l-tag { color: var(--accent-2); }
+    .lens-card.liq .l-tag { color: var(--accent); }
+    .lens-card.eq .l-tag { color: var(--warn); }
+    .l-val { font-size: 1.35rem; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+    .lens-card p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.48; }
+
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 3px solid var(--warn);
+      border-radius: 6px;
+      padding: 13px 15px;
+      margin-top: 14px;
+      font-size: 0.89rem;
+      color: #fde68a;
+    }
+    .callout-warn strong { color: #fef3c7; }
+
+    /* Balance Sheet Ratios Table */
+    .ratio-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .ratio-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .ratio-table th, .ratio-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .ratio-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .ratio-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .ratio-table th.num, .ratio-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ratio-table td.target { text-align: right; color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+    .ratio-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Valuation & Tracking Rules 2x2 Grid */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .rule-grid { grid-template-columns: 1fr; } }
+    .rule-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .rule-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .rule-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -286,13 +419,104 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Tracking Net Worth Beats Tracking Income Alone</h2>
+      <h2>3 Lenses on Your Personal Balance Sheet (Default $288,500 Example)</h2>
       <p>
-        High income creates cash flow, but <strong>Net Worth</strong> measures how much of that cash flow you actually converted into lasting wealth. Reviewing your personal balance sheet quarterly reveals whether debt is shrinking, cash is sitting idle, or your net worth is overly concentrated in illiquid real estate.
+        High income creates cash flow, but your <strong>Net Worth</strong> reveals how much of that income you actually kept. To read a personal balance sheet like a financial planner, always separate your wealth into three distinct lenses:
       </p>
+
+      <div class="lens-grid">
+        <div class="lens-card total">
+          <div class="l-tag">Lens 1 · Total Net Worth</div>
+          <div class="l-val">$288,500</div>
+          <p><strong>Assets ($565k) − Liabilities ($276.5k).</strong> Your headline scoreboard for tracking long-term wealth progress year over year.</p>
+        </div>
+        <div class="lens-card liq">
+          <div class="l-tag">Lens 2 · Liquid Assets</div>
+          <div class="l-val">$167,000</div>
+          <p><strong>Cash ($22k) + Investments ($145k).</strong> The working capital that funds emergencies and generates income in retirement.</p>
+        </div>
+        <div class="lens-card eq">
+          <div class="l-tag">Lens 3 · Net Home Equity</div>
+          <div class="l-val">$120,000</div>
+          <p><strong>Home Value ($380k) − Mortgage ($260k).</strong> Valuable long-term shelter security, but illiquid unless you sell, downsize, or borrow.</p>
+        </div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Avoid the "House-Rich, Cash-Poor" Trap:</strong> Two households can both report a <strong>$300,000 Net Worth</strong> yet sit in completely different financial worlds—one holding $250,000 in liquid index funds and $50,000 in cash, the other holding $290,000 locked in home equity and only $10,000 in the bank. Always track <strong>Liquid Assets</strong> alongside Total Net Worth.
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Key Balance Sheet Health Ratios &amp; Benchmarks</h2>
       <p>
-        For retirement planning, remember to distinguish <strong>Total Net Worth</strong> from <strong>Liquid Investable Assets</strong> (cash and investments)—since you cannot spend your home equity to buy groceries without selling or borrowing against the house.
+        Raw dollar figures depend on your age and city, but ratios reveal structural balance sheet strength at any stage of life:
       </p>
+
+      <div class="ratio-wrap">
+        <table class="ratio-table">
+          <thead>
+            <tr>
+              <th>Balance Sheet Ratio</th>
+              <th>Formula</th>
+              <th class="num">Default Example</th>
+              <th class="num">Healthy Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Debt-to-Asset Ratio</td>
+              <td>Total Liabilities ÷ Total Assets</td>
+              <td class="num">48.9%</td>
+              <td class="target">Under 30% (0% at retire)</td>
+            </tr>
+            <tr>
+              <td>Liquid Asset Share</td>
+              <td>(Cash + Investments) ÷ Total Assets</td>
+              <td class="num">29.6%</td>
+              <td class="target">40%+ over time</td>
+            </tr>
+            <tr>
+              <td>Home Loan-to-Value (LTV)</td>
+              <td>Mortgage Balance ÷ Home Value</td>
+              <td class="num">68.4%</td>
+              <td class="target">Under 80% (no PMI)</td>
+            </tr>
+            <tr>
+              <td>Consumer Debt Burden</td>
+              <td>(Cards + Auto + Personal) ÷ Liquid Assets</td>
+              <td class="num">9.9%</td>
+              <td class="target">0% (debt-free)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Rules for Accurate Valuation &amp; Quarterly Net Worth Tracking</h2>
+      <p>
+        A personal balance sheet is only useful if you value assets honestly and review it on a consistent schedule:
+      </p>
+
+      <div class="rule-grid">
+        <div class="rule-card">
+          <h3>1. Value Real Estate &amp; Vehicles Conservatively</h3>
+          <p>Use realistic comparable sales for real estate (not peak wishful estimates) and private-party resale value for vehicles. Remember that selling a home typically costs 6%–8% in agent commissions and closing fees.</p>
+        </div>
+        <div class="rule-card">
+          <h3>2. Remember Embedded Taxes in Pre-Tax Accounts</h3>
+          <p>$100,000 in a Roth IRA is worth $100,000 spendable, whereas $100,000 in a Traditional 401(k) or Traditional IRA carries future income tax upon withdrawal. Keep a mental 15%–25% tax cushion in mind for pre-tax balances.</p>
+        </div>
+        <div class="rule-card">
+          <h3>3. Update Quarterly, Not Daily</h3>
+          <p>Checking net worth every day turns normal stock market noise into stress. Recording a snapshot once per quarter (Jan 1, Apr 1, Jul 1, Oct 1) smooths out volatility and highlights real wealth trends.</p>
+        </div>
+        <div class="rule-card">
+          <h3>4. Attack High-APR Liabilities First</h3>
+          <p>Even a $2,500 credit card balance at 23% APR drags down your balance sheet every month. Wipe out consumer debt in optimal order using our <a href="/debt-snowball-vs-avalanche/">Debt Snowball vs. Avalanche Comparator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -303,13 +527,43 @@
           <p>Lower is stronger. Early-career homeowners with a new mortgage often sit around 50%–75%. As you build investments and pay down principal, driving your Debt-to-Asset ratio below 30%—and eventually toward 0% by retirement—creates tremendous financial resilience.</p>
         </details>
         <details>
+          <summary>Should I include my primary home equity in my FIRE number?</summary>
+          <p>No—unless you plan to sell and downsize to unlock cash. Your home equity reduces your living expenses once the mortgage is paid off, but it does not produce 4% annual cash withdrawals. Enter only your <em>Investments &amp; Retirement</em> balance into our <a href="/fire-calculator/">FIRE Simulator</a>.</p>
+        </details>
+        <details>
           <summary>Should I include depreciating assets like my car?</summary>
-          <p>If you include an auto loan under Liabilities, include the car's realistic resale value (not original purchase price) under Vehicles &amp; Other Assets so your balance sheet stays accurate. Some conservative planners omit vehicles entirely if they are paid off.</p>
+          <p>If you include an auto loan under Liabilities, include the car's realistic resale value (not original purchase price) under Vehicles &amp; Other Assets so your balance sheet stays accurate. Some conservative planners omit vehicles entirely once they are paid off.</p>
+        </details>
+        <details>
+          <summary>What if my Net Worth is currently negative?</summary>
+          <p>A negative net worth is very common early in your career due to student loans or a new auto loan. Focus on building a starter cash buffer in our <a href="/emergency-fund-calculator/">Emergency Fund Calculator</a>, then track how every debt payment and investment deposit moves you steadily past $0.</p>
+        </details>
+        <details>
+          <summary>Is any of my balance sheet data saved or sent to a server?</summary>
+          <p>Never. Every calculation executes 100% locally inside your browser—nothing is uploaded, logged, or stored anywhere.</p>
         </details>
         <details>
           <summary>How do I optimize the investment and debt sides of my balance sheet?</summary>
-          <p>Balance your portfolio weights in our <a href="/portfolio-rebalancing/" style="color:var(--accent);">Portfolio Rebalancing Calculator</a>, attack high-APR balances with our <a href="/debt-snowball-vs-avalanche/" style="color:var(--accent);">Debt Snowball vs. Avalanche Comparator</a>, or model your retirement target in our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a>.</p>
+          <p>Keep your investment weights aligned with our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a>, eliminate high-APR debt with our <a href="/debt-snowball-vs-avalanche/">Debt Snowball vs. Avalanche Comparator</a>, or project your retirement timeline in our <a href="/fire-calculator/">FIRE Simulator</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Wealth &amp; Balance Sheet Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/portfolio-rebalancing/">
+          <strong>Portfolio Rebalancing &rarr;</strong>
+          <span>Rebalance stocks, bonds, and cash back to target weights with tax-efficient cash-only mode.</span>
+        </a>
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE &amp; Early Retirement &rarr;</strong>
+          <span>Turn your liquid investable assets and monthly savings into an exact retirement timeline.</span>
+        </a>
+        <a class="related-card" href="/emergency-fund-calculator/">
+          <strong>Emergency Fund Calculator &rarr;</strong>
+          <span>Verify whether your Cash &amp; HYSA balance covers 3 to 12 months of essential expenses.</span>
+        </a>
       </div>
     </section>
 
