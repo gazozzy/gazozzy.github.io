@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>True Hourly Wage Calculator — Commute, Taxes &amp; Hidden Job Costs</title>
   <meta name="description" content="Calculate your true net hourly wage after taxes, unpaid commute time, unpaid overtime, and work-related expenses—and find the equivalent 100% remote salary." />
+  <link rel="canonical" href="https://usefinmath.com/true-hourly-wage/" />
   <meta property="og:title" content="True Hourly Wage Calculator — FinMath Tools" />
   <meta property="og:description" content="See how much commuting, unpaid prep time, and job expenses silently slash your real hourly pay." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/true-hourly-wage/" />
+  <meta property="og:url" content="https://usefinmath.com/true-hourly-wage/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "True Hourly Wage Calculator",
-    "url": "https://gazozzy.github.io/true-hourly-wage/",
+    "url": "https://usefinmath.com/true-hourly-wage/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
-    "description": "Compute real inflation- and cost-adjusted hourly pay by subtracting job-related expenses and adding unpaid commute and prep hours."
+    "description": "Compute real cost- and time-adjusted hourly pay by subtracting job-related expenses and adding unpaid commute and prep hours."
   }
   </script>
 
@@ -48,7 +49,31 @@
         "name": "Why is a 1-hour daily commute much more expensive than just gas money?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A 60-minute round-trip commute five days a week consumes 250 unpaid hours every year—equivalent to over six extra full-time workweeks—while simultaneously adding fuel, transit, and vehicle depreciation costs."
+          "text": "A 60-minute round-trip commute five days a week consumes 250 unpaid hours every year—equivalent to more than six extra full-time workweeks—while simultaneously adding fuel, transit, parking, and vehicle depreciation costs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I include vehicle depreciation in my monthly commute cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Driving wears down tires, brakes, oil, and resale value far beyond fuel alone. A realistic benchmark is multiplying your monthly round-trip commute mileage by the IRS standard mileage rate (roughly $0.67 to $0.70 per mile in the U.S.)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I work a hybrid schedule (for example, 2 or 3 days in the office)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply set In-Office Days / Week to 2 or 3 and adjust your monthly commuting and work food expenses accordingly. The simulator immediately recalculates your true hourly pay and the exact value of each remote day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I include remote work utility costs when comparing against a remote offer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If working from home noticeably raises your monthly electricity, heating, or internet upgrade bills (often $30 to $60/month), you can factor that small offset in—though it is typically a tiny fraction of in-office commuting and lunch costs."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -134,9 +160,127 @@
     th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 4-Stage Wage Erosion Waterfall */
+    .erosion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 760px) { .erosion-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .erosion-grid { grid-template-columns: 1fr; } }
+    .er-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .er-card.e1 { border-top-color: var(--accent-2); }
+    .er-card.e2 { border-top-color: var(--accent); }
+    .er-card.e3 { border-top-color: var(--warn); }
+    .er-card.e4 { border-top-color: var(--danger); }
+    .er-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .er-val { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .er-card.e4 .er-val { color: var(--accent); }
+    .er-sub { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .er-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Office vs. Hybrid vs. Remote Table */
+    .mode-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .mode-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .mode-table th, .mode-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mode-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .mode-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .mode-table th.num, .mode-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mode-table td.good { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .mode-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Hidden Costs 2x2 Grid */
+    .cost-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .cost-grid { grid-template-columns: 1fr; } }
+    .cost-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .cost-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .cost-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -274,13 +418,120 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Headline Salary Misleads Career Decisions</h2>
+      <h2>How a $37.50/hr Job Silently Becomes $20.59/hr (4-Stage Erosion)</h2>
       <p>
-        Two jobs offering the exact same $75,000 salary can deliver radically different lifestyles. Once you subtract taxes, commuting fuel, parking, and work lunches—and divide by every hour spent driving, getting ready, and working unpaid overtime—your <strong>True Hourly Wage</strong> often drops 35% to 50% below your headline hourly rate.
+        Headline salary only measures what lands on your offer letter—not what you actually keep per hour of life energy traded. Walk through the exact 4-stage erosion of the default <strong>$75,000</strong> in-office job above:
       </p>
+
+      <div class="erosion-grid">
+        <div class="er-card e1">
+          <div class="er-tag">Stage 1 · Offer Letter</div>
+          <div class="er-val">$37.50 / hr</div>
+          <div class="er-sub">2,000 Paid Hours</div>
+          <p class="er-desc">$75,000 gross ÷ 2,000 hrs (40 hrs × 50 wks). Looks generous before reality sets in.</p>
+        </div>
+        <div class="er-card e2">
+          <div class="er-tag">Stage 2 · After Taxes</div>
+          <div class="er-val">$28.50 / hr</div>
+          <div class="er-sub">$57,000 Take-Home</div>
+          <p class="er-desc">Subtracting a 24% effective tax rate removes $18,000 immediately.</p>
+        </div>
+        <div class="er-card e3">
+          <div class="er-tag">Stage 3 · Job Expenses</div>
+          <div class="er-val">$25.74 / hr</div>
+          <div class="er-sub">-$5,520 / yr Costs</div>
+          <p class="er-desc">Commuting ($280/mo) and work food/attire ($180/mo) are paid with after-tax dollars.</p>
+        </div>
+        <div class="er-card e4">
+          <div class="er-tag">Stage 4 · True Wage</div>
+          <div class="er-val">$20.59 / hr</div>
+          <div class="er-sub">+500 Unpaid Hours</div>
+          <p class="er-desc">Dividing $51,480 by 2,500 real hours cuts your wage <strong>-45.1%</strong> below headline pay.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Exact True Hourly Wage Formula:</strong></p>
+        <code>True Hourly Wage = [ Gross Salary × (1 − Tax Rate) − Annual Work Costs ] ÷ (Paid + Commute + Unpaid Prep Hours)</code>
+        <p>Those 500 unpaid hours per year (250 hours commuting + 250 hours prep/overtime) equal <strong>12.5 extra full-time workweeks</strong>—nearly three extra months of unpaid labor every single year.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>What Remote &amp; Hybrid Days Are Actually Worth ($75,000 Salary)</h2>
       <p>
-        Use the <strong>Remote Job Equivalent</strong> benchmark above whenever comparing an in-office raise against a lower-paying remote or closer-to-home offer.
+        When commuting time, prep time, and office costs scale down proportionally with your in-office days, negotiating even two remote days per week delivers the equivalent of a major raise:
       </p>
+
+      <div class="mode-wrap">
+        <table class="mode-table">
+          <thead>
+            <tr>
+              <th>Work Schedule</th>
+              <th class="num">Total Hrs / Yr</th>
+              <th class="num">Annual Job Costs</th>
+              <th class="num">True Hourly Wage</th>
+              <th class="num">Equiv. Remote Salary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>5 Days In-Office (Default)</td>
+              <td class="num">2,500 hrs</td>
+              <td class="num">$5,520</td>
+              <td class="num">$20.59 / hr</td>
+              <td class="num">$54,189</td>
+            </tr>
+            <tr>
+              <td>3 Days Hybrid (2 Remote)</td>
+              <td class="num">2,300 hrs</td>
+              <td class="num">$3,312</td>
+              <td class="good">$23.34 / hr</td>
+              <td class="num">$61,428</td>
+            </tr>
+            <tr>
+              <td>1 Day Hybrid (4 Remote)</td>
+              <td class="num">2,100 hrs</td>
+              <td class="num">$1,104</td>
+              <td class="good">$26.62 / hr</td>
+              <td class="num">$70,045</td>
+            </tr>
+            <tr>
+              <td>100% Remote (0 Office)</td>
+              <td class="num">2,000 hrs</td>
+              <td class="num">$0</td>
+              <td class="good">$28.50 / hr (+38%)</td>
+              <td class="good">$75,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Hidden Job Costs People Almost Always Underestimate</h2>
+      <p>
+        Most workers only count gas or a monthly transit pass. To get an honest True Hourly Wage, audit these four silent drains before filling out the inputs above:
+      </p>
+
+      <div class="cost-grid">
+        <div class="cost-card">
+          <h3>1. True Vehicle Depreciation &amp; Wear</h3>
+          <p>Fuel is often less than half the real cost of driving to work. Tires, oil changes, brakes, higher insurance mileage tiers, and faster resale depreciation push true driving cost to roughly <strong>$0.65–$0.70/mile</strong>.</p>
+        </div>
+        <div class="cost-card">
+          <h3>2. Exhaustion &amp; "Convenience Tax"</h3>
+          <p>Long commutes and 50-hour weeks drain willpower—leading to $18 office lunches, weekday takeout deliveries, and dry cleaning that you would rarely pay for on a relaxed remote schedule.</p>
+        </div>
+        <div class="cost-card">
+          <h3>3. Unpaid Prep &amp; After-Hours Slack/Email</h3>
+          <p>Ironing clothes, packing lunches, commuting to the train station, and answering evening work emails all belong inside <em>Unpaid Overtime &amp; Prep</em>—because you wouldn't spend those hours that way without the job.</p>
+        </div>
+        <div class="cost-card">
+          <h3>4. Commute-Driven Childcare or Pet Care</h3>
+          <p>If an extra 90 minutes of daily commuting requires paid after-school care, extended daycare hours, or a midday dog walker, add that monthly bill directly to your <em>Work Food, Attire &amp; Misc</em> input.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -291,13 +542,43 @@
           <p>Yes—driving wears down tires, brakes, oil, and resale value far beyond fuel alone. A common benchmark is multiplying your monthly commute distance by the standard mileage rate (such as $0.65–$0.70/mile in the U.S.).</p>
         </details>
         <details>
+          <summary>Why is the Remote Job Equivalent so much lower than my current salary?</summary>
+          <p>Because an in-office job charges you twice: it subtracts after-tax dollars for commuting and lunches, and it adds hundreds of unpaid hours to your denominator. A lower-paying 100% remote job can leave you with the exact same net pay per hour while handing back 300–500 hours of free time every year.</p>
+        </details>
+        <details>
+          <summary>How do I compare two full job offers with bonuses, RSUs, and different cities?</summary>
+          <p>Once you know your hidden commuting cost, plug both offers into our <a href="/job-offer-comparator/">Job Offer &amp; Total Compensation Comparator</a> to weigh equity, retirement matching, taxes, and Cost of Living side by side.</p>
+        </details>
+        <details>
+          <summary>How can I find my exact Effective Tax Rate to enter above?</summary>
+          <p>Calculate your blended federal rate in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>, then add your state tax rate and 7.65% FICA payroll tax to get your true combined effective tax percentage.</p>
+        </details>
+        <details>
           <summary>How can I calculate my basic take-home pay and savings rate?</summary>
-          <p>Use our <a href="/salary-calculator/" style="color:var(--accent);">Salary, Hourly Wage &amp; Savings Rate Calculator</a> to convert pay frequencies and track your monthly savings ratio.</p>
+          <p>Use our <a href="/salary-calculator/">Salary, Hourly Wage &amp; Savings Rate Calculator</a> to convert pay frequencies and track your monthly savings ratio.</p>
         </details>
         <details>
           <summary>Thinking of leaving a commuting job for freelance or contract work?</summary>
-          <p>Calculate the exact billable rate you need to match your salary after self-employment taxes and benefits in our <a href="/freelance-rate-calculator/" style="color:var(--accent);">Freelance &amp; Contractor Rate Calculator</a>.</p>
+          <p>Calculate the exact billable rate you need to match your salary after self-employment taxes, health insurance, and non-billable hours in our <a href="/freelance-rate-calculator/">Freelance &amp; Contractor Rate Calculator</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Career &amp; Income Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/job-offer-comparator/">
+          <strong>Job Offer Comparator &rarr;</strong>
+          <span>Compare base salary, bonuses, RSUs, benefits, taxes, and city Cost of Living side by side.</span>
+        </a>
+        <a class="related-card" href="/freelance-rate-calculator/">
+          <strong>Freelance Rate Calculator &rarr;</strong>
+          <span>Convert a target full-time salary into your true minimum billable hourly and day rate.</span>
+        </a>
+        <a class="related-card" href="/salary-calculator/">
+          <strong>Salary &amp; Savings Rate &rarr;</strong>
+          <span>Convert pay across hourly, monthly, and annual schedules and measure your savings rate.</span>
+        </a>
       </div>
     </section>
 
@@ -370,7 +651,6 @@
 
       const dropPct = headlineHr > 0 ? ((headlineHr - trueHr) / headlineHr) * 100 : 0;
 
-      // Equivalent 100% remote gross salary (working paidHrsYr with 0 commute/costs at same tax rate)
       const remoteNetEq = trueHr * paidHrsYr;
       const remoteGrossEq = taxPct < 1 ? remoteNetEq / (1 - taxPct) : 0;
       const payCutSameWage = Math.max(0, salary - remoteGrossEq);
