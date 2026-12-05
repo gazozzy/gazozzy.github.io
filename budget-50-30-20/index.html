@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>50/30/20 Budget Rule Calculator — Custom Split &amp; Spending Audit</title>
   <meta name="description" content="Calculate your exact monthly Needs, Wants, and Savings targets using the 50/30/20 rule or custom FIRE splits, and audit your real spending against your plan." />
-  <meta property="og:title" content="50/30/20 Budget & Custom Split Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/budget-50-30-20/" />
+  <meta property="og:title" content="50/30/20 Budget &amp; Custom Split Calculator — FinMath Tools" />
   <meta property="og:description" content="Turn your net income into a clear monthly budget with 50/30/20, 60/20/20, or custom savings splits and an instant spending audit." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/budget-50-30-20/" />
+  <meta property="og:url" content="https://usefinmath.com/budget-50-30-20/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "50/30/20 Budget & Custom Split Calculator",
-    "url": "https://gazozzy.github.io/budget-50-30-20/",
+    "url": "https://usefinmath.com/budget-50-30-20/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Split net monthly income across Needs, Wants, and Savings/Debt targets and compare against actual monthly expenses."
@@ -40,7 +41,15 @@
         "name": "Should I use gross or net income for the 50/30/20 rule?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Always use your after-tax (net) take-home pay. If pre-tax retirement contributions (like a 401(k)) or health insurance are deducted from your paycheck, add back your pre-tax retirement contributions to both your income and your Savings bucket for an accurate savings rate."
+          "text": "Always use your after-tax (net) take-home pay. If pre-tax retirement contributions (like a 401(k) or HSA) are deducted automatically from your paycheck, add those contributions back to both your net income and your Savings bucket to measure your true savings rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do minimum loan payments vs. extra debt payments belong?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Minimum required debt payments (mortgage, student loans, auto loans, minimum credit card payments) belong in Needs because skipping them damages your credit. Any extra principal payments above the required minimum belong in your Savings & Debt bucket because they directly build net worth."
         }
       },
       {
@@ -48,7 +57,23 @@
         "name": "What if my essential Needs exceed 50% because I live in a high-cost city?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Switch the preset to 60/20/20 (High-COL) or customize the percentages directly. The key is keeping your Savings & Debt bucket at 20% or higher by trimming discretionary Wants whenever fixed housing costs are elevated."
+          "text": "Switch the preset to 60/20/20 (High Cost-of-Living City) or enter custom percentages. The priority is protecting your Savings & Debt bucket at 20% or higher by trimming discretionary Wants whenever fixed housing or childcare costs are elevated."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do irregular or annual expenses fit into the 50/30/20 rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide predictable irregular expenses by 12 and treat them as monthly sinking funds: essential ones (car repairs, annual insurance, home maintenance) go inside Needs, while lifestyle ones (vacations, holiday gifts, tech upgrades) go inside Wants."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I apply 50/30/20 if my income fluctuates each month?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Base your fixed Needs on your lowest typical monthly take-home pay so essential bills are always covered during slow months, then apply your target Savings percentage to every paycheck as it arrives."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -149,9 +175,112 @@
     th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section ul { margin: 8px 0 0 18px; color: var(--muted); font-size: 0.86rem; }
+    .content-section li { margin-bottom: 6px; line-height: 1.45; }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3-Bucket Classification Guide */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .bucket-grid { grid-template-columns: 1fr; } }
+    .bucket-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .bucket-card.needs { border-top-color: var(--accent); }
+    .bucket-card.wants { border-top-color: var(--warn); }
+    .bucket-card.sav { border-top-color: var(--accent-2); }
+    .bk-pct { font-size: 1.25rem; font-weight: 800; margin-bottom: 3px; }
+    .bucket-card.needs .bk-pct { color: var(--accent); }
+    .bucket-card.wants .bk-pct { color: var(--warn); }
+    .bucket-card.sav .bk-pct { color: var(--accent-2); }
+    .bucket-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+
+    /* Strategy Split Comparison Table */
+    .split-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .split-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .split-table th, .split-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .split-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .split-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .split-table th.num, .split-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .split-table td.grow { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .split-table tr:last-child td { border-bottom: none; }
+
+    /* 4-Step Savings Waterfall 2x2 Grid */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .order-grid { grid-template-columns: 1fr; } }
+    .order-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .ord-step {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+    .order-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .order-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -288,13 +417,127 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Fixed Buckets Beat Line-by-Line Expense Micromanagement</h2>
+      <h2>What Actually Goes in Each Bucket? (3-Bucket Classification Guide)</h2>
       <p>
-        Tracking 40 micro-categories every month leads to budget fatigue. Grouping your entire cash flow into just three buckets—<strong>Needs</strong>, <strong>Wants</strong>, and <strong>Savings/Debt</strong>—keeps your system effortless while protecting the single number that builds wealth: your monthly savings rate.
+        Tracking 40 micro-categories every month leads to budget burnout. Grouping your entire take-home pay into three clear buckets keeps budgeting effortless while protecting your savings rate. Use these boundary rules when sorting gray-area expenses:
       </p>
+
+      <div class="bucket-grid">
+        <div class="bucket-card needs">
+          <div class="bk-pct">50% Needs</div>
+          <h3>Survival &amp; Obligations</h3>
+          <ul>
+            <li>Rent or mortgage, property tax &amp; essential utilities</li>
+            <li>Basic groceries (home cooking) &amp; health insurance</li>
+            <li>Work commuting, auto insurance &amp; childcare</li>
+            <li><strong>Minimum</strong> required loan &amp; credit card payments</li>
+            <li>Essential repair sinking funds (car/home upkeep)</li>
+          </ul>
+        </div>
+        <div class="bucket-card wants">
+          <div class="bk-pct">30% Wants</div>
+          <h3>Lifestyle &amp; Upgrades</h3>
+          <ul>
+            <li>Dining out, coffee shops &amp; food delivery</li>
+            <li>Streaming services, gym upgrades &amp; hobbies</li>
+            <li>Vacations, weekend trips &amp; holiday gifts</li>
+            <li>Non-essential clothing, gadgets &amp; decor</li>
+            <li>Upgrading from a reliable car to a luxury trim</li>
+          </ul>
+        </div>
+        <div class="bucket-card sav">
+          <div class="bk-pct">20%+ Savings</div>
+          <h3>Future Net Worth</h3>
+          <ul>
+            <li>Emergency fund contributions (HYSA)</li>
+            <li>Retirement investing (401(k), IRA, ISA, index ETFs)</li>
+            <li><strong>Extra</strong> debt payments above required minimums</li>
+            <li>Home down payment or long-term brokerage goals</li>
+            <li>Pre-tax workplace savings (if added back to income)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Choosing Your Split: 10-Year Wealth Impact ($5,000/mo Net Income)</h2>
       <p>
-        Once your essential Needs are covered, automate your Savings transfer on payday so every remaining dollar in your Wants bucket can be spent guilt-free.
+        The classic 50/30/20 split is a starting point, not a rigid law. Compare how the four preset strategies above perform on a <strong>$5,000/month</strong> net paycheck when your Savings bucket compounds at <strong>8% annual return</strong>:
       </p>
+
+      <div class="split-wrap">
+        <table class="split-table">
+          <thead>
+            <tr>
+              <th>Budget Split</th>
+              <th class="num">Needs / Mo</th>
+              <th class="num">Wants / Mo</th>
+              <th class="num">Savings / Mo</th>
+              <th class="num">10-Yr Value @ 8%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>50 / 30 / 20 (Classic Balanced)</td>
+              <td class="num">$2,500</td>
+              <td class="num">$1,500</td>
+              <td class="num">$1,000</td>
+              <td class="grow">$180,124</td>
+            </tr>
+            <tr>
+              <td>60 / 20 / 20 (High-COL City)</td>
+              <td class="num">$3,000</td>
+              <td class="num">$1,000</td>
+              <td class="num">$1,000</td>
+              <td class="grow">$180,124</td>
+            </tr>
+            <tr>
+              <td>50 / 15 / 35 (Accelerated Wealth)</td>
+              <td class="num">$2,500</td>
+              <td class="num">$750</td>
+              <td class="num">$1,750</td>
+              <td class="grow">$315,217</td>
+            </tr>
+            <tr>
+              <td>40 / 20 / 40 (Aggressive FIRE)</td>
+              <td class="num">$2,000</td>
+              <td class="num">$1,000</td>
+              <td class="num">$2,000</td>
+              <td class="grow">$360,249</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Where to Send Your 20%+ Savings Bucket First (4-Step Priority Order)</h2>
+      <p>
+        Automating your Savings transfer on payday ("Pay Yourself First") lets you spend your remaining Wants bucket completely guilt-free. Follow this proven 4-step order to maximize every dollar you save:
+      </p>
+
+      <div class="order-grid">
+        <div class="order-card">
+          <span class="ord-step">Step 1</span>
+          <h3>Starter Cushion + Employer Match</h3>
+          <p>Build a 1-month bare-bones cash buffer so unexpected bills don't hit credit cards, while contributing enough to your workplace retirement plan to capture 100% of any employer match.</p>
+        </div>
+        <div class="order-card">
+          <span class="ord-step">Step 2</span>
+          <h3>Wipe Out High-APR Consumer Debt</h3>
+          <p>Direct extra savings toward any credit card or personal loan charging 8%+ APR. Optimize your exact payoff sequence in our <a href="/debt-snowball-vs-avalanche/">Debt Snowball vs. Avalanche Comparator</a>.</p>
+        </div>
+        <div class="order-card">
+          <span class="ord-step">Step 3</span>
+          <h3>Finish 3–6 Month Runway &amp; Sinking Funds</h3>
+          <p>Size your full liquid safety net in our <a href="/emergency-fund-calculator/">Emergency Fund Calculator</a> and automate predictable non-monthly bills inside our <a href="/sinking-fund-calculator/">Sinking Fund Planner</a>.</p>
+        </div>
+        <div class="order-card">
+          <span class="ord-step">Step 4</span>
+          <h3>Automate Long-Term Index Investing</h3>
+          <p>Once your safety net is full and high-APR debt is gone, route 100% of your Savings bucket into diversified retirement and brokerage accounts—project it in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -305,13 +548,43 @@
           <p>Minimum required debt payments (mortgage, student loans, minimum card payments) belong in <strong>Needs</strong> because skipping them hurts your credit. Any <em>extra</em> principal payments above the minimum belong in your <strong>Savings &amp; Debt</strong> bucket because they directly increase your net worth.</p>
         </details>
         <details>
+          <summary>Should I include pre-tax 401(k) or HSA contributions in my net income?</summary>
+          <p>Yes for the most accurate savings rate. If $500/month goes into your 401(k) before your paycheck hits your bank, add $500 to your Monthly Net Income above and count that $500 as already fulfilling part of your 20% Savings target.</p>
+        </details>
+        <details>
+          <summary>What if I live in an expensive city where rent alone is 40% of my pay?</summary>
+          <p>Select the <strong>60/20/20</strong> preset above. As long as you protect the 20% Savings bucket by trimming discretionary Wants (dining out, travel, subscriptions), higher fixed housing costs won't derail your long-term wealth.</p>
+        </details>
+        <details>
+          <summary>How do I handle irregular annual expenses like car repairs or holiday gifts?</summary>
+          <p>Divide each annual cost by 12 and save for it monthly in a High-Yield Savings Account using our <a href="/sinking-fund-calculator/">Sinking Fund Calculator</a>. Count essential sinking funds (repairs, insurance) inside Needs and lifestyle sinking funds (vacations, gifts) inside Wants.</p>
+        </details>
+        <details>
           <summary>What should I build first with my 20% Savings bucket?</summary>
-          <p>Start by funding a liquid cash buffer for unexpected job loss or repairs. Calculate your exact safety target in our <a href="/emergency-fund-calculator/" style="color:var(--accent);">Emergency Fund &amp; Runway Calculator</a>.</p>
+          <p>Start by funding a liquid cash buffer for unexpected job loss or urgent repairs. Calculate your exact safety target and HYSA timeline in our <a href="/emergency-fund-calculator/">Emergency Fund &amp; Runway Calculator</a>.</p>
         </details>
         <details>
           <summary>How fast does a 35% or 40% savings rate reach Financial Independence?</summary>
-          <p>Plug your monthly savings target into our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a> or <a href="/compound-calculator/" style="color:var(--accent);">Compound Growth Simulator</a> to see your exact wealth curve.</p>
+          <p>Plug your monthly savings target into our <a href="/fire-calculator/">FIRE Simulator</a> or <a href="/compound-calculator/">Compound Growth Simulator</a> to see your exact inflation-adjusted wealth curve.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Budgeting &amp; Cash-Flow Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/emergency-fund-calculator/">
+          <strong>Emergency Fund Calculator &rarr;</strong>
+          <span>Size your 3 to 12-month essential survival runway and track your HYSA build timeline.</span>
+        </a>
+        <a class="related-card" href="/sinking-fund-calculator/">
+          <strong>Sinking Fund Planner &rarr;</strong>
+          <span>Turn irregular upcoming bills and travel goals into one automated monthly transfer.</span>
+        </a>
+        <a class="related-card" href="/salary-calculator/">
+          <strong>Salary &amp; Savings Rate &rarr;</strong>
+          <span>Convert gross annual pay into monthly net take-home income before building your budget.</span>
+        </a>
       </div>
     </section>
 
