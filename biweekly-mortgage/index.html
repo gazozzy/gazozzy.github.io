@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biweekly vs. Monthly Mortgage Payoff Calculator — Interest Savings Simulator</title>
   <meta name="description" content="Compare a standard monthly mortgage schedule against biweekly payments (26 half-payments per year). See exact years cut off your loan and total interest saved." />
+  <link rel="canonical" href="https://usefinmath.com/biweekly-mortgage/" />
   <meta property="og:title" content="Biweekly vs. Monthly Mortgage Calculator — FinMath Tools" />
   <meta property="og:description" content="See how making one extra monthly mortgage payment per year via biweekly installments slashes years and interest off your loan." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/biweekly-mortgage/" />
+  <meta property="og:url" content="https://usefinmath.com/biweekly-mortgage/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Biweekly vs. Monthly Mortgage Payoff Calculator",
-    "url": "https://gazozzy.github.io/biweekly-mortgage/",
+    "url": "https://usefinmath.com/biweekly-mortgage/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compare total interest paid and payoff duration between standard monthly mortgage payments and accelerated biweekly mortgage payments."
@@ -37,10 +38,26 @@
       },
       {
         "@type": "Question",
+        "name": "What is the difference between biweekly and semi-monthly mortgage payments?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Biweekly means paying half your mortgage every two weeks (26 half-payments = 13 full payments per year). Semi-monthly means paying twice a month on fixed dates like the 1st and 15th (24 half-payments = 12 full payments per year), which does NOT make an extra annual payment and saves virtually no time."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Should I pay a third-party service fee to set up biweekly payments?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Almost never. If your lender charges a fee or holds your half-payment until the end of the month, you can achieve virtually the exact same result for free by dividing your monthly P&I payment by 12 and adding that amount as an extra principal-only payment every month."
+          "text": "Almost never. If your lender charges an enrollment fee or holds your first half-payment in a suspense account until month-end, you can replicate virtually the exact same savings for free by dividing your monthly P&I payment by 12 and adding that amount as an extra principal-only payment every month."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is biweekly interest compounded in this simulator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "True biweekly amortization applies APR divided by 26 every two weeks as each half-payment immediately reduces principal, while standard monthly amortization applies APR divided by 12 across 12 payments per year."
         }
       },
       {
@@ -48,7 +65,15 @@
         "name": "Does a higher mortgage interest rate make biweekly payments more valuable?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. At 3% APR, biweekly payments cut roughly 4 years off a 30-year loan. At 7% APR, biweekly payments cut nearly 6 years off the exact same loan and save a dramatically larger share of total interest."
+          "text": "Yes. On a 30-year mortgage at 3.5% APR, biweekly payments trim roughly 3 years and 10 months. At 6.5% APR, biweekly payments cut nearly 5 years and 10 months off the exact same loan and save over $100,000 on a $350,000 balance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a biweekly mortgage schedule better than investing extra cash?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paying extra principal earns a guaranteed, risk-free return equal to your mortgage APR. At 6.5%+ rates, biweekly prepayments are very attractive; at 3% to 4% fixed mortgage rates, investing that extra cash in diversified index funds has historically produced higher long-term wealth."
         }
       }
     ]
@@ -64,6 +89,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --danger: #f43f5e;
       --warn: #f59e0b;
       --border: #334155;
     }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -133,9 +160,125 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3-Method Schedule Strip */
+    .sched-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .sched-grid { grid-template-columns: 1fr; } }
+    .sched-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .sched-card.bw { border-top-color: var(--accent-2); }
+    .sched-card.diy { border-top-color: var(--accent); }
+    .sched-card.semi { border-top-color: var(--danger); }
+    .s-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .sched-card.bw .s-tag { color: var(--accent-2); }
+    .sched-card.diy .s-tag { color: var(--accent); }
+    .sched-card.semi .s-tag { color: var(--danger); }
+    .sched-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .sched-card p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.5; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* APR Sensitivity Table */
+    .apr-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .apr-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .apr-table th, .apr-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .apr-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .apr-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .apr-table th.num, .apr-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .apr-table td.save { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .apr-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Pitfalls 2x2 Grid */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .pitfall-grid { grid-template-columns: 1fr; } }
+    .pitfall-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .pitfall-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .pitfall-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -143,6 +286,14 @@
     summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
     details[open] summary::after { content: "−"; }
     details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    details code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
     footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
     footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
   </style>
@@ -242,13 +393,111 @@
     </div>
 
     <section class="card content-section">
-      <h2>The 13-Payment Trick (And How to Do It for Free)</h2>
+      <h2>Biweekly vs. Semi-Monthly vs. Free DIY 1/12th: Know the Difference</h2>
       <p>
-        Splitting your monthly mortgage payment in half and paying every two weeks aligns with a 52-week calendar: you make <strong>26 half-payments per year</strong>, which equals <strong>13 full monthly payments</strong> instead of 12. That effortless extra payment chips away directly at principal every year, compounding interest savings for the rest of the loan.
+        The power of a biweekly mortgage does not come from paying twice a month—it comes from the <strong>52-week calendar</strong>. Because 52 ÷ 2 = <strong>26 half-payments</strong>, you painlessly make <strong>13 full monthly payments</strong> every year instead of 12. Make sure you don't confuse these three schedules:
       </p>
+
+      <div class="sched-grid">
+        <div class="sched-card bw">
+          <div class="s-tag">26 Half-Payments = 13 Full</div>
+          <h3>True Biweekly Plan</h3>
+          <p>You pay half your mortgage every 14 days (aligning with biweekly paychecks). Two months each year have 3 paydays, delivering one full extra principal payment annually.</p>
+        </div>
+        <div class="sched-card diy">
+          <div class="s-tag">12 Payments + 1/12th Extra</div>
+          <h3>Free DIY Method</h3>
+          <p>Divide your monthly P&amp;I payment by 12 (default: <strong>+$184/mo</strong>) and add it as principal-only every month. Zero lender fees, total flexibility to pause anytime, and nearly identical savings.</p>
+        </div>
+        <div class="sched-card semi">
+          <div class="s-tag">24 Half-Payments = 12 Full</div>
+          <h3>Semi-Monthly (1st &amp; 15th)</h3>
+          <p>Paying twice a month on fixed dates only totals 24 half-payments (12 full payments). It does <strong>not</strong> make an extra annual payment and barely shortens your loan.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Free DIY Biweekly Equivalent Formula:</strong></p>
+        <code>Extra Monthly Principal = Standard Monthly P&amp;I Payment ÷ 12</code>
+        <p>On the default $350,000 loan ($2,212/mo), adding <strong>$184/month</strong> directly to principal delivers ~99% of the savings of a formal biweekly program without ever enrolling with a third-party processor.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Why Interest Rate Magnifies Biweekly Savings ($350,000 · 30 Years)</h2>
       <p>
-        <strong>DIY Alternative:</strong> If your mortgage servicer does not offer true biweekly billing without fees, simply add <strong>1/12th of your monthly payment</strong> as an extra principal-only payment each month to replicate nearly the exact same payoff curve at zero cost.
+        The higher your mortgage APR, the more devastating compound interest is—and the more dramatically a single extra payment per year accelerates your payoff date:
       </p>
+
+      <div class="apr-wrap">
+        <table class="apr-table">
+          <thead>
+            <tr>
+              <th>Mortgage APR</th>
+              <th class="num">Monthly P&amp;I</th>
+              <th class="num">Biweekly Payoff</th>
+              <th class="num">Time Saved</th>
+              <th class="num">Interest Saved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3.5% APR</td>
+              <td class="num">$1,572 / mo</td>
+              <td class="num">26y 2m</td>
+              <td class="num">3y 10m</td>
+              <td class="save">~$31,200</td>
+            </tr>
+            <tr>
+              <td>5.0% APR</td>
+              <td class="num">$1,879 / mo</td>
+              <td class="num">25y 3m</td>
+              <td class="num">4y 9m</td>
+              <td class="save">~$60,100</td>
+            </tr>
+            <tr>
+              <td>6.5% APR (Default)</td>
+              <td class="num">$2,212 / mo</td>
+              <td class="num">24y 2m</td>
+              <td class="num">5y 10m</td>
+              <td class="save">~$102,800</td>
+            </tr>
+            <tr>
+              <td>8.0% APR</td>
+              <td class="num">$2,568 / mo</td>
+              <td class="num">22y 10m</td>
+              <td class="num">7y 2m</td>
+              <td class="save">~$162,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Traps to Avoid Before Starting a Biweekly Mortgage Plan</h2>
+      <p>
+        Before signing up for any automated biweekly billing offer that arrives in your mailbox, check these four details:
+      </p>
+
+      <div class="pitfall-grid">
+        <div class="pitfall-card">
+          <h3>1. Paid Third-Party "Biweekly Processors"</h3>
+          <p>Some third-party companies mail official-looking offers charging $300–$500 upfront plus $5–$10 per transaction to draft biweekly payments. Never pay for this—use your servicer's free online portal or the DIY 1/12th monthly method instead.</p>
+        </div>
+        <div class="pitfall-card">
+          <h3>2. Lender "Suspense Account" Delays</h3>
+          <p>Many servicers do not apply your first half-payment when it arrives; they hold it in a non-interest-bearing suspense account until the second half arrives at month-end. You still get the 13th-payment benefit, though you lose the small mid-month compounding edge.</p>
+        </div>
+        <div class="pitfall-card">
+          <h3>3. Prepaying a 3% Mortgage Instead of Investing</h3>
+          <p>If you locked in a historic 3.0%–3.5% fixed mortgage, every extra dollar toward principal earns only 3%–3.5%—often less than a high-yield savings account or long-term index funds. Compare the opportunity cost in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+        </div>
+        <div class="pitfall-card">
+          <h3>4. Failing to Tag Extra Cash as "Principal Only"</h3>
+          <p>If you use the DIY method, explicitly select <strong>Apply to Principal Only</strong> on your lender's website. Otherwise, some servicers treat extra dollars as a prepayment of next month's regular interest and principal.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -259,13 +508,43 @@
           <p>True biweekly amortization applies <code>APR / 26</code> every two weeks as each half-payment reduces the principal immediately, while standard monthly amortization applies <code>APR / 12</code> across 12 payments per year.</p>
         </details>
         <details>
-          <summary>Is a biweekly schedule better than investing extra cash in the stock market?</summary>
-          <p>Paying extra principal yields a guaranteed, tax-free return equal to your mortgage APR. Compare your mortgage rate against expected long-term market returns in our <a href="/compound-calculator/" style="color:var(--accent);">Compound Growth Simulator</a>.</p>
+          <summary>Do property taxes and homeowners insurance (escrow) affect this calculation?</summary>
+          <p>No—enter only your <strong>Principal &amp; Interest (P&amp;I)</strong> loan amount above. Escrow amounts for property taxes and insurance pass straight through to your county and insurer; paying them biweekly does not reduce mortgage interest.</p>
         </details>
         <details>
-          <summary>Still deciding whether to buy or keep renting?</summary>
-          <p>Run the full net-worth comparison including closing costs and opportunity cost in our <a href="/rent-vs-buy/" style="color:var(--accent);">Rent vs. Buy Break-Even Simulator</a>.</p>
+          <summary>Is the DIY 1/12th monthly method really just as good as true biweekly?</summary>
+          <p>Yes—it captures roughly 98% to 99% of the interest savings while giving you complete control. If an unexpected expense hits one month, you can skip the extra 1/12th principal payment without violating an automated biweekly contract.</p>
         </details>
+        <details>
+          <summary>What if I want to make a large one-time lump-sum payment instead?</summary>
+          <p>You can model custom extra monthly payments plus a one-time lump sum in our <a href="/loan-payoff-calculator/">Loan &amp; Debt Payoff Simulator</a>, or see how a lump sum lowers your monthly bill in our <a href="/recast-vs-refinance/">Mortgage Recast vs. Refinance Calculator</a>.</p>
+        </details>
+        <details>
+          <summary>Is a biweekly schedule better than investing extra cash in the stock market?</summary>
+          <p>Paying extra principal yields a guaranteed, tax-free return equal to your mortgage APR. At 6.5%–7.5% rates, it is hard to beat risk-free; at 3%–4% rates, compare it against expected long-term market returns in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>Still deciding whether to buy a home or keep renting?</summary>
+          <p>Run the full net-worth comparison including closing costs, maintenance, and investment opportunity cost in our <a href="/rent-vs-buy/">Rent vs. Buy Break-Even Simulator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Mortgage &amp; Real Estate Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/loan-payoff-calculator/">
+          <strong>Loan &amp; Mortgage Payoff &rarr;</strong>
+          <span>Test custom extra monthly payments and one-time lump sums on any fixed-rate loan.</span>
+        </a>
+        <a class="related-card" href="/recast-vs-refinance/">
+          <strong>Recast vs. Refinance &rarr;</strong>
+          <span>Compare lowering your monthly mortgage bill via a low-fee recast versus refinancing.</span>
+        </a>
+        <a class="related-card" href="/rent-vs-buy/">
+          <strong>Rent vs. Buy Calculator &rarr;</strong>
+          <span>Find the exact break-even year between homeownership and renting while investing.</span>
+        </a>
       </div>
     </section>
 
@@ -328,7 +607,6 @@
       const pmtBw = (pmtMo / 2) + extraBw;
       const rBw = apr / 26;
 
-      // Simulate Monthly year-by-year snapshots
       let balMo = P;
       let intMoTotal = 0;
       const moSnap = [];
@@ -342,7 +620,6 @@
         }
       }
 
-      // Simulate Biweekly year-by-year snapshots (26 periods = 1 year)
       let balBw = P;
       let intBwTotal = 0;
       let bwPeriods = 0;
