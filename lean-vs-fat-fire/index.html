@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lean FIRE vs. Fat FIRE Calculator — Lifestyle &amp; Timeline Comparator</title>
   <meta name="description" content="Compare Lean FIRE, Regular FIRE, and Fat FIRE side by side. Calculate target portfolios, safe monthly income, and exact extra years of work required for each lifestyle." />
+  <link rel="canonical" href="https://usefinmath.com/lean-vs-fat-fire/" />
   <meta property="og:title" content="Lean FIRE vs. Fat FIRE Calculator — FinMath Tools" />
   <meta property="og:description" content="See the exact portfolio and timeline trade-off between Lean FIRE, Regular FIRE, and Fat FIRE in today's purchasing power." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/lean-vs-fat-fire/" />
+  <meta property="og:url" content="https://usefinmath.com/lean-vs-fat-fire/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Lean FIRE vs. Fat FIRE Simulator",
-    "url": "https://gazozzy.github.io/lean-vs-fat-fire/",
+    "url": "https://usefinmath.com/lean-vs-fat-fire/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compare target portfolios and years to financial independence across Lean FIRE, Regular FIRE, and Fat FIRE spending levels using inflation-adjusted real returns."
@@ -32,7 +33,7 @@
         "name": "What is the difference between Lean FIRE and Fat FIRE?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Lean FIRE focuses on minimalist, low-cost living (often $25,000–$40,000/year in expenses) to retire as early as possible with a smaller portfolio. Fat FIRE targets an abundant lifestyle (often $100,000+/year) with extra margin for travel, healthcare, and luxury spending, requiring a much larger portfolio."
+          "text": "Lean FIRE focuses on minimalist, low-cost living (often $25,000 to $40,000/year in expenses) to retire as early as possible with a smaller portfolio. Fat FIRE targets an abundant lifestyle (often $100,000+/year) with extra margin for travel, healthcare, and luxury spending, requiring a much larger portfolio."
         }
       },
       {
@@ -40,7 +41,15 @@
         "name": "Why is the time gap between Regular FIRE and Fat FIRE smaller than expected?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Because of exponential compounding. Once your portfolio reaches Regular FIRE size, investment returns generate far more wealth each year than your monthly contributions—so doubling your portfolio from $1M to $2M takes much less time than going from $0 to $1M."
+          "text": "Because of exponential compounding. Once your portfolio reaches Regular FIRE size, investment returns generate far more wealth each year than your monthly contributions—so doubling your portfolio from $1.5M to $3.0M often takes less time than building the initial $800,000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Chubby FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chubby FIRE sits between Regular FIRE and Fat FIRE—typically targeting $80,000 to $120,000 per year in retirement spending (roughly $2M to $3M invested). It offers comfortable travel and healthcare buffers without requiring the extreme income or extra working years of ultra-luxury Fat FIRE."
         }
       },
       {
@@ -48,7 +57,23 @@
         "name": "Should Fat FIRE use a lower Safe Withdrawal Rate?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Fat FIRE retirees actually have more discretionary spending they can temporarily trim during market downturns, which improves portfolio survival. However, testing a 3.5% to 4.0% SWR is still standard for 40+ year retirement horizons."
+          "text": "Fat FIRE retirees actually have more discretionary spending they can temporarily trim during market downturns, which improves portfolio survival. However, testing a 3.5% to 4.0% SWR is still standard for 40+ year early retirement horizons."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does a market crash early in retirement affect Lean vs. Fat FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lean FIRE leaves very little discretionary budget to cut during a severe bear market, making it more vulnerable to Sequence of Returns Risk. Fat FIRE households can temporarily trim travel or luxury spending by 15% to 25% without touching essential living standards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I reach Lean FIRE and switch to part-time work instead of grinding for Fat FIRE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Leaving full-time work once you hit a lean baseline and covering part of your lifestyle with low-stress part-time income is known as Barista FIRE, while letting your portfolio compound untouched while covering 100% of current bills is Coast FIRE."
         }
       }
     ]
@@ -64,6 +89,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --danger: #f43f5e;
       --warn: #f59e0b;
       --border: #334155;
     }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -127,9 +154,104 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3-Stage Compounding Paradox Strip */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .stage-grid { grid-template-columns: 1fr; } }
+    .stage-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stage-card.s1 { border-top-color: var(--accent-2); }
+    .stage-card.s2 { border-top-color: var(--accent); }
+    .stage-card.s3 { border-top-color: var(--warn); }
+    .st-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .stage-card.s1 .st-tag { color: var(--accent-2); }
+    .stage-card.s2 .st-tag { color: var(--accent); }
+    .stage-card.s3 .st-tag { color: var(--warn); }
+    .st-time { font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .st-gain { font-size: 0.84rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .stage-card p { font-size: 0.84rem; margin-bottom: 0; line-height: 1.48; }
+
+    /* Lifestyle Resilience Comparison Table */
+    .res-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .res-table th, .res-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .res-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .res-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .res-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Real-World Trade-Offs 2x2 Grid */
+    .trade-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .trade-grid { grid-template-columns: 1fr; } }
+    .trade-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .trade-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .trade-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -258,13 +380,103 @@
     </div>
 
     <section class="card content-section">
-      <h2>The Compounding Paradox: Why Upgrading to Fat FIRE Takes Less Time Than You Think</h2>
+      <h2>The Compounding Paradox: Why Upgrading Tiers Gets Faster</h2>
       <p>
-        Going from $0 to your Lean FIRE target relies heavily on your own paycheck and monthly savings. Once you hit Lean FIRE, however, your portfolio itself becomes a powerful engine. Working just a few additional "one more year" cycles often bridges the gap from Lean to Regular—or Regular to Fat FIRE—much faster than the initial climb.
+        At first glance, doubling your retirement lifestyle from Regular FIRE ($1.5M) to Fat FIRE ($3.0M) sounds like it should double your working years. In reality, exponential compounding bends the timeline. Look at the three stages of the default scenario above (<strong>$75,000</strong> starting portfolio, <strong>$2,500/month</strong> invested, <strong>5.37%</strong> Fisher real return, <strong>4.0% SWR</strong>):
       </p>
+
+      <div class="stage-grid">
+        <div class="stage-card s1">
+          <div class="st-tag">Stage 1 · The Heavy Climb</div>
+          <div class="st-time">~14y 5m</div>
+          <div class="st-gain">$75k &rarr; $800k (+$725k)</div>
+          <p>Early on, your $30,000/yr in personal savings does most of the work while the portfolio is still small.</p>
+        </div>
+        <div class="stage-card s2">
+          <div class="st-tag">Stage 2 · Momentum Kicks In</div>
+          <div class="st-time">+7y 10m</div>
+          <div class="st-gain">$800k &rarr; $1.5M (+$700k)</div>
+          <p>Adding nearly the same dollar amount takes almost <strong>half as long</strong> because your $800k portfolio now generates $43k+/yr in real growth.</p>
+        </div>
+        <div class="stage-card s3">
+          <div class="st-tag">Stage 3 · Snowball Speed</div>
+          <div class="st-time">+10y 5m</div>
+          <div class="st-gain">$1.5M &rarr; $3.0M (+$1.5M)</div>
+          <p>Adding a massive <strong>$1.5 million</strong> takes less time than climbing the first $725,000—turning $5,000/mo into $10,000/mo forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Lean vs. Regular vs. Fat FIRE: Resilience &amp; Lifestyle Matrix</h2>
       <p>
-        All values above use the <strong>Fisher Real Return Equation</strong> so every target and portfolio balance stays grounded in today's purchasing power.
+        Choosing a FIRE tier is not just about how many years you want to work—it is about how much margin of safety you want once paychecks stop:
       </p>
+
+      <div class="res-wrap">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th>Lean FIRE</th>
+              <th>Regular FIRE</th>
+              <th>Fat FIRE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Typical Annual Budget</td>
+              <td>$25,000 – $40,000</td>
+              <td>$50,000 – $80,000</td>
+              <td>$100,000 – $200,000+</td>
+            </tr>
+            <tr>
+              <td>Bear-Market Cushion</td>
+              <td>Low — most spending is essential</td>
+              <td>Moderate — 15%–20% trimmable</td>
+              <td>High — 30%+ discretionary buffer</td>
+            </tr>
+            <tr>
+              <td>Healthcare &amp; Tax Margin</td>
+              <td>Tight; relies heavily on subsidies</td>
+              <td>Balanced; manageable tax brackets</td>
+              <td>Ample cash, but higher tax drag</td>
+            </tr>
+            <tr>
+              <td>Location Flexibility</td>
+              <td>Often requires LCOL or geo-arbitrage</td>
+              <td>Works in most mid-cost cities</td>
+              <td>Supports HCOL cities &amp; global travel</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Real-World Trade-Offs Before Locking In Your Target</h2>
+      <p>
+        Before committing to either extreme of the FIRE spectrum, weigh these four practical realities:
+      </p>
+
+      <div class="trade-grid">
+        <div class="trade-card">
+          <h3>1. Lean FIRE's "Zero-Margin" Risk</h3>
+          <p>Living on $32,000/year leaves almost no room to absorb a sudden medical bill, roof replacement, or early bear market. Stress-test a lean budget in our <a href="/sequence-of-returns/">Sequence of Returns Risk Simulator</a> before quitting.</p>
+        </div>
+        <div class="trade-card">
+          <h3>2. Fat FIRE's Hidden Tax Drag</h3>
+          <p>Withdrawing $120,000/year from pre-tax 401(k)/IRA accounts pushes you into higher marginal brackets than a $35,000 Lean retiree. Remember to include estimated taxes inside your spending input—verify brackets in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>.</p>
+        </div>
+        <div class="trade-card">
+          <h3>3. Fat FIRE Pairs Best With Dynamic Guardrails</h3>
+          <p>Because a Fat FIRE budget includes generous travel and dining, agreeing to trim discretionary spending by 10% during severe crashes lets you safely use a higher withdrawal rate. Test it in our <a href="/dynamic-swr/">Dynamic SWR Simulator</a>.</p>
+        </div>
+        <div class="trade-card">
+          <h3>4. You Don't Have to Grind All the Way to Fat FIRE</h3>
+          <p>Many people hit Lean FIRE in their 30s or 40s, leave their high-stress job, and let their portfolio compound untouched (<a href="/coast-fire/">Coast FIRE</a>) or work part-time (<a href="/barista-fire/">Barista FIRE</a>) until it naturally reaches Regular or Fat FIRE.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -275,13 +487,43 @@
           <p>Benchmarks depend heavily on location and household size. In the U.S., Lean FIRE is commonly modeled around $25k–$40k/year, Regular FIRE around $50k–$80k/year, and Fat FIRE at $100k–$200k+/year.</p>
         </details>
         <details>
+          <summary>What is "Chubby FIRE" and where does it fit?</summary>
+          <p>Chubby FIRE is the popular middle ground between Regular and Fat FIRE—typically targeting $80,000 to $120,000/year ($2M–$3M portfolio). You can model it directly by entering $100,000 in the Fat FIRE box above.</p>
+        </details>
+        <details>
           <summary>What if I reach Lean FIRE and switch to part-time work instead of grinding for Fat FIRE?</summary>
-          <p>That hybrid approach is known as semi-retirement. You can model how part-time income accelerates your timeline in our <a href="/barista-fire/" style="color:var(--accent);">Barista FIRE Calculator</a> or test stopping contributions altogether in our <a href="/coast-fire/" style="color:var(--accent);">Coast FIRE Calculator</a>.</p>
+          <p>That hybrid approach is known as semi-retirement. Model how part-time income accelerates your timeline in our <a href="/barista-fire/">Barista FIRE Calculator</a> or test stopping retirement contributions altogether in our <a href="/coast-fire/">Coast FIRE Calculator</a>.</p>
         </details>
         <details>
           <summary>How does a market crash early in retirement affect Lean vs. Fat FIRE?</summary>
-          <p>Lean FIRE leaves less room to cut discretionary spending during a downturn, making it more sensitive to early bear markets. Test this directly in our <a href="/sequence-of-returns/" style="color:var(--accent);">Sequence of Returns Risk Simulator</a>.</p>
+          <p>Lean FIRE leaves less room to cut discretionary spending during a downturn, making it more sensitive to early bear markets. Test this directly in our <a href="/sequence-of-returns/">Sequence of Returns Risk Simulator</a>.</p>
         </details>
+        <details>
+          <summary>Why are all table values shown in "Real" purchasing power?</summary>
+          <p>Using the Fisher inflation-adjusted real return keeps your Lean, Regular, and Fat targets anchored to today's prices so you know exactly what lifestyle $32k, $60k, or $120k buys without guessing future inflation.</p>
+        </details>
+        <details>
+          <summary>Want a single-tier detailed breakdown with contribution vs. growth bars?</summary>
+          <p>Run your chosen spending level in our dedicated <a href="/fire-calculator/">FIRE &amp; Early Retirement Simulator</a> for a full single-target projection.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Financial Independence Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE &amp; Early Retirement &rarr;</strong>
+          <span>Run a focused single-target retirement projection with contributions vs. real growth.</span>
+        </a>
+        <a class="related-card" href="/barista-fire/">
+          <strong>Barista FIRE Calculator &rarr;</strong>
+          <span>See how part-time income bridges the gap between Lean FIRE and a fuller lifestyle.</span>
+        </a>
+        <a class="related-card" href="/dynamic-swr/">
+          <strong>Dynamic SWR &amp; Guardrails &rarr;</strong>
+          <span>Use flexible spending guardrails to safely increase withdrawals on a Fat FIRE budget.</span>
+        </a>
       </div>
     </section>
 
