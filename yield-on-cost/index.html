@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dividend Yield on Cost (YoC) Calculator — Growth &amp; Payback Simulator</title>
   <meta name="description" content="Calculate your current and future Dividend Yield on Cost (YoC), compare it against current market yield, and project cumulative dividend payback over time." />
+  <link rel="canonical" href="https://usefinmath.com/yield-on-cost/" />
   <meta property="og:title" content="Dividend Yield on Cost (YoC) Calculator — FinMath Tools" />
   <meta property="og:description" content="Measure your true dividend return on original cost basis and project how dividend growth multiplies your YoC over time." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/yield-on-cost/" />
+  <meta property="og:url" content="https://usefinmath.com/yield-on-cost/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Dividend Yield on Cost (YoC) Calculator",
-    "url": "https://gazozzy.github.io/yield-on-cost/",
+    "url": "https://usefinmath.com/yield-on-cost/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate current Yield on Cost vs. market yield, unrealized capital gains, and projected future Yield on Cost based on annual dividend growth."
@@ -48,7 +49,31 @@
         "name": "Should I make sell decisions based purely on Yield on Cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. While YoC is a great backward-looking metric to track dividend growth progress, forward-looking capital allocation should compare a stock's current market yield and expected total return against alternative investments you could buy with the same capital today."
+          "text": "No. While YoC is a great backward-looking metric to track dividend growth progress, forward-looking capital allocation should compare a stock's current market yield, dividend growth outlook, and after-tax total return against alternative investments you could buy with the same capital today."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Cost Payback % mean in the projection table?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cost Payback % tracks cumulative future dividends divided by your original total cost basis. Reaching 100% means the stock has returned your entire initial purchase price in cash dividends alone, while you still own all of your shares."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Yield on Cost include dividend reinvestment (DRIP)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard per-share Yield on Cost measures dividend growth on your original fixed share count without reinvesting. If you automatically reinvest dividends (DRIP), your total portfolio income grows even faster because you accumulate additional shares every quarter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to my Yield on Cost if I buy more shares at a higher price?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Buying additional shares at a higher market price raises your average cost basis per share, which lowers your blended Yield on Cost—even though your total annual dividend dollars increase."
         }
       }
     ]
@@ -64,6 +89,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --danger: #f43f5e;
       --warn: #f59e0b;
       --border: #334155;
     }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -123,13 +150,20 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
     .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     @media (max-width: 700px) { .formula-grid { grid-template-columns: 1fr; } }
-    .formula-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 6px; }
+    .formula-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-top: 0; margin-bottom: 6px; }
     .formula-box code {
       display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -141,6 +175,108 @@
       margin: 8px 0;
       overflow-x: auto;
     }
+
+    /* 3-Milestone Default Walkthrough Strip */
+    .mile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .mile-grid { grid-template-columns: 1fr; } }
+    .mile-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .mile-card.m1 { border-top-color: var(--accent); }
+    .mile-card.m2 { border-top-color: var(--warn); }
+    .mile-card.m3 { border-top-color: var(--accent-2); }
+    .m-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .mile-card.m1 .m-tag { color: var(--accent); }
+    .mile-card.m2 .m-tag { color: var(--warn); }
+    .mile-card.m3 .m-tag { color: var(--accent-2); }
+    .m-val { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .mile-card p { font-size: 0.84rem; margin-bottom: 0; line-height: 1.48; }
+
+    /* Yield vs. Growth Crossover Table */
+    .cross-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .cross-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .cross-table th, .cross-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .cross-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .cross-table td:first-child { color: var(--text); font-weight: 700; }
+    .cross-table th.num, .cross-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cross-table td.win { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cross-table tr:last-child td { border-bottom: none; }
+
+    /* YoC Fallacy Callout */
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 3px solid var(--warn);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.89rem;
+      color: #fde68a;
+    }
+    .callout-warn strong { color: #fef3c7; }
+
+    /* 4 Dividend Guardrails 2x2 Grid */
+    .guard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .guard-grid { grid-template-columns: 1fr; } }
+    .guard-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .guard-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .guard-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -257,20 +393,113 @@
     </div>
 
     <section class="card content-section">
-      <h2>Yield on Cost vs. Market Yield Formula</h2>
+      <h2>Yield on Cost Formulas &amp; Default $10,000 Walkthrough</h2>
       <p>
-        Long-term dividend growth investors track <strong>Yield on Cost (YoC)</strong> to see how annual payout raises compound relative to their original cash outlay—and how quickly cumulative dividends recover 100% of their initial cost basis.
+        Long-term dividend growth investors track <strong>Yield on Cost (YoC)</strong> to see how annual dividend raises multiply income relative to their original cash outlay—and how quickly cumulative payouts recover 100% of their initial cost basis.
       </p>
+
       <div class="formula-grid">
         <div class="formula-box">
           <h3>Current Yield on Cost</h3>
-          <code>YoC = (Current Annual Dividend / Purchase Price) × 100</code>
-          <p>Measures the income yield on your original invested capital.</p>
+          <code>YoC = (Current Annual Dividend ÷ Purchase Price) × 100</code>
+          <p>Measures the income yield earned strictly on your original invested dollars.</p>
         </div>
         <div class="formula-box">
           <h3>Future Projected YoC</h3>
           <code>Future YoC = Current YoC × (1 + g)^n</code>
-          <p>Projects your YoC after <em>n</em> years of annual dividend growth at rate <em>g</em> (without reinvesting).</p>
+          <p>Projects your YoC after <em>n</em> years of annual dividend growth at rate <em>g</em> on your fixed share count.</p>
+        </div>
+      </div>
+
+      <div class="mile-grid">
+        <div class="mile-card m1">
+          <div class="m-tag">Today · Baseline</div>
+          <div class="m-val">6.40% YoC</div>
+          <p>A new buyer at $95 gets a <strong>3.37%</strong> market yield, while your $50 cost basis already pays <strong>$640/yr</strong> (6.40%).</p>
+        </div>
+        <div class="mile-card m2">
+          <div class="m-tag">Year 11 · Payback Milestone</div>
+          <div class="m-val">108% Recovered</div>
+          <p>At 7% dividend growth, cumulative cash dividends top your entire <strong>$10,000</strong> original cost—while you keep all 200 shares.</p>
+        </div>
+        <div class="mile-card m3">
+          <div class="m-tag">Year 15 · Compounded Income</div>
+          <div class="m-val">17.66% YoC</div>
+          <p>Annual dividends reach <strong>$8.83/share</strong> ($1,766/yr) with <strong>$17,208</strong> collected in cumulative cash.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The Yield vs. Growth Crossover: Why Dividend Growth Wins Long-Term</h2>
+      <p>
+        Chasing the highest starting dividend yield today often backfires over a 15- to 20-year horizon. Compare three classic dividend archetypes starting with the exact same investment:
+      </p>
+
+      <div class="cross-wrap">
+        <table class="cross-table">
+          <thead>
+            <tr>
+              <th>Stock Profile</th>
+              <th class="num">Starting Yield</th>
+              <th class="num">Annual Div Growth</th>
+              <th class="num">Year 10 YoC</th>
+              <th class="num">Year 20 YoC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>High-Yield Slow Grower (e.g., Utility / Telecom)</td>
+              <td class="num">5.00%</td>
+              <td class="num">2.0%</td>
+              <td class="num">6.09%</td>
+              <td class="num">7.43%</td>
+            </tr>
+            <tr>
+              <td>Balanced Dividend Grower (Core Dividend ETF)</td>
+              <td class="num">3.00%</td>
+              <td class="num">8.0%</td>
+              <td class="win">6.48%</td>
+              <td class="win">13.98%</td>
+            </tr>
+            <tr>
+              <td>Low-Yield Fast Compounder (Tech / Industrial)</td>
+              <td class="num">1.50%</td>
+              <td class="num">12.0%</td>
+              <td class="num">4.66%</td>
+              <td class="win">14.47%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Avoid the "Yield on Cost Fallacy" &amp; 4 Smart Dividend Guardrails</h2>
+      <p>
+        Yield on Cost is a rewarding way to measure past patience, but relying on it blindly for future portfolio decisions is a classic investing trap:
+      </p>
+
+      <div class="callout-warn">
+        <strong>The Yield on Cost Fallacy (Anchoring Bias):</strong> In the default example above, your 200 shares are worth <strong>$19,000 today</strong> and generate <strong>$640/yr</strong>—a <strong>3.37% current market yield</strong>. Refusing to ever re-evaluate a sluggish or overvalued stock solely because your historical YoC is 6.40% ignores opportunity cost. Always ask: <em>"If I had $19,000 in cash today, would I buy this stock at its current 3.37% yield and growth rate?"</em>
+      </div>
+
+      <div class="guard-grid">
+        <div class="guard-card">
+          <h3>1. Check Payout Ratio &amp; Free Cash Flow</h3>
+          <p>Future YoC projections assume the company can actually afford annual raises. A payout ratio above 75%–85% (outside REITs/utilities) often signals a "yield trap" at risk of a dividend cut.</p>
+        </div>
+        <div class="guard-card">
+          <h3>2. Factor In Capital Gains Taxes Before Selling</h3>
+          <p>In a taxable brokerage account, selling a big winner (like +$9,000 unrealized gain) triggers capital gains tax—leaving less principal to reinvest elsewhere. Sometimes holding a solid compounder beats paying tax friction.</p>
+        </div>
+        <div class="guard-card">
+          <h3>3. Layer On DRIP for Double Compounding</h3>
+          <p>This calculator models pure per-share YoC on a fixed share count. Automatically reinvesting dividends to buy extra shares compounds both share count and payout per share—simulate it in our <a href="/dividend-drip/">Dividend Snowball (DRIP) Calculator</a>.</p>
+        </div>
+        <div class="guard-card">
+          <h3>4. Track Total Return, Not Dividends Alone</h3>
+          <p>Dividends are not "free extra money"—a stock's share price drops by the exact dividend amount on the ex-dividend date. Long-term wealth is driven by <strong>Total Return</strong> (price appreciation + reinvested dividends).</p>
         </div>
       </div>
     </section>
@@ -280,16 +509,46 @@
       <div class="faq-list">
         <details open>
           <summary>Does this calculator include dividend reinvestment (DRIP)?</summary>
-          <p>This tool models pure per-share Yield on Cost on your fixed share count. If you want to model automatically reinvesting quarterly dividends to buy extra shares, use our <a href="/dividend-drip/" style="color:var(--accent);">Dividend Snowball (DRIP) Calculator</a>.</p>
+          <p>This tool models pure per-share Yield on Cost on your fixed share count. If you want to model automatically reinvesting quarterly dividends to buy extra shares (and include dividend taxes), use our <a href="/dividend-drip/">Dividend Snowball (DRIP) Calculator</a>.</p>
         </details>
         <details>
           <summary>What does "Cost Payback %" mean in the table?</summary>
           <p>It tracks cumulative future dividends divided by your original total cost basis. Reaching 100% means the stock has returned your entire initial purchase price in cash dividends alone, while you still own all the shares.</p>
         </details>
         <details>
-          <summary>How do fund fees affect long-term dividend ETF returns?</summary>
-          <p>If you hold dividend growth ETFs rather than individual stocks, check how management fees impact compounding in our <a href="/etf-fee-drag/" style="color:var(--accent);">ETF Expense Ratio Fee Drag Calculator</a>.</p>
+          <summary>What happens to my Yield on Cost if I buy more shares at a higher price?</summary>
+          <p>Adding shares at a higher market price raises your average cost basis per share, which lowers your blended Yield on Cost percentage—even though your total annual dividend cash flow increases.</p>
         </details>
+        <details>
+          <summary>Why is Current Market Yield lower than Yield on Cost on winning stocks?</summary>
+          <p>When a stock's share price doubles faster than its dividend grows (for example, rising from $50 to $95), the current market yield (<code>$3.20 ÷ $95 = 3.37%</code>) compresses relative to your historical purchase price (<code>$3.20 ÷ $50 = 6.40%</code>).</p>
+        </details>
+        <details>
+          <summary>Should I sell a stock if its Current Market Yield drops below 3%?</summary>
+          <p>Not necessarily. A low current yield often means the stock price appreciated strongly because the underlying business is thriving. Evaluate expected total return, dividend growth rate, and capital gains taxes before making any swap.</p>
+        </details>
+        <details>
+          <summary>How do fund fees affect long-term dividend ETF returns?</summary>
+          <p>If you hold dividend growth ETFs rather than individual stocks, expense ratios come directly out of your yield every year. Check the multi-decade impact in our <a href="/etf-fee-drag/">ETF Expense Ratio Fee Drag Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Dividend &amp; Investing Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/dividend-drip/">
+          <strong>Dividend Snowball (DRIP) &rarr;</strong>
+          <span>Simulate automatic dividend reinvestment, tax drag, and share-count compounding over decades.</span>
+        </a>
+        <a class="related-card" href="/etf-fee-drag/">
+          <strong>ETF Fee Drag Calculator &rarr;</strong>
+          <span>Measure how annual expense ratios quietly eat into dividend and index ETF wealth.</span>
+        </a>
+        <a class="related-card" href="/compound-calculator/">
+          <strong>Compound Growth Simulator &rarr;</strong>
+          <span>Project total portfolio growth and real inflation-adjusted purchasing power.</span>
+        </a>
       </div>
     </section>
 
@@ -352,7 +611,7 @@
       els.statCost.textContent = fmt(totalCost, sym);
       els.statInc.textContent = fmt(currInc, sym) + " / yr";
       els.statGain.textContent = `${gain >= 0 ? "+" : ""}${fmt(gain, sym)} (${gainPct.toFixed(0)}%)`;
-      els.statGain.style.color = gain >= 0 ? "var(--accent-2)" : "#f43f5e";
+      els.statGain.style.color = gain >= 0 ? "var(--accent-2)" : "var(--danger)";
 
       let cumDiv = 0;
       let rowsHtml = "";
