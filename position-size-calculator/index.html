@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crypto &amp; Stock Position Size &amp; Risk Calculator — FinMath Tools</title>
   <meta name="description" content="Calculate exact position size, coin or share quantity, stop-loss distance, trading fees, and risk-to-reward ratio for crypto, stocks, and high-volatility assets." />
-  <meta property="og:title" content="Position Size & Risk Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/position-size-calculator/" />
+  <meta property="og:title" content="Position Size &amp; Risk Calculator — FinMath Tools" />
   <meta property="og:description" content="Size every trade by exact account risk percentage so no single stop-loss ever blows up your portfolio." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/position-size-calculator/" />
+  <meta property="og:url" content="https://usefinmath.com/position-size-calculator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Crypto & High-Volatility Position Size & Risk Calculator",
-    "url": "https://gazozzy.github.io/position-size-calculator/",
+    "url": "https://usefinmath.com/position-size-calculator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Calculate optimal trade position size, unit quantity, implied leverage, and risk-to-reward ratio based on account size, risk percentage, entry price, and stop-loss."
@@ -32,7 +33,7 @@
         "name": "How is Position Size calculated from Account Risk %?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "First multiply your Account Balance by your Risk % to get your Maximum Dollar Risk. Then divide that dollar risk by the distance between your Entry Price and Stop-Loss Price (plus trading fees) to find the exact number of shares or coins to buy."
+          "text": "First multiply your Account Balance by your Risk % to get your Maximum Dollar Risk. Then divide that dollar risk by the per-unit distance between your Entry Price and Stop-Loss Price (plus round-trip trading fees) to find the exact number of shares or coins to buy."
         }
       },
       {
@@ -45,10 +46,34 @@
       },
       {
         "@type": "Question",
+        "name": "How does the calculator know if my trade is Long or Short?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your Stop-Loss Price is below your Entry Price, the simulator automatically models a Long trade. If your Stop-Loss Price is above your Entry Price, it switches to a Short trade."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Why is my calculated Position Value larger than my Account Balance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When your Stop-Loss is very tight (for example, 1% away from entry) and you risk 2% of your account, the math implies a position worth 200% of your account (2x leverage). If you trade spot without leverage, cap your position at 100% of account equity or widen your stop."
+          "text": "When your Stop-Loss is very tight (for example, 1% away from entry) and you risk 2% of your account, the math implies a position worth roughly 200% of your account (2x leverage). If you trade spot without margin or leverage, cap your position at 100% of account equity or widen your stop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are exchange entry and exit fees included in the max loss?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Both the opening fee and the stop-loss closing fee are added to your per-unit risk, slightly reducing your unit count so your actual realized loss stays right at your target risk dollar amount."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a good Risk-to-Reward (R:R) ratio for volatile markets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many swing and position traders look for at least a 1 : 2 or 1 : 3 Risk-to-Reward ratio. At 1 : 2 R:R, you only need to win 33.4% of your trades to break even (before slippage), and at 1 : 3 R:R your breakeven win rate drops to 25%."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -134,9 +160,119 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* Formula & Default Setup Walkthrough */
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .walk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) { .walk-grid { grid-template-columns: repeat(2, 1fr); } }
+    .walk-tile {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .walk-tile span { display: block; font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .walk-tile strong { display: block; font-size: 1.08rem; color: var(--text); margin-top: 3px; }
+    .walk-tile small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    /* Side-by-Side Reference Tables (R:R & Drawdown Asymmetry) */
+    .dual-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .dual-tables { grid-template-columns: 1fr; } }
+    .ref-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .ref-card h3 { margin-top: 0; font-size: 0.98rem; color: var(--text); margin-bottom: 6px; }
+    .ref-card p { font-size: 0.84rem; margin-bottom: 10px; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .ref-table th, .ref-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      text-align: left;
+    }
+    .ref-table th { background: rgba(15, 23, 42, 0.7); color: var(--text); font-weight: 600; }
+    .ref-table th.num, .ref-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ref-table td.good { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ref-table td.bad { text-align: right; color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Risk Traps 2x2 Grid */
+    .trap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .trap-grid { grid-template-columns: 1fr; } }
+    .trap-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--danger);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .trap-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .trap-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -255,13 +391,146 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Position Sizing Beats Prediction</h2>
+      <h2>Why Position Sizing Beats Price Prediction</h2>
       <p>
-        In volatile markets like crypto or high-beta growth stocks, a fixed dollar bet treats a 2% stop-loss the same as a 20% stop-loss—creating wildly inconsistent risk. By fixing your <strong>account risk percentage</strong> first and solving backward for position size, every trade carries the exact same controlled downside regardless of volatility.
+        In volatile markets like crypto or high-beta stocks, betting a fixed dollar amount treats a tight 2% stop-loss the same as a wide 15% stop-loss—creating wildly inconsistent downside. By fixing your <strong>account risk percentage</strong> first and solving backward for unit size, every trade carries the exact same controlled loss regardless of how volatile the asset is.
       </p>
+
+      <div class="formula-bar">
+        <p style="margin-bottom:4px;"><strong>Exact Fee-Adjusted Position Sizing Formula:</strong></p>
+        <code>Units = (Account Balance × Risk %) ÷ [ |Entry − Stop| + (Entry × Fee) + (Stop × Fee) ]</code>
+        <p style="margin-bottom:0; font-size:0.86rem;">
+          Notice how fees are baked directly into per-unit risk. In the default <strong>$10,000</strong> account risking <strong>1.5% ($150)</strong> on a Long at <strong>$100</strong> with a <strong>$92</strong> stop (0.10% fee/side), your risk per unit is <strong>$8.192</strong>—giving you <strong>18.31 units</strong> ($1,831 position size) and a net reward of <strong>$435 (1 : 2.90 R:R)</strong> at $124.
+        </p>
+      </div>
+
+      <div class="walk-grid">
+        <div class="walk-tile">
+          <span>Max Dollar Risk</span>
+          <strong style="color:var(--danger);">$150</strong>
+          <small>1.5% of $10,000 equity</small>
+        </div>
+        <div class="walk-tile">
+          <span>Risk Per Unit</span>
+          <strong>$8.192</strong>
+          <small>$8.00 stop + $0.192 fees</small>
+        </div>
+        <div class="walk-tile">
+          <span>Position Value</span>
+          <strong style="color:var(--accent);">$1,831</strong>
+          <small>18.31 units (18% of equity)</small>
+        </div>
+        <div class="walk-tile">
+          <span>Target Net Profit</span>
+          <strong style="color:var(--accent-2);">+$435</strong>
+          <small>1 : 2.90 R:R at $124</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The Two Math Laws Every Active Trader Must Respect</h2>
       <p>
-        The Risk Matrix table above also shows how many <strong>consecutive losing trades</strong> it takes to cut your account by 50% at each risk tier (using geometric drawdown math: <code>ln(0.5) / ln(1 − r)</code>).
+        Long-term survival in volatile markets comes down to two unforgiving equations: how much you must win to break even at a given Risk-to-Reward ratio, and how brutally drawdowns compound against you when you risk too much per trade:
       </p>
+
+      <div class="dual-tables">
+        <div class="ref-card">
+          <h3>Breakeven Win Rate by Risk/Reward</h3>
+          <p>Higher R:R ratios let you lose more than half your trades and still grow your account: <code>1 ÷ (1 + R)</code>.</p>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Risk : Reward</th>
+                <th class="num">Breakeven Win %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 : 1.0</td>
+                <td class="num">50.0%</td>
+              </tr>
+              <tr>
+                <td>1 : 1.5</td>
+                <td class="num">40.0%</td>
+              </tr>
+              <tr>
+                <td>1 : 2.0</td>
+                <td class="good">33.3%</td>
+              </tr>
+              <tr>
+                <td>1 : 3.0</td>
+                <td class="good">25.0%</td>
+              </tr>
+              <tr>
+                <td>1 : 4.0</td>
+                <td class="good">20.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ref-card">
+          <h3>The Asymmetry of Drawdowns</h3>
+          <p>Losses hurt exponentially more than gains help: <code>Gain Needed = Loss ÷ (1 − Loss)</code>.</p>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Account Drawdown</th>
+                <th class="num">Gain Needed to Recover</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>-10%</td>
+                <td class="num">+11.1%</td>
+              </tr>
+              <tr>
+                <td>-25%</td>
+                <td class="num">+33.3%</td>
+              </tr>
+              <tr>
+                <td>-50%</td>
+                <td class="bad">+100.0%</td>
+              </tr>
+              <tr>
+                <td>-75%</td>
+                <td class="bad">+300.0%</td>
+              </tr>
+              <tr>
+                <td>-90%</td>
+                <td class="bad">+900.0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Real-World Traps That Break Position Sizing Math</h2>
+      <p>
+        Even with a flawless spreadsheet, live markets punish four common execution mistakes:
+      </p>
+
+      <div class="trap-grid">
+        <div class="trap-card">
+          <h3>1. The Correlated Positions Trap</h3>
+          <p>Opening five simultaneous trades at 2% risk each on BTC, ETH, SOL, AVAX, and LINK is <strong>not</strong> five independent 2% bets—when Bitcoin drops 10%, all five stop-losses fire together for an instant <strong>-10% portfolio hit</strong>. Cap total combined open risk across correlated assets.</p>
+        </div>
+        <div class="trap-card">
+          <h3>2. Slippage &amp; Overnight Gap Risk</h3>
+          <p>A stop-loss triggers a market order—it does not guarantee an exact fill price. During flash crashes, illiquid altcoin wicks, or stock earnings gaps, your actual exit can fill well beyond your stop. Keep risk at 0.5%–1.0% on thin or gapping assets.</p>
+        </div>
+        <div class="trap-card">
+          <h3>3. Tight-Stop Implied Leverage</h3>
+          <p>Setting a 0.5% stop-loss while risking 2% of your account requires a <strong>4× leveraged</strong> position. High leverage exposes you to liquidation wicks and funding fees even when your directional thesis is right.</p>
+        </div>
+        <div class="trap-card">
+          <h3>4. Widening Your Stop Mid-Trade</h3>
+          <p>Moving your stop-loss further away once price approaches it instantly destroys your Risk-to-Reward ratio and turns a planned 1.5% paper cut into a 6%–10% account wound.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -272,13 +541,43 @@
           <p>If your Stop-Loss is below your Entry Price, the simulator models a <strong>Long</strong> trade. If your Stop-Loss is above your Entry Price, it automatically switches to a <strong>Short</strong> trade.</p>
         </details>
         <details>
+          <summary>Why is the 1% to 2% Risk Rule so widely used?</summary>
+          <p>Because even a profitable strategy with a 50% win rate will routinely hit 6 to 8 consecutive losses. At 1% risk per trade, an 8-trade losing streak leaves you down just 7.7%—easily recoverable. At 10% risk per trade, the same streak destroys 57% of your account and requires a +132% gain just to break even.</p>
+        </details>
+        <details>
           <summary>Are exchange entry and exit fees included in the max loss?</summary>
           <p>Yes. The position size is slightly reduced to account for both the opening fee and the stop-loss closing fee so your actual realized loss stays right at your target risk dollar amount.</p>
         </details>
         <details>
-          <summary>How should high-volatility trades fit into a broader portfolio?</summary>
-          <p>Many investors cap speculative assets at 5%–10% of total net worth and keep the rest in diversified index funds. Balance your core holdings with our <a href="/portfolio-rebalancing/" style="color:var(--accent);">Portfolio Rebalancing Calculator</a>.</p>
+          <summary>What should I do if the calculator shows an "Implied Leverage" warning?</summary>
+          <p>That alert appears whenever your tight stop-loss mathematically requires a position larger than 100% of your account balance. If you trade spot without leverage, simply buy up to 100% of your available cash (accepting a smaller dollar risk than your target) or choose a wider, structure-based stop-loss.</p>
         </details>
+        <details>
+          <summary>Does this work for stocks, forex, and futures as well as crypto?</summary>
+          <p>Yes. The formula is completely asset-agnostic—enter share price for stocks or coin price for crypto. For stocks with $0 commission brokers, simply set the <em>Exchange Fee per Side (%)</em> field to 0%.</p>
+        </details>
+        <details>
+          <summary>How should high-volatility trades fit into a broader portfolio?</summary>
+          <p>Many long-term investors cap active or speculative trading capital at 5%–10% of total net worth and keep the remaining 90%–95% in diversified index funds. Keep your core allocation on target with our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Portfolio &amp; Investing Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/portfolio-rebalancing/">
+          <strong>Portfolio Rebalancing &rarr;</strong>
+          <span>Keep high-volatility assets capped at your target weight and rebalance tax-efficiently.</span>
+        </a>
+        <a class="related-card" href="/lump-sum-vs-dca/">
+          <strong>Lump Sum vs. DCA &rarr;</strong>
+          <span>Compare entering volatile markets all at once versus spreading buys across months.</span>
+        </a>
+        <a class="related-card" href="/compound-calculator/">
+          <strong>Compound Growth Simulator &rarr;</strong>
+          <span>Project steady long-term portfolio growth adjusted for inflation.</span>
+        </a>
       </div>
     </section>
 
