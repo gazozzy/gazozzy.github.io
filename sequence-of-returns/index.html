@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sequence of Returns Risk (SORR) Simulator — Retirement Crash Stress Test</title>
   <meta name="description" content="Simulate how an early retirement market crash impacts portfolio survival versus a late crash with the exact same average annual return (CAGR)." />
+  <link rel="canonical" href="https://usefinmath.com/sequence-of-returns/" />
   <meta property="og:title" content="Sequence of Returns Risk (SORR) Simulator — FinMath Tools" />
   <meta property="og:description" content="See why the order of investment returns matters more than average return once you start withdrawing in retirement." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/sequence-of-returns/" />
+  <meta property="og:url" content="https://usefinmath.com/sequence-of-returns/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Sequence of Returns Risk (SORR) Simulator",
-    "url": "https://gazozzy.github.io/sequence-of-returns/",
+    "url": "https://usefinmath.com/sequence-of-returns/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Stress-test a retirement portfolio against early vs. late market crashes using identical reversed return sequences."
@@ -45,10 +46,34 @@
       },
       {
         "@type": "Question",
+        "name": "What is the Retirement Danger Zone (Fragility Decade)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Retirement Danger Zone refers to the roughly 10-year window spanning 5 years before retirement through 5 years after retirement. Your portfolio is at its largest dollar size relative to your remaining human capital, making severe drawdowns during this window far more damaging than crashes earlier in your career or late in retirement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the withdrawal amount increasing every year in the table?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Just like the classic 4% rule (Trinity Study), this model increases your annual withdrawal each year by your inflation rate so your real living standard stays constant throughout retirement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a Bond Tent and how does it reduce Sequence Risk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Bond Tent is a temporary shift toward higher bond and cash allocations (for example, 35% to 40% fixed income) right as you enter retirement, then gradually gliding back toward equities over the first 5 to 10 years. It provides a stable pool to draw from if stocks crash early, without permanently sacrificing long-term equity growth."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How can retirees protect against Sequence of Returns Risk?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Common defenses include holding 1–3 years of expenses in cash or short-term bonds (a bucket strategy), using a flexible withdrawal rate that trims spending during down markets, or maintaining a bond tent during the first 5–10 years of retirement."
+          "text": "Common defenses include holding 1 to 3 years of living expenses in cash or short-term treasuries (a bucket strategy), using a flexible dynamic withdrawal rate that trims spending during bear markets, building a bond tent during the first 5 to 10 years of retirement, or earning modest part-time income during early downturns."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -134,9 +160,136 @@
     th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); position: sticky; top: 0; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* Quick 3-Step Usage Strip */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) { .steps-strip { grid-template-columns: 1fr; } }
+    .step-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .step-item strong { display: block; color: var(--text); font-size: 0.92rem; margin-bottom: 4px; }
+    .step-item p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.48; }
+
+    /* Math Breakdown & Year-2 Divergence */
+    .math-strip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+    }
+    .math-strip code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .divergence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) { .divergence-grid { grid-template-columns: 1fr; } }
+    .div-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .div-card.early { border-left-color: var(--danger); }
+    .div-card.late { border-left-color: var(--accent-2); }
+    .div-title { font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .div-card.early .div-title { color: var(--danger); }
+    .div-card.late .div-title { color: var(--accent-2); }
+    .div-num { font-size: 1.45rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .div-card p { font-size: 0.86rem; margin-bottom: 0; line-height: 1.5; }
+
+    /* 2x2 Defense Playbook */
+    .defense-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .defense-grid { grid-template-columns: 1fr; } }
+    .defense-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .defense-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .defense-card h3 { margin-top: 0; color: var(--text); font-size: 0.98rem; margin-bottom: 6px; }
+    .defense-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.52; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -261,30 +414,135 @@
     </div>
 
     <section class="card content-section">
+      <h2>How to Read &amp; Run This Stress Test</h2>
+      <p>
+        This simulator isolates one specific question: <em>what happens if the exact same 30-year market history delivers its worst two years right after you retire instead of at the very end?</em>
+      </p>
+      <div class="steps-strip">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <strong>Set Your Retirement Draw</strong>
+          <p>Enter your starting portfolio and Year-1 living withdrawal. Every subsequent year automatically adjusts upward for inflation.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <strong>Define a 2-Year Bear Market</strong>
+          <p>Choose how harsh the two crash years are (default: -30% and -15%) and the normal return earned in all remaining years.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <strong>Find Your Survival Threshold</strong>
+          <p>Lower your Year-1 Withdrawal step by step until <em>Early Crash End</em> turns green—that reveals your crash-proof starting rate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
       <h2>Why Identical Average Returns Produce Opposite Outcomes</h2>
       <p>
-        During your working years (accumulation), the order of returns does not matter—multiplication is commutative. Once you start taking inflation-adjusted withdrawals in retirement, however, the math changes completely.
+        While you are still working and contributing (accumulation), the order of annual returns does not affect a lump sum—multiplication is commutative. Once you begin subtracting inflation-adjusted withdrawals every year (decumulation), the math breaks symmetry completely.
       </p>
+
+      <div class="math-strip">
+        <p style="margin-bottom:4px;"><strong>Annual Decumulation Recurrence:</strong></p>
+        <code>Balance_t = (Balance_(t−1) − Withdrawal_t) × (1 + r_t)</code>
+        <p style="margin-bottom:0; font-size:0.86rem;">
+          In both scenarios above, the geometric mean (<strong>CAGR = 6.97%</strong>) is mathematically identical. Yet subtracting cash <em>before</em> an early crash forces you to liquidate a disproportionately large percentage of shares at bottom prices—shares that can never compound during the subsequent 9.5% recovery years.
+        </p>
+      </div>
+
+      <h3>The Year-2 Divergence Snapshot (Default $1,000,000 / $45,000 Scenario)</h3>
       <p>
-        In this simulator, <strong>Scenario A (Early Crash)</strong> and <strong>Scenario B (Late Crash)</strong> use the <em>exact same annual returns</em> in reversed order, meaning both retirees experience the exact same compound annual growth rate (CAGR). Yet selling depressed assets during an early bear market permanently scars the portfolio.
+        Look at what happens just <strong>24 months into retirement</strong> under the default settings (-30%, -15% crash vs. 9.5% normal years, 2.5% inflation):
       </p>
+      <div class="divergence-grid">
+        <div class="div-card early">
+          <div class="div-title">Early Crash — End of Year 2</div>
+          <div class="div-num">$529,019</div>
+          <p>After withdrawing $45,000 in Year 1 (-30%) and $46,125 in Year 2 (-15%), nearly half the portfolio is gone. Year 3's inflation-adjusted draw ($47,278) now consumes <strong>8.94%</strong> of the remaining balance—creating a depletion spiral that strong 9.5% returns struggle to overcome.</p>
+        </div>
+        <div class="div-card late">
+          <div class="div-title">Late Crash — End of Year 2</div>
+          <div class="div-num">$1,094,562</div>
+          <p>Earning 9.5% in Years 1 and 2 grows the portfolio above its starting value even after taking the exact same $91,125 in withdrawals. Year 3's $47,278 draw is only <strong>4.32%</strong> of the balance—leaving a massive cushion long before the late crash arrives in Years 29–30.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Proven Defenses Against Sequence of Returns Risk</h2>
+      <p>
+        Because no retiree can control whether a bear market arrives in Year 1 or Year 25, resilient retirement plans combine at least two of the following structural buffers during the critical <strong>Retirement Danger Zone</strong> (the 5 years before and after retiring):
+      </p>
+      <div class="defense-grid">
+        <div class="defense-card">
+          <span class="defense-tag">Liquidity Buffer</span>
+          <h3>1. Cash &amp; Short-Term Bond Bucket</h3>
+          <p>Holding <strong>1 to 3 years</strong> of living expenses in high-yield cash, T-bills, or short-term bonds lets you fund living costs during a -30% equity crash without selling a single depressed stock share.</p>
+        </div>
+        <div class="defense-card">
+          <span class="defense-tag">Asset Allocation</span>
+          <h3>2. The Rising Equity Glidepath (Bond Tent)</h3>
+          <p>Temporarily increase bonds to 35%–40% right at retirement to dampen early crashes, then gradually spend down bonds over Years 1–8 so your equity share rises back up. Maintain target weights with our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a>.</p>
+        </div>
+        <div class="defense-card">
+          <span class="defense-tag">Spending Flexibility</span>
+          <h3>3. Dynamic Withdrawal Guardrails</h3>
+          <p>Agreeing to pause inflation raises or trim discretionary spending by 10% during severe bear markets dramatically boosts survival rates. Test the exact numbers in our <a href="/dynamic-swr/">Dynamic SWR Simulator</a>.</p>
+        </div>
+        <div class="defense-card">
+          <span class="defense-tag">Income Cushion</span>
+          <h3>4. Part-Time Income or Lower Starting Rate</h3>
+          <p>Earning even $10,000–$15,000/year from flexible work during an early downturn cuts portfolio withdrawals in half. Model how supplemental income shields your portfolio in our <a href="/barista-fire/">Barista FIRE Calculator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
         <details open>
-          <summary>Why is withdrawal amount increasing every year in the table?</summary>
-          <p>Just like the classic 4% rule (Trinity Study), this model increases your annual withdrawal each year by your inflation rate so your real living standard stays constant throughout retirement.</p>
+          <summary>Why is the withdrawal amount increasing every year in the table?</summary>
+          <p>Just like the classic 4% rule (Trinity Study), this model increases your annual withdrawal each year by your inflation rate so your real purchasing power and living standard stay constant throughout retirement.</p>
+        </details>
+        <details>
+          <summary>What is the "Retirement Danger Zone" (Fragility Decade)?</summary>
+          <p>It is the 10-year window spanning roughly 5 years before retirement through 5 years after retirement. At that point, your portfolio is at its peak dollar size and you are no longer adding new paychecks—making an early bear market far more destructive than a crash in your 30s or in Year 25 of retirement.</p>
         </details>
         <details>
           <summary>What withdrawal rate survives an early 2-year bear market?</summary>
-          <p>Try lowering the Year-1 Withdrawal input (for example from 4.5% down to 3.5% of your starting portfolio) to see how dramatically a small spending buffer improves survival against an early crash.</p>
+          <p>Try lowering the <em>Year-1 Annual Withdrawal</em> input above from $45,000 (4.5%) down to $35,000–$38,000 (3.5%–3.8%) to see how dramatically a slightly more conservative starting rate improves survival against a severe -30% / -15% crash.</p>
+        </details>
+        <details>
+          <summary>Does Sequence of Returns Risk matter while I am still saving for retirement?</summary>
+          <p>Far less—and early crashes can actually <em>help</em> young savers because ongoing monthly contributions buy more shares at discounted prices. Sequence risk becomes dangerous only as your portfolio grows large enough that market swings dwarf your annual contributions.</p>
+        </details>
+        <details>
+          <summary>How big should my cash bucket be to protect against SORR?</summary>
+          <p>Most planners recommend <strong>1 to 3 years</strong> of portfolio-funded living expenses in cash or short-term treasuries. Holding too little leaves you exposed to multi-year bear markets, while holding 5–10 years in cash creates long-term inflation drag.</p>
         </details>
         <details>
           <summary>How do I calculate my base FIRE target first?</summary>
-          <p>Use our <a href="/fire-calculator/" style="color:var(--accent);">FIRE Simulator</a> to find your target portfolio size, then come back here to stress-test it against early crashes.</p>
+          <p>Use our <a href="/fire-calculator/">FIRE Simulator</a> to find your target portfolio size and years to retirement, then come back here to stress-test it against early crashes.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Retirement Stress-Testing Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/dynamic-swr/">
+          <strong>Dynamic SWR &amp; Guardrails &rarr;</strong>
+          <span>See how flexible ±10% spending rules defend against the exact early crash modeled above.</span>
+        </a>
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE &amp; Early Retirement &rarr;</strong>
+          <span>Calculate your baseline FIRE target portfolio and inflation-adjusted savings timeline.</span>
+        </a>
+        <a class="related-card" href="/portfolio-rebalancing/">
+          <strong>Portfolio Rebalancing &rarr;</strong>
+          <span>Keep your stock/bond allocation on target and systematically buy low during market drops.</span>
+        </a>
       </div>
     </section>
 
@@ -333,7 +591,6 @@
       const c2 = (parseFloat(els.crash2.value) || 0) / 100;
       const norm = (parseFloat(els.normalRet.value) || 0) / 100;
 
-      // Build Early Crash sequence and exact Reverse (Late Crash) sequence
       const earlySeq = [];
       for (let i = 0; i < Y; i++) {
         if (i === 0) earlySeq.push(c1);
@@ -342,7 +599,6 @@
       }
       const lateSeq = [...earlySeq].reverse();
 
-      // Exact geometric mean (CAGR) - identical for both sequences
       let growthProduct = 1;
       for (let i = 0; i < Y; i++) {
         growthProduct *= (1 + earlySeq[i]);
@@ -360,7 +616,6 @@
         const rE = earlySeq[y - 1];
         const rL = lateSeq[y - 1];
 
-        // Withdraw at start of year, then apply annual market return
         if (balEarly > 0) {
           balEarly = (balEarly - w) * (1 + rE);
           if (balEarly <= 0) {
