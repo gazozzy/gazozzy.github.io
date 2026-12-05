@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Job Offer &amp; Total Compensation Comparator — COL &amp; Tax Adjusted</title>
   <meta name="description" content="Compare two job offers side by side across base salary, bonuses, RSUs, retirement match, benefits, effective tax rates, and city Cost of Living (COL) differences." />
-  <meta property="og:title" content="Job Offer & Total Compensation Comparator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/job-offer-comparator/" />
+  <meta property="og:title" content="Job Offer &amp; Total Compensation Comparator — FinMath Tools" />
   <meta property="og:description" content="Find which job offer truly pays more after taxes, benefits, retirement matching, and Cost of Living adjustments." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/job-offer-comparator/" />
+  <meta property="og:url" content="https://usefinmath.com/job-offer-comparator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Job Offer & Total Compensation Comparator",
-    "url": "https://gazozzy.github.io/job-offer-comparator/",
+    "url": "https://usefinmath.com/job-offer-comparator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compare two job offers on total gross compensation, net after-tax value, and Cost-of-Living adjusted real purchasing power."
@@ -32,7 +33,7 @@
         "name": "What is included in Total Compensation (TC)?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Total Compensation combines base salary, target annual cash bonuses, annualized stock or RSU grants, employer retirement matching (such as a 401(k) match), and the cash value of employer-paid benefits like health insurance and stipends."
+          "text": "Total Compensation combines base salary, target annual cash bonuses, annualized stock or RSU grants, employer retirement matching (such as a 401(k) match), and the cash value of employer-paid benefits like health insurance premiums and stipends."
         }
       },
       {
@@ -40,15 +41,39 @@
         "name": "How does the Cost of Living (COL) Index work in this comparator?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Set Offer A's city to 100 as your baseline and enter Offer B's relative living cost (for example, 120 if Offer B's city is 20% more expensive, or 85 if it is 15% cheaper). The simulator converts Offer B's after-tax value into Offer A's local purchasing power."
+          "text": "Set Offer A's city to 100 as your baseline and enter Offer B's relative living cost (for example, 115 if Offer B's city is 15% more expensive, or 85 if it is 15% cheaper). The simulator converts Offer B's after-tax value into Offer A's local purchasing power using Net Total B multiplied by (COL A / COL B)."
         }
       },
       {
         "@type": "Question",
-        "name": "Why are employer retirement match and health benefits not taxed in the same way as base salary?",
+        "name": "Why are employer retirement match and health benefits not taxed like base salary?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Employer-paid health insurance premiums are generally tax-free, and employer retirement matches enter tax-advantaged accounts without immediate income tax withholding—making them worth more dollar-for-dollar than taxable cash bonuses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I value RSUs or startup stock options in the Bonus + Equity field?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For public company RSUs, divide the total 4-year grant by 4 to get the annual pre-tax value. For private startup stock options with uncertain liquidity, many candidates apply a conservative 50% to 100% discount so guaranteed cash and benefits drive the core comparison."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I factor in extra Paid Time Off (PTO) or remote work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each extra day of PTO is roughly worth your Base Salary divided by 260 working days. For remote versus in-office offers, subtract estimated annual commuting costs from the in-office offer's Benefits field and compare unpaid commute hours using a True Hourly Wage calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a higher Cost of Living city hurt my long-term savings if I save a percentage of my pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not necessarily. If you keep living costs lean in a high-COL, high-salary city and invest the surplus in global index funds, your absolute dollars saved can still outpace a lower-COL city—especially if you plan to retire later in a lower-cost area."
         }
       }
     ]
@@ -65,6 +90,7 @@
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --warn: #f59e0b;
+      --danger: #f43f5e;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 980px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -134,9 +161,123 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3-Step Headline Raise Erosion Waterfall */
+    .waterfall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) { .waterfall-grid { grid-template-columns: 1fr; } }
+    .wf-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .wf-card.gross { border-top-color: var(--accent); }
+    .wf-card.tax { border-top-color: var(--warn); }
+    .wf-card.real { border-top-color: var(--accent-2); }
+    .wf-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .wf-card.gross .wf-tag { color: var(--accent); }
+    .wf-card.tax .wf-tag { color: var(--warn); }
+    .wf-card.real .wf-tag { color: var(--accent-2); }
+    .wf-val { font-size: 1.35rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .wf-card p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.48; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Non-Cash Valuation Guide Table */
+    .val-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .val-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .val-table th, .val-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .val-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .val-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .val-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Negotiation Levers 2x2 Grid */
+    .lever-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .lever-grid { grid-template-columns: 1fr; } }
+    .lever-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .lever-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .lever-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -290,13 +431,111 @@
     </div>
 
     <section class="card content-section">
-      <h2>Why Higher Nominal Offers Often Lose in Real Terms</h2>
+      <h2>The "Headline Raise" Illusion: Where a +$27,450 Offer Actually Goes</h2>
       <p>
-        A $20,000 raise on paper can vanish quickly when moving to a higher-tax state or a city with a 15%–25% higher Cost of Living—especially if the new employer offers weaker health coverage or a smaller retirement match.
+        On paper, switching from Offer A to Offer B looks like a massive career jump. Yet in the default scenario above, moving to a higher-tax jurisdiction (28% vs. 24%) with a <strong>15% higher Cost of Living</strong> quietly absorbs <strong>92% of the headline gain</strong>:
       </p>
+
+      <div class="waterfall-grid">
+        <div class="wf-card gross">
+          <div class="wf-tag">Step 1 · Gross Headline</div>
+          <div class="wf-val">+$27,450 / yr</div>
+          <p>Offer B's Total Comp ($140,250) beats Offer A ($112,800) by $27,450 before taxes and local living costs.</p>
+        </div>
+        <div class="wf-card tax">
+          <div class="wf-tag">Step 2 · After Taxes</div>
+          <div class="wf-val">+$15,770 / yr</div>
+          <p>Higher taxable pay and a 4% higher effective tax rate add <strong>$11,680</strong> in extra annual taxes, trimming the net lead to $103,850 vs. $88,080.</p>
+        </div>
+        <div class="wf-card real">
+          <div class="wf-tag">Step 3 · COL-Adjusted Reality</div>
+          <div class="wf-val">+$2,224 / yr</div>
+          <p>Dividing Offer B's net value by 1.15 (15% higher living costs) leaves just <strong>+$185/month</strong> (+2.5%) in real purchasing power.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Exact COL &amp; Tax Normalization Formula:</strong></p>
+        <code>Real Value_B = [(Base + Bonus) × (1 − Tax_B) + Match + Tax-Free Benefits] × (COL_A ÷ COL_B)</code>
+        <p>By separating taxable cash from tax-advantaged retirement match and health benefits—then scaling into Offer A's local dollars—you see whether a relocation offer genuinely improves your lifestyle or merely pays for pricier rent and taxes.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>How to Price Non-Cash Perks Before Entering Them Above</h2>
       <p>
-        This comparator isolates taxable cash from tax-advantaged match and benefits, then normalizes Offer B's after-tax value directly into Offer A's local purchasing power so you can negotiate with exact numbers.
+        Job offers rarely line up cleanly. Use this quick valuation reference to translate equity, vesting, and time off into fair annual dollar amounts:
       </p>
+
+      <div class="val-wrap">
+        <table class="val-table">
+          <thead>
+            <tr>
+              <th>Offer Component</th>
+              <th>How to Convert to Annual Value</th>
+              <th>Where to Enter It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Public RSUs</td>
+              <td>Total 4-year grant ÷ 4 (e.g., $60,000 grant = $15,000/yr).</td>
+              <td>Annual Bonus + Equity</td>
+            </tr>
+            <tr>
+              <td>Private Startup Options</td>
+              <td>Apply a 50%–100% liquidity discount; value illiquid paper conservatively.</td>
+              <td>Annual Bonus + Equity</td>
+            </tr>
+            <tr>
+              <td>Sign-On Bonus</td>
+              <td>Divide by expected tenure (e.g., $12,000 sign-on ÷ 3 yrs = $4,000/yr).</td>
+              <td>Annual Bonus + Equity</td>
+            </tr>
+            <tr>
+              <td>Health Insurance Subsidy</td>
+              <td>Difference in annual employee premiums + HSA employer contributions.</td>
+              <td>Tax-Free Benefits / Yr</td>
+            </tr>
+            <tr>
+              <td>Extra PTO Days</td>
+              <td>(Base Salary ÷ 260 workdays) × extra paid days off per year.</td>
+              <td>Tax-Free Benefits / Yr</td>
+            </tr>
+            <tr>
+              <td>Commute vs. Remote</td>
+              <td>Subtract annual transit/fuel/parking costs from the in-office offer.</td>
+              <td>Tax-Free Benefits / Yr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 High-Leverage Negotiation Moves Beyond Base Salary</h2>
+      <p>
+        If your preferred company says their base salary band is capped, these four levers frequently have more budget flexibility and can close a $5,000–$15,000 real purchasing power gap:
+      </p>
+
+      <div class="lever-grid">
+        <div class="lever-card">
+          <h3>1. Ask for a Sign-On Bonus to Bridge Lost Equity or Bonus</h3>
+          <p>Leaving a current role mid-year often means forfeiting an annual bonus or unvested 401(k)/RSU tranche. Document the exact dollar amount you are walking away from and request a one-time sign-on bonus to make you whole.</p>
+        </div>
+        <div class="lever-card">
+          <h3>2. Negotiate Hybrid or Remote Days</h3>
+          <p>Eliminating even 2 commute days per week saves thousands in gas, transit, and lunches—plus 150–250 unpaid hours per year. Quantify the exact hourly impact in our <a href="/true-hourly-wage/">True Hourly Wage Calculator</a>.</p>
+        </div>
+        <div class="lever-card">
+          <h3>3. Trade Uncertain Bonus for Guaranteed Base</h3>
+          <p>Base salary compounds every future merit raise, employer retirement match, and future job offer. A guaranteed $5,000 base bump is almost always worth more than a discretionary $7,000 target bonus.</p>
+        </div>
+        <div class="lever-card">
+          <h3>4. Check Your True Effective Tax Rate First</h3>
+          <p>Don't confuse your top marginal bracket with your effective tax rate—or forget state income tax differences (such as 0% in Texas/Florida vs. 9%+ in California/New York). Verify your numbers in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -304,16 +543,46 @@
       <div class="faq-list">
         <details open>
           <summary>How should I value RSUs or stock options in the Bonus + Equity field?</summary>
-          <p>For public company RSUs, divide the total 4-year grant by 4 to get the annual value. For private startup options with uncertain liquidity, many candidates apply a conservative 50%–100% discount so cash and guaranteed benefits drive the baseline decision.</p>
+          <p>For public company RSUs, divide the total 4-year grant by 4 to get the annual value (note any back-loaded vesting schedules like 5%/15%/40%/40%). For private startup options with uncertain liquidity, many candidates apply a conservative 50%–100% discount so cash and guaranteed benefits drive the baseline decision.</p>
         </details>
         <details>
           <summary>What if one offer is remote and the other requires a daily commute?</summary>
-          <p>Subtract annual commuting costs from the in-office offer's Benefits field (or add them as a perk to the remote offer), and run both jobs through our <a href="/true-hourly-wage/" style="color:var(--accent);">True Hourly Wage Calculator</a> to account for unpaid commute hours.</p>
+          <p>Subtract annual commuting costs from the in-office offer's <em>Tax-Free Benefits</em> field (or add them as a perk to the remote offer), and run both jobs through our <a href="/true-hourly-wage/">True Hourly Wage Calculator</a> to account for unpaid commute hours.</p>
         </details>
         <details>
-          <summary>Want to check if a counter-offer or raise actually beats inflation?</summary>
-          <p>Test your real purchasing power change in our <a href="/inflation-raise-calculator/" style="color:var(--accent);">Inflation-Adjusted Raise Calculator</a>.</p>
+          <summary>Should I adjust the COL Index if I plan to save a large share of my income?</summary>
+          <p>Yes—great nuance. Cost of Living primarily affects the money you <em>spend</em> locally (housing, groceries, childcare), not the money you invest in global index funds. If you save 40%–50% of your net pay, a higher-COL, higher-salary city can still accelerate your net worth faster than a pure COL ratio suggests.</p>
         </details>
+        <details>
+          <summary>Why does the calculator treat Retirement Match as tax-free?</summary>
+          <p>Employer 401(k) or pension matches enter your retirement account without immediate income tax withholding. While traditional pre-tax matches are taxed later upon withdrawal in retirement, they compound untaxed for decades and are not reduced by today's payroll taxes.</p>
+        </details>
+        <details>
+          <summary>How do I compare a full-time W-2 offer against a 1099 freelance contract?</summary>
+          <p>Independent contractors must cover self-employment taxes, health insurance, unpaid PTO, and non-billable hours. Convert your target W-2 salary into an apples-to-apples contractor rate first using our <a href="/freelance-rate-calculator/">Freelance &amp; Contractor Rate Calculator</a>.</p>
+        </details>
+        <details>
+          <summary>Want to check if a counter-offer or annual raise actually beats inflation?</summary>
+          <p>Test whether your raise grows your real purchasing power or quietly falls behind rising prices in our <a href="/inflation-raise-calculator/">Inflation-Adjusted Raise Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Income &amp; Career Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/true-hourly-wage/">
+          <strong>True Hourly Wage Calculator &rarr;</strong>
+          <span>Factor in unpaid commute hours, work expenses, and taxes to find your real hourly pay.</span>
+        </a>
+        <a class="related-card" href="/tax-bracket-calculator/">
+          <strong>Tax Bracket Calculator &rarr;</strong>
+          <span>Calculate your exact marginal vs. effective tax rate before comparing two offers.</span>
+        </a>
+        <a class="related-card" href="/inflation-raise-calculator/">
+          <strong>Inflation-Adjusted Raise &rarr;</strong>
+          <span>Check whether a counter-offer or annual raise truly increases your purchasing power.</span>
+        </a>
       </div>
     </section>
 
@@ -394,7 +663,6 @@
         Math.max(0, Math.min(85, parseFloat(els.bTax.value) || 0))
       );
 
-      // Normalize Offer B's Net Total Value to Offer A's Cost of Living baseline
       const aReal = A.netTotal;
       const bReal = B.netTotal * (aCol / bCol);
       const realDiff = bReal - aReal;
