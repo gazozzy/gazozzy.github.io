@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overtime &amp; Side-Hustle After-Tax Calculator — True Net Extra Pay</title>
   <meta name="description" content="Calculate how much you actually keep from overtime shifts or a side hustle after marginal income tax, payroll/self-employment taxes, and work expenses." />
-  <meta property="og:title" content="Overtime & Side-Hustle After-Tax Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/overtime-side-hustle/" />
+  <meta property="og:title" content="Overtime &amp; Side-Hustle After-Tax Calculator — FinMath Tools" />
   <meta property="og:description" content="Find your real net hourly pay for overtime or side gigs after marginal taxes—and see what investing it builds over 10 years." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/overtime-side-hustle/" />
+  <meta property="og:url" content="https://usefinmath.com/overtime-side-hustle/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Overtime & Side-Hustle After-Tax Calculator",
-    "url": "https://gazozzy.github.io/overtime-side-hustle/",
+    "url": "https://usefinmath.com/overtime-side-hustle/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute net after-tax hourly pay, annual extra cash, and 10-year invested value of overtime shifts or side-hustle hours taxed at your marginal bracket."
@@ -37,10 +38,18 @@
       },
       {
         "@type": "Question",
+        "name": "Is overtime actually taxed at a higher legal rate than regular wages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Overtime is taxed as ordinary income using the exact same federal and state tax brackets as regular wages. However, payroll software often over-withholds on large overtime paychecks by assuming you earn that higher amount every week all year—any excess withholding is refunded when you file your tax return."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "What Payroll / Self-Employment Tax rate should I enter?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For W-2 overtime in the U.S., employee FICA tax is 7.65%. For a 1099 side hustle or freelance gig, self-employment tax is roughly 14.13% to 15.3% on net profit. Adjust this field to match your country's social contribution rate."
+          "text": "For W-2 overtime in the U.S., employee FICA tax is 7.65%. For a 1099 side hustle or freelance gig, self-employment tax is roughly 14.13% to 15.3% on net profit (after the 92.35% net-earnings adjustment). Adjust this field to match your country's social contribution rate."
         }
       },
       {
@@ -48,7 +57,23 @@
         "name": "Are side-hustle expenses deducted before taxes?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Ordinary and necessary business expenses (software, gas, supplies) reduce your taxable side-hustle profit before income and self-employment taxes are applied."
+          "text": "Yes. Ordinary and necessary business expenses—such as software subscriptions, mileage, equipment, and supplies—reduce your taxable 1099 side-hustle profit before income and self-employment taxes are applied. Note that W-2 employees generally cannot deduct unreimbursed job expenses on federal returns."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the 10-Year Invested Value calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It models investing your exact monthly net extra cash every month for 10 years at an 8% nominal annual return compounded monthly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I take extra overtime shifts or build a 1099 side hustle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "W-2 overtime pays an immediate 1.5x or 2.0x premium with lower payroll taxes (7.65% vs. ~15.3%) and zero client acquisition time, making it hard to beat for fast cash. A side hustle faces higher self-employment taxes early on, but offers business deductions, schedule autonomy, and uncapped long-term income potential."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -134,9 +160,133 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* W-2 Overtime vs. 1099 Side Hustle Comparison */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .vs-grid { grid-template-columns: 1fr; } }
+    .vs-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .vs-card.ot { border-top-color: var(--accent-2); }
+    .vs-card.gig { border-top-color: var(--accent); }
+    .vs-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .vs-card.ot .vs-tag { color: var(--accent-2); }
+    .vs-card.gig .vs-tag { color: var(--accent); }
+    .vs-card h3 { margin-top: 0; color: var(--text); font-size: 0.98rem; margin-bottom: 8px; }
+    .vs-list { list-style: none; margin: 0 0 10px 0; padding: 0; font-size: 0.85rem; }
+    .vs-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      color: var(--muted);
+    }
+    .vs-list li:last-child { border-bottom: none; }
+    .vs-list li strong { color: var(--text); }
+    .vs-note { font-size: 0.83rem; color: var(--muted); margin-bottom: 0; line-height: 1.48; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* 100% Savings Rate Wealth Multiplier Table */
+    .mult-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .mult-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .mult-table th, .mult-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mult-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .mult-table td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
+    .mult-table th.num, .mult-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mult-table td.grow { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .mult-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Traps 2x2 Grid */
+    .trap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .trap-grid { grid-template-columns: 1fr; } }
+    .trap-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .trap-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .trap-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -265,13 +415,114 @@
     </div>
 
     <section class="card content-section">
-      <h2>Deciding Whether Extra Hours Are Worth Your Free Time</h2>
+      <h2>W-2 Overtime vs. 1099 Side Hustle: The "Top-of-the-Stack" Tax Reality</h2>
       <p>
-        A $52.50/hr overtime rate sounds huge on paper—until 22% federal marginal tax, 5% state tax, and 7.65% payroll tax reduce your actual take-home pay to ~$34/hr. Even more importantly, 1099 side hustles face self-employment taxes and out-of-pocket expenses.
+        Your regular paycheck already uses up your 0% standard deduction and lowest tax brackets. Every extra dollar you earn sits right on top of your annual income—immediately taxed at your <strong>highest marginal bracket</strong> plus payroll or self-employment tax. Compare both paths at the exact same <strong>$52.50/hr gross</strong> across 288 extra hours/year ($15,120 gross, $600 expenses, 27% marginal income tax):
       </p>
+
+      <div class="vs-grid">
+        <div class="vs-card ot">
+          <div class="vs-tag">W-2 Overtime (1.5× Shift)</div>
+          <h3>Higher Immediate Take-Home</h3>
+          <ul class="vs-list">
+            <li><span>Combined Tax Bite (27% + 7.65%)</span><strong style="color:var(--warn);">34.65%</strong></li>
+            <li><span>Annual Taxes &amp; Costs</span><strong>-$5,631</strong></li>
+            <li><span>Annual Net Extra Cash</span><strong style="color:var(--accent-2);">$9,489 / yr</strong></li>
+            <li><span>True Net Hourly Pay</span><strong style="color:var(--accent-2);">$32.95 / hr</strong></li>
+          </ul>
+          <p class="vs-note">Zero marketing or invoicing time and half the payroll tax—hard to beat for fast, guaranteed cash.</p>
+        </div>
+
+        <div class="vs-card gig">
+          <div class="vs-tag">1099 Side Hustle (Self-Employed)</div>
+          <h3>Higher Tax Bite, Uncapped Upside</h3>
+          <ul class="vs-list">
+            <li><span>Combined Tax Bite (27% + 15.3%)</span><strong style="color:var(--danger);">42.30%</strong></li>
+            <li><span>Annual Taxes &amp; Costs</span><strong>-$6,742</strong></li>
+            <li><span>Annual Net Extra Cash</span><strong style="color:var(--accent);">$8,378 / yr</strong></li>
+            <li><span>True Net Hourly Pay</span><strong style="color:var(--accent);">$29.09 / hr</strong></li>
+          </ul>
+          <p class="vs-note">Pays both halves of payroll tax, but unlocks business write-offs, Solo 401(k) shelter, and scalable income.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Exact Net Extra Hourly Pay Formula:</strong></p>
+        <code>Net Hourly Pay = [ Gross Extra Pay − Expenses − (Taxable Profit × (Marginal Tax + Payroll Tax)) ] ÷ Extra Hours</code>
+        <p>Always compare your resulting <em>Net Hourly Pay</em> against the personal value of your evenings and weekends before saying yes to extra shifts.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>The "100% Savings Rate" Superpower: Turning 6 Extra Hours Into $450k</h2>
       <p>
-        On the flip side, because your base salary already covers your fixed living costs, <strong>100% of your net overtime or side-hustle cash can go straight into investments</strong>. Check the 10-year 8% compounding column above to see how even 5–6 extra hours a week can accelerate financial independence.
+        Even though marginal taxes take a noticeable bite, overtime and side-hustle cash have one massive mathematical advantage: <strong>your base salary already covers your rent, utilities, and groceries</strong>. That means 100% of your net extra pay can flow straight into investments. Look at what investing the default 1.5× overtime net pay at <strong>8% annual return</strong> builds over 10 and 20 years:
       </p>
+
+      <div class="mult-wrap">
+        <table class="mult-table">
+          <thead>
+            <tr>
+              <th>Extra Hours / Week</th>
+              <th class="num">Net Extra / Yr</th>
+              <th class="num">10-Year Value @ 8%</th>
+              <th class="num">20-Year Value @ 8%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2 hrs / wk (Light)</td>
+              <td class="num">$2,902 / yr</td>
+              <td class="num">$43,553</td>
+              <td class="grow">$137,581</td>
+            </tr>
+            <tr>
+              <td>5 hrs / wk (Steady)</td>
+              <td class="num">$7,842 / yr</td>
+              <td class="num">$117,711</td>
+              <td class="grow">$371,842</td>
+            </tr>
+            <tr>
+              <td>6 hrs / wk (Default ★)</td>
+              <td class="num">$9,489 / yr</td>
+              <td class="num">$142,431</td>
+              <td class="grow">$449,927</td>
+            </tr>
+            <tr>
+              <td>10 hrs / wk (Aggressive)</td>
+              <td class="num">$16,076 / yr</td>
+              <td class="num">$241,308</td>
+              <td class="grow">$762,275</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Common Traps When Working Overtime or Side Gigs</h2>
+      <p>
+        Extra hours only build wealth if you avoid these four classic tax and behavioral leaks:
+      </p>
+
+      <div class="trap-grid">
+        <div class="trap-card">
+          <h3>1. The "Overtime Tax" Withholding Myth</h3>
+          <p>Workers often complain that overtime gets taxed at 40%+. In reality, payroll software simply assumes you earn that oversized check every single week all year and <em>over-withholds</em>. Your actual tax rate is identical to regular wages—any excess comes back in your tax refund.</p>
+        </div>
+        <div class="trap-card">
+          <h3>2. Forgetting 1099 Quarterly Estimated Taxes</h3>
+          <p>Side-hustle platforms and freelance clients don't withhold taxes. Immediately transfer <strong>30%–40%</strong> of every 1099 payout into a separate high-yield savings bucket so April doesn't hit you with a surprise tax bill and underpayment penalties.</p>
+        </div>
+        <div class="trap-card">
+          <h3>3. Burnout &amp; Convenience Spending</h3>
+          <p>Working 50+ hours a week triggers exhaustion spending—ordering $45 takeout dinners or paying for convenience services. Spending $100/week to recover from overtime quietly erases more than 3 full hours of your net extra shift.</p>
+        </div>
+        <div class="trap-card">
+          <h3>4. Missing Pre-Tax Retirement Shelter</h3>
+          <p>Routing extra overtime cash into a pre-tax 401(k), HSA, or (for side hustles) a Solo 401(k) eliminates your top marginal income tax bite immediately. Check your exact top bracket in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -279,16 +530,46 @@
       <div class="faq-list">
         <details open>
           <summary>How do I know my exact Marginal Income Tax rate?</summary>
-          <p>Run your base salary through our <a href="/tax-bracket-calculator/" style="color:var(--accent);">Effective vs. Marginal Tax Bracket Calculator</a> to find your exact federal marginal bracket, then add your state or local income tax percentage.</p>
+          <p>Run your base salary through our <a href="/tax-bracket-calculator/">Effective vs. Marginal Tax Bracket Calculator</a> to find your exact federal marginal bracket, then add your state or local income tax percentage.</p>
+        </details>
+        <details>
+          <summary>Does overtime push my entire salary into a higher tax bracket?</summary>
+          <p>No. Under progressive tax brackets, only the dollars earned <em>above</em> a bracket threshold are taxed at the higher rate—your base pay stays taxed at the exact same lower brackets. Working overtime always increases your total after-tax income.</p>
+        </details>
+        <details>
+          <summary>Why is 1099 self-employment tax roughly 14.13% instead of a full 15.3%?</summary>
+          <p>In the U.S., self-employment tax (15.3%) is applied to 92.35% of net self-employment earnings (<code>15.3% × 0.9235 = 14.13%</code>), and you can also deduct half of your SE tax when computing federal income tax. Entering 14.1% to 15.3% gives a safe, conservative estimate.</p>
         </details>
         <details>
           <summary>How is the 10-Year Invested Value calculated?</summary>
-          <p>It models investing your exact monthly net extra cash every month for 10 years at an 8% nominal annual return compounded monthly. For inflation-adjusted simulations, use our <a href="/compound-calculator/" style="color:var(--accent);">Compound Growth Simulator</a>.</p>
+          <p>It models investing your exact monthly net extra cash every month for 10 years at an 8% nominal annual return compounded monthly. For inflation-adjusted simulations or custom return rates, use our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+        </details>
+        <details>
+          <summary>What if I want to factor in commuting time for my main job first?</summary>
+          <p>Compare your extra hourly pay against your real baseline hourly pay after commuting and office costs in our <a href="/true-hourly-wage/">True Hourly Wage Calculator</a>.</p>
         </details>
         <details>
           <summary>Planning to turn a side hustle into full-time freelancing?</summary>
-          <p>Calculate the full-time billable hourly and day rate needed to replace your benefits and W-2 salary in our <a href="/freelance-rate-calculator/" style="color:var(--accent);">Freelance &amp; Contractor Rate Calculator</a>.</p>
+          <p>Calculate the full-time billable hourly and day rate needed to replace your benefits, PTO, and W-2 salary in our <a href="/freelance-rate-calculator/">Freelance &amp; Contractor Rate Calculator</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Tax &amp; Income Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/tax-bracket-calculator/">
+          <strong>Tax Bracket Calculator &rarr;</strong>
+          <span>Find your exact marginal tax rate and headroom before taking extra shifts or gigs.</span>
+        </a>
+        <a class="related-card" href="/freelance-rate-calculator/">
+          <strong>Freelance Rate Calculator &rarr;</strong>
+          <span>Convert a target full-time salary into your true minimum billable contractor rate.</span>
+        </a>
+        <a class="related-card" href="/true-hourly-wage/">
+          <strong>True Hourly Wage Calculator &rarr;</strong>
+          <span>Measure your baseline job's real hourly pay after taxes, commuting, and office costs.</span>
+        </a>
       </div>
     </section>
 
