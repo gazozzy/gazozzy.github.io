@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Rebalancing Calculator — Buy, Sell &amp; Cash-Only Allocator</title>
   <meta name="description" content="Calculate exact buy and sell amounts to rebalance your investment portfolio back to target asset allocation—including a tax-efficient new-cash-only mode." />
+  <link rel="canonical" href="https://usefinmath.com/portfolio-rebalancing/" />
   <meta property="og:title" content="Portfolio Rebalancing Calculator — FinMath Tools" />
   <meta property="og:description" content="Rebalance stocks, bonds, ETFs, and cash back to your target percentages with standard or tax-efficient cash-only rebalancing." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/portfolio-rebalancing/" />
+  <meta property="og:url" content="https://usefinmath.com/portfolio-rebalancing/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Portfolio Rebalancing Calculator",
-    "url": "https://gazozzy.github.io/portfolio-rebalancing/",
+    "url": "https://usefinmath.com/portfolio-rebalancing/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute exact buy and sell dollar amounts to restore target portfolio weights, with support for both full rebalancing and tax-efficient cash-only rebalancing."
@@ -32,7 +33,7 @@
         "name": "What is portfolio rebalancing and why is it important?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Over time, faster-growing assets (like equities) grow to represent a larger share of your portfolio than intended, increasing your overall risk. Rebalancing trims overweight assets and adds to underweight assets to restore your target risk profile."
+          "text": "Over time, faster-growing assets like equities grow to represent a larger share of your portfolio than intended, silently increasing your risk exposure. Rebalancing trims overweight assets and adds to underweight assets to restore your target risk profile and enforce buying low and selling high."
         }
       },
       {
@@ -40,7 +41,15 @@
         "name": "What is Cash-Only (Tax-Efficient) rebalancing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In taxable brokerage accounts, selling appreciated assets triggers capital gains taxes. Cash-only rebalancing directs 100% of your new contributions exclusively into underweight assets—reducing portfolio drift without selling a single share."
+          "text": "In taxable brokerage accounts, selling appreciated assets triggers capital gains taxes. Cash-only rebalancing directs 100% of your new contributions exclusively into underweight assets proportionally to their deficit—reducing portfolio drift without selling a single share."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Cash-Only mode not reach exact target percentages when New Cash is small?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because Cash-Only mode refuses to sell any overweight asset. When your new deposit is smaller than the combined dollar deficit of your underweight holdings, the calculator allocates 100% of your cash proportionally toward the underweight positions to minimize drift without triggering taxable sales."
         }
       },
       {
@@ -48,7 +57,23 @@
         "name": "How often should I rebalance my portfolio?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most long-term index investors rebalance either on a fixed calendar schedule (once or twice a year) or using a drift threshold (such as whenever any asset drifts more than 5 percentage points away from its target weight)."
+          "text": "Most long-term index investors rebalance either on a fixed calendar schedule (once or twice per year) or using a drift threshold such as the 5/25 rule—rebalancing only when an asset drifts by more than 5 percentage points absolute or 25% relative to its target weight."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does rebalancing guarantee higher investment returns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—rebalancing is primarily a risk-management tool, not a return-maximization trick. During strong multi-year bull markets, letting stocks run unchecked can produce higher raw returns, but it leaves you exposed to much steeper losses when a bear market arrives."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I have fewer than 5 asset classes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Leave unused rows at 0 for both Current Value and Target %. Rows with zero value and zero target are automatically omitted from the action table."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 980px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -146,9 +172,143 @@
     .pill-buy { background: rgba(34, 197, 94, 0.16); color: var(--accent-2); }
     .pill-sell { background: rgba(244, 63, 94, 0.16); color: var(--danger); }
     .pill-hold { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* Standard vs. Cash-Only Worked Comparison */
+    .mode-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .mode-compare { grid-template-columns: 1fr; } }
+    .mc-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .mc-card.std { border-top-color: var(--accent); }
+    .mc-card.cash { border-top-color: var(--accent-2); }
+    .mc-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .mc-card.std .mc-tag { color: var(--accent); }
+    .mc-card.cash .mc-tag { color: var(--accent-2); }
+    .mc-card h3 { margin-top: 0; color: var(--text); font-size: 0.98rem; margin-bottom: 8px; }
+    .mc-list { list-style: none; margin: 0 0 10px 0; padding: 0; font-size: 0.85rem; }
+    .mc-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      color: var(--muted);
+    }
+    .mc-list li:last-child { border-bottom: none; }
+    .mc-list li strong { color: var(--text); }
+    .mc-note { font-size: 0.83rem; color: var(--muted); margin-bottom: 0; line-height: 1.48; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Rebalancing Schedule Comparison Table */
+    .sched-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .sched-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .sched-table th, .sched-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .sched-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .sched-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .sched-table tr:last-child td { border-bottom: none; }
+
+    /* Drift Warning Callout */
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 3px solid var(--warn);
+      border-radius: 6px;
+      padding: 13px 15px;
+      margin-top: 14px;
+      font-size: 0.89rem;
+      color: #fde68a;
+    }
+    .callout-warn strong { color: #fef3c7; }
+
+    /* 4 Tax-Smart Tactics 2x2 Grid */
+    .tactic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .tactic-grid { grid-template-columns: 1fr; } }
+    .tactic-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .tactic-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .tactic-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -280,13 +440,118 @@
     </div>
 
     <section class="card content-section">
-      <h2>Standard vs. Cash-Only Rebalancing</h2>
+      <h2>Standard vs. Cash-Only Rebalancing: Worked Comparison</h2>
       <p>
-        In tax-advantaged accounts (such as a 401(k), IRA, or ISA), <strong>Standard Rebalancing</strong> lets you trim overweight winners and buy underweight laggards with zero tax friction—instantly locking your portfolio back to exact target percentages.
+        In the default scenario above, you hold a <strong>$100,000</strong> portfolio where US Equities have rallied to <strong>62%</strong> (7 points above your 55% target) while Bonds lagged at <strong>15%</strong> (5 points below target), and you are adding <strong>$5,000</strong> in fresh cash. Here is how both modes handle the exact same portfolio:
       </p>
+
+      <div class="mode-compare">
+        <div class="mc-card std">
+          <div class="mc-tag">Best for 401(k) / IRA / ISA</div>
+          <h3>Standard Rebalance (Buy &amp; Sell)</h3>
+          <ul class="mc-list">
+            <li><span>US Equities (55% target)</span><strong style="color:var(--danger);">Sell $4,250</strong></li>
+            <li><span>International Stocks (20%)</span><strong style="color:var(--accent-2);">Buy $3,000</strong></li>
+            <li><span>Bonds / Fixed Income (20%)</span><strong style="color:var(--accent-2);">Buy $6,000</strong></li>
+            <li><span>Cash / Alternatives (5%)</span><strong style="color:var(--accent-2);">Buy $250</strong></li>
+          </ul>
+          <p class="mc-note">Restores exact <strong>55 / 20 / 20 / 5</strong> weights immediately. Ideal in tax-sheltered accounts where selling triggers $0 capital gains tax.</p>
+        </div>
+
+        <div class="mc-card cash">
+          <div class="mc-tag">Best for Taxable Brokerage</div>
+          <h3>Cash-Only Rebalance ($0 Sold)</h3>
+          <ul class="mc-list">
+            <li><span>US Equities (59.0% final)</span><strong>Hold ($0 sold)</strong></li>
+            <li><span>International Stocks (18.7%)</span><strong style="color:var(--accent-2);">Buy $1,622</strong></li>
+            <li><span>Bonds / Fixed Income (17.4%)</span><strong style="color:var(--accent-2);">Buy $3,243</strong></li>
+            <li><span>Cash / Alternatives (4.9%)</span><strong style="color:var(--accent-2);">Buy $135</strong></li>
+          </ul>
+          <p class="mc-note">Cuts US Equity drift from <strong>+7.0% down to +4.0%</strong> while avoiding taxable realized gains on appreciated shares.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Proportional Deficit Allocation Used in Cash-Only Mode:</strong></p>
+        <code>Buy_i = New Cash × [ max(0, TargetValue_i − CurrentValue_i) ÷ Total Underweight Deficit ]</code>
+        <p>Every dollar of new cash flows strictly to assets currently below their target dollar value, weighted by how far behind each holding sits.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>When to Rebalance: Calendar vs. Drift Thresholds</h2>
       <p>
-        In taxable accounts, switching to <strong>Cash-Only Rebalancing</strong> directs your new deposit strictly into underweight positions proportionally to their deficit, shrinking your portfolio drift while avoiding capital gains taxes.
+        Rebalancing every week creates unnecessary trading friction, while waiting five years lets portfolio risk spiral out of control. Compare the four proven scheduling methods:
       </p>
+
+      <div class="sched-wrap">
+        <table class="sched-table">
+          <thead>
+            <tr>
+              <th>Rebalancing Rule</th>
+              <th>Trigger Condition</th>
+              <th>Pros</th>
+              <th>Cons</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Annual Calendar</td>
+              <td>Fixed date once per year (e.g., Jan 1 or birthday)</td>
+              <td>Simple, hands-off, prevents emotional tinkering.</td>
+              <td>Can miss sharp mid-year crashes where buying low pays off most.</td>
+            </tr>
+            <tr>
+              <td>5/25 Drift Band</td>
+              <td>Any asset drifts ±5% absolute or ±25% relative</td>
+              <td>Rebalances only when markets move meaningfully; systematically buys dips.</td>
+              <td>Requires checking allocation quarterly or setting alerts.</td>
+            </tr>
+            <tr>
+              <td>Cash-Flow / Dividend</td>
+              <td>Every paycheck or quarterly dividend payout</td>
+              <td>Zero capital gains taxes; keeps drift small during accumulation years.</td>
+              <td>Less effective once portfolio size dwarfs annual contributions.</td>
+            </tr>
+            <tr>
+              <td>All-in-One Fund</td>
+              <td>Automatic inside a Target-Date or 60/40 ETF</td>
+              <td>Completely automated with zero manual spreadsheets.</td>
+              <td>Less control over individual asset tax location across accounts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Why Portfolio Drift Matters Most Near Retirement:</strong> If you start with a balanced <strong>60% Stock / 40% Bond</strong> portfolio and never rebalance during a strong 10-year equity bull market, stocks can quietly swell to <strong>78%–80%</strong> of your wealth. Entering retirement unknowingly carrying 80% equity risk right before a bear market magnifies <a href="/sequence-of-returns/" style="color:#fef3c7; text-decoration:underline;">Sequence of Returns Risk</a>.
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Tax-Smart Ways to Rebalance Without Triggering Big Tax Bills</h2>
+      <p>
+        If your investments are spread across a taxable brokerage account and retirement accounts (401(k), Traditional/Roth IRA), treat all accounts as <strong>one combined portfolio</strong> and apply these four tactics:
+      </p>
+
+      <div class="tactic-grid">
+        <div class="tactic-card">
+          <h3>1. Do Your Selling Inside Tax-Sheltered Accounts</h3>
+          <p>When stocks become overweight across your total net worth, sell equities and buy bonds inside your 401(k) or IRA first—restoring your overall target mix with zero taxable capital gains.</p>
+        </div>
+        <div class="tactic-card">
+          <h3>2. Turn Off Auto-DRIP in Taxable Accounts</h3>
+          <p>Instead of automatically reinvesting dividends back into an already-overweight stock ETF, route cash dividends to your settlement fund and manually buy underweight assets. Compare reinvestment trade-offs in our <a href="/dividend-drip/">Dividend DRIP Calculator</a>.</p>
+        </div>
+        <div class="tactic-card">
+          <h3>3. Pair Rebalancing With Tax-Loss Harvesting</h3>
+          <p>During market pullbacks, selling a losing position in a taxable account to swap into a similar (non-substantially identical) index ETF both rebalances your exposure and locks in tax losses to offset future gains.</p>
+        </div>
+        <div class="tactic-card">
+          <h3>4. Audit Expense Ratios When Rebalancing</h3>
+          <p>An annual rebalance is the ideal moment to check whether any legacy mutual funds carry high annual fees. Quantify what switching to lower-cost ETFs saves over 30 years in our <a href="/etf-fee-drag/">ETF Fee Drag Calculator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -297,13 +562,43 @@
           <p>Because it refuses to sell any overweight asset. If your new deposit is smaller than the total deficit of underweight assets, the calculator allocates 100% of your cash proportionally toward the underweight positions to get as close to target as mathematically possible without selling.</p>
         </details>
         <details>
+          <summary>What is the 5/25 rebalancing rule?</summary>
+          <p>Popularized by Larry Swedroe, the 5/25 rule triggers a rebalance whenever a major asset class drifts by <strong>5 percentage points</strong> absolute (for example, a 55% US Equity target hitting 60% or 50%) OR a smaller asset class drifts by <strong>25% relative</strong> to its target (for example, a 10% target hitting 12.5% or 7.5%).</p>
+        </details>
+        <details>
+          <summary>Does rebalancing increase returns or only reduce risk?</summary>
+          <p>Its primary job is <strong>risk control</strong>—keeping your volatility aligned with your risk tolerance. In choppy, mean-reverting markets it can also add a modest "rebalancing bonus" by forcing you to buy dips, while in long uninterrupted bull runs it intentionally trims winners to protect against future crashes.</p>
+        </details>
+        <details>
+          <summary>Should I rebalance a large cash windfall all at once or over time?</summary>
+          <p>Deploying new cash all at once into your target weights immediately puts capital to work, whereas spreading it over 6–12 months cushions immediate entry regret. Compare both paths in our <a href="/lump-sum-vs-dca/">Lump Sum vs. DCA Comparator</a>.</p>
+        </details>
+        <details>
           <summary>What if I have fewer than 5 asset classes?</summary>
           <p>Leave unused rows at 0 for both Current Value and Target %. Rows with zero value and zero target are automatically omitted from the action table.</p>
         </details>
         <details>
           <summary>How do fund fees affect my rebalanced ETFs over time?</summary>
-          <p>Check the long-term impact of expense ratios across your core index funds in our <a href="/etf-fee-drag/" style="color:var(--accent);">ETF Expense Ratio Fee Drag Calculator</a>.</p>
+          <p>Even small expense ratio differences compound significantly over decades. Check the long-term impact across your core index funds in our <a href="/etf-fee-drag/">ETF Expense Ratio Fee Drag Calculator</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Portfolio &amp; Investing Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/etf-fee-drag/">
+          <strong>ETF Fee Drag Calculator &rarr;</strong>
+          <span>Compare low-cost index ETFs against higher-fee funds across multi-decade horizons.</span>
+        </a>
+        <a class="related-card" href="/lump-sum-vs-dca/">
+          <strong>Lump Sum vs. DCA &rarr;</strong>
+          <span>Test deploying new cash all at once versus spreading purchases over months.</span>
+        </a>
+        <a class="related-card" href="/sequence-of-returns/">
+          <strong>Sequence of Returns Risk &rarr;</strong>
+          <span>See why keeping your stock/bond risk balanced matters most right before retirement.</span>
+        </a>
       </div>
     </section>
 
@@ -329,6 +624,10 @@
     const statSum = document.getElementById("stat-sum");
     const statDrift = document.getElementById("stat-drift");
     const tbody = document.getElementById("result-body");
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+    }
 
     function fmt(val, sym) {
       if (!isFinite(val)) return "N/A";
@@ -404,7 +703,7 @@
         else if (action < -0.5) pill = `<span class="pill pill-sell">Sell ${fmt(Math.abs(action), sym)}</span>`;
 
         html += `<tr>
-          <td><strong>${r.name}</strong></td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
           <td>${currPct.toFixed(1)}%</td>
           <td>${r.pct.toFixed(1)}%</td>
           <td>${pill}</td>
