@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Freelance &amp; Contractor Rate Calculator — Hourly &amp; Day Rate Converter</title>
   <meta name="description" content="Convert a target full-time employee salary into the exact minimum billable hourly and daily freelance rate—accounting for self-employment tax, benefits, overhead, and non-billable hours." />
-  <meta property="og:title" content="Freelance & Contractor Rate Calculator — FinMath Tools" />
+  <link rel="canonical" href="https://usefinmath.com/freelance-rate-calculator/" />
+  <meta property="og:title" content="Freelance &amp; Contractor Rate Calculator — FinMath Tools" />
   <meta property="og:description" content="Calculate your true freelance hourly and day rate so you don't undercharge when transitioning from a W-2 salary." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/freelance-rate-calculator/" />
+  <meta property="og:url" content="https://usefinmath.com/freelance-rate-calculator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Freelance & Contractor Rate Calculator",
-    "url": "https://gazozzy.github.io/freelance-rate-calculator/",
+    "url": "https://usefinmath.com/freelance-rate-calculator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute minimum break-even and target billable hourly and daily rates for freelancers and independent contractors based on equivalent full-time salary."
@@ -37,10 +38,18 @@
       },
       {
         "@type": "Question",
+        "name": "What is the difference between Break-Even Rate and Recommended Rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your Break-Even Rate covers your target salary, extra self-employment tax, benefits replacement, and business overhead with zero room for error. Your Recommended Rate adds a Profit / Risk Buffer to protect against late invoices, gaps between client contracts, and equipment upgrades."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How many billable hours per week should a freelancer assume?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most solo freelancers realistically bill 60% to 75% of a 40-hour week (roughly 24 to 30 billable hours/week). The remaining 10 to 16 hours go to client acquisition, proposals, invoicing, bookkeeping, and skill development."
+          "text": "Most solo freelancers realistically bill 60% to 75% of a 40-hour week (roughly 24 to 30 billable hours per week). The remaining 10 to 16 hours go toward client outreach, proposals, invoicing, bookkeeping, and keeping skills current."
         }
       },
       {
@@ -48,7 +57,23 @@
         "name": "Why is Extra Self-Employment Tax defaulted to 7.65%?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In the United States, W-2 employers pay half of Social Security and Medicare taxes (7.65%), while independent contractors (1099) must pay both halves. If you live outside the U.S., adjust this field to match your country's employer social contribution difference or set it to 0%."
+          "text": "In the United States, W-2 employers pay half of Social Security and Medicare taxes (7.65%), while independent contractors (1099) pay both halves. If you live outside the U.S., adjust this field to match your country's employer social contribution difference or set it to 0%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I calculate a monthly retainer or fixed project quote from my hourly rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a monthly retainer, multiply your Recommended Hourly Rate by the estimated monthly hours reserved for that client. For fixed-scope projects, estimate total delivery hours, add a 15% to 20% contingency buffer for revisions, and multiply by your Recommended Hourly Rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I charge hourly or switch to day rates and project pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hourly billing works well for open-ended advisory or ongoing support, but it penalizes speed as you get more experienced. Day rates and fixed project fees reward efficiency and give clients predictable budgets—just use your calculated hourly floor internally so you never underprice a fixed quote."
         }
       }
     ]
@@ -65,6 +90,7 @@
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --warn: #f59e0b;
+      --danger: #f43f5e;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -133,9 +160,125 @@
     th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 4-Step Rate Bridge ($43 -> $97) */
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 760px) { .bridge-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .bridge-grid { grid-template-columns: 1fr; } }
+    .bridge-step {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .bridge-step.s2 { border-top-color: var(--warn); }
+    .bridge-step.s3 { border-top-color: var(--accent); }
+    .bridge-step.s4 { border-top-color: var(--accent-2); }
+    .b-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .b-rate { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .bridge-step.s3 .b-rate { color: var(--accent); }
+    .bridge-step.s4 .b-rate { color: var(--accent-2); }
+    .b-label { font-size: 0.83rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .b-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Pricing Models Table */
+    .model-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .model-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .model-table th, .model-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .model-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .model-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .model-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Practical Guardrails 2x2 Grid */
+    .guard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .guard-grid { grid-template-columns: 1fr; } }
+    .guard-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .guard-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .guard-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -260,13 +403,115 @@
     </div>
 
     <section class="card content-section">
-      <h2>Avoiding the "Salary Divided by 2,080" Trap</h2>
+      <h2>Why a $43/hr Salary Requires a $97/hr Freelance Rate</h2>
       <p>
-        The #1 mistake new freelancers make is dividing their old $90,000 salary by 2,080 hours and quoting $43/hour. That math ignores unpaid holidays, sick days, health insurance, software subscriptions, employer payroll taxes, and the 10+ hours every week spent finding clients and sending invoices.
+        The #1 mistake new freelancers make is dividing their old $90,000 W-2 salary by 2,080 hours and quoting $43/hour. That shortcut ignores unpaid time off, non-billable admin work, health insurance, software subscriptions, and employer payroll taxes. Walk through the exact 4-step bridge behind the default scenario above:
       </p>
+
+      <div class="bridge-grid">
+        <div class="bridge-step">
+          <div class="b-tag">W-2 Baseline</div>
+          <div class="b-rate">$43 / hr</div>
+          <div class="b-label">2,080 Paid Hours</div>
+          <p class="b-desc">$90,000 ÷ 2,080 hrs. An employer pays you during vacations, meetings, and slow afternoons.</p>
+        </div>
+        <div class="bridge-step s2">
+          <div class="b-tag">Step 1 · Utilization</div>
+          <div class="b-rate">$70 / hr</div>
+          <div class="b-label">1,288 Billable Hours</div>
+          <p class="b-desc">46 working weeks × 28 billable hrs/wk. Non-billable sales, admin, and PTO cut billable time by 38%.</p>
+        </div>
+        <div class="bridge-step s3">
+          <div class="b-tag">Step 2 · Burden</div>
+          <div class="b-rate">$85 / hr</div>
+          <div class="b-label">Break-Even Floor</div>
+          <p class="b-desc">Adds $18,885/yr ($6,885 extra SE tax + $8,400 health/benefits + $3,600 software/overhead).</p>
+        </div>
+        <div class="bridge-step s4">
+          <div class="b-tag">Step 3 · Buffer</div>
+          <div class="b-rate">$97 / hr</div>
+          <div class="b-label">Target Rate (2.25×)</div>
+          <p class="b-desc">Adds a 15% profit/risk margin ($125,218 target revenue) to survive dry spells and late payments.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Exact Rate Conversion Formula:</strong></p>
+        <code>Target Hourly Rate = [(Salary + Extra SE Tax + Benefits + Overhead) × (1 + Margin)] ÷ (Billable Hrs/Wk × Working Weeks)</code>
+        <p>Notice how sensitive your rate is to the denominator: dropping from 30 billable hours/week to 20 requires charging <strong>50% more per hour</strong> just to earn the exact same take-home pay.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Hourly vs. Day Rate vs. Project Pricing: Choosing Your Billing Model</h2>
       <p>
-        Use the <strong>Utilization Matrix</strong> above to see how sensitive your rate is to client pipeline gaps: dropping from 30 billable hours/week to 20 requires charging 50% more per hour to preserve the same annual income.
+        Even if you never show a client an hourly number, your calculated hourly rate serves as your <strong>internal pricing floor</strong>. Here is how the four major freelance billing models compare:
       </p>
+
+      <div class="model-wrap">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th>Billing Model</th>
+              <th>How to Price It</th>
+              <th>Primary Advantage</th>
+              <th>Main Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hourly Rate</td>
+              <td>Recommended Rate × tracked hours</td>
+              <td>Zero scope-creep risk; ideal for open-ended support or unclear specs.</td>
+              <td>Penalizes speed—the faster you get, the less you earn.</td>
+            </tr>
+            <tr>
+              <td>Day Rate (8h)</td>
+              <td>Recommended Rate × 8 (no half-hour billing)</td>
+              <td>Protects your calendar from fragmented 1-hour requests.</td>
+              <td>Clients may try to pack 11 hours of urgent work into one "day."</td>
+            </tr>
+            <tr>
+              <td>Fixed Project</td>
+              <td>(Est. Hours × 1.2 buffer) × Target Rate</td>
+              <td>Rewards efficiency and gives clients total budget certainty.</td>
+              <td>Underestimating revisions or vague requirements eats your margin.</td>
+            </tr>
+            <tr>
+              <td>Monthly Retainer</td>
+              <td>Reserved monthly hours × Target Rate</td>
+              <td>Stabilizes cash flow and reduces non-billable sales time.</td>
+              <td>Requires clear rollover rules so unused hours don't pile up.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 Essential Pricing Guardrails for Independent Contractors</h2>
+      <p>
+        Quoting the right number is half the battle—keeping your net income intact requires four operational habits:
+      </p>
+
+      <div class="guard-grid">
+        <div class="guard-card">
+          <h3>1. Set Aside Taxes From Every Single Invoice</h3>
+          <p>Clients do not withhold income or payroll taxes. Transfer 25%–35% of every paid invoice immediately into a dedicated high-yield tax savings account, and estimate your marginal federal rate in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>.</p>
+        </div>
+        <div class="guard-card">
+          <h3>2. Define Scope &amp; Revision Limits in Writing</h3>
+          <p>On fixed-fee quotes, cap revisions (for example, "includes two rounds of revisions") and state your hourly overage rate for out-of-scope additions before work begins.</p>
+        </div>
+        <div class="guard-card">
+          <h3>3. Respect the 65% Utilization Ceiling</h3>
+          <p>Never price your business assuming 40 billable hours a week for 52 weeks. Unless you are on a single full-time embedded contract, solo freelancers average 24–30 billable hours/week once marketing, proposals, and downtime are counted.</p>
+        </div>
+        <div class="guard-card">
+          <h3>4. Compare Full-Time Offers Apples-to-Apples</h3>
+          <p>Weighing a freelance contract against a salaried W-2 offer with equity, bonuses, and PTO? Run both total packages side by side in our <a href="/job-offer-comparator/">Job Offer Comparator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -277,13 +522,43 @@
           <p>Your <strong>Break-Even Rate</strong> covers your target salary, extra self-employment tax, benefits replacement, and overhead with zero room for error. Your <strong>Recommended Rate</strong> adds your Profit / Risk Buffer to protect against late invoices, dry spells between clients, and business reinvestment.</p>
         </details>
         <details>
+          <summary>Why is my recommended freelance rate more than 2× my W-2 hourly wage?</summary>
+          <p>Because you are replacing two things at once: unpaid hours (vacation, sick days, and 10+ weekly hours of non-billable admin/sales) and employer-paid costs (half of payroll taxes, health insurance subsidies, software, and retirement matching).</p>
+        </details>
+        <details>
           <summary>How should I calculate my monthly retainer rate for a client?</summary>
-          <p>Multiply your Recommended Hourly Rate by the estimated monthly hours reserved for that client (for example, 40 hours/month), or divide Target Gross Revenue by 12 to see your total monthly billing target across all clients.</p>
+          <p>Multiply your Recommended Hourly Rate by the estimated monthly hours reserved for that client (for example, 40 hours/month), or divide Target Gross Revenue by 12 to see your total monthly billing target across all active clients.</p>
+        </details>
+        <details>
+          <summary>Why is Extra Self-Employment Tax defaulted to 7.65%?</summary>
+          <p>In the United States, W-2 employers pay half of Social Security and Medicare taxes (7.65%), while 1099 contractors pay both halves (15.3%). Because an employee already pays the first 7.65%, the <em>extra</em> contractor burden is 7.65%. Outside the U.S., adjust this field to match your local employer social tax gap or set it to 0%.</p>
+        </details>
+        <details>
+          <summary>What if I am freelancing on the side while keeping my full-time job?</summary>
+          <p>If your full-time job already covers your health insurance and baseline living costs, set Benefits to $0 and focus on your after-tax hourly return—or compare side-hustle pay directly against overtime in our <a href="/overtime-side-hustle/">Overtime vs. Side Hustle Calculator</a>.</p>
         </details>
         <details>
           <summary>Comparing a remote freelance contract against an in-office W-2 offer?</summary>
-          <p>Run your in-office salary through our <a href="/true-hourly-wage/" style="color:var(--accent);">True Hourly Wage Calculator</a> to account for commuting time and expenses first, or check basic take-home math in our <a href="/salary-calculator/" style="color:var(--accent);">Salary &amp; Savings Rate Calculator</a>.</p>
+          <p>Run your in-office salary through our <a href="/true-hourly-wage/">True Hourly Wage Calculator</a> to account for unpaid commuting time and work expenses first, or check basic take-home math in our <a href="/salary-calculator/">Salary &amp; Savings Rate Calculator</a>.</p>
         </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Income &amp; Career Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/true-hourly-wage/">
+          <strong>True Hourly Wage Calculator &rarr;</strong>
+          <span>Factor in commuting time, work expenses, and taxes to find your real hourly pay.</span>
+        </a>
+        <a class="related-card" href="/job-offer-comparator/">
+          <strong>Job Offer Comparator &rarr;</strong>
+          <span>Compare total compensation—salary, bonuses, equity, benefits, and commute—side by side.</span>
+        </a>
+        <a class="related-card" href="/tax-bracket-calculator/">
+          <strong>Tax Bracket Calculator &rarr;</strong>
+          <span>See your marginal vs. effective income tax rate before setting aside quarterly taxes.</span>
+        </a>
       </div>
     </section>
 
