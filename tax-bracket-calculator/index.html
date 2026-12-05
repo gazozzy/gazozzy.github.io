@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Effective vs. Marginal Tax Rate Calculator (2026 &amp; 2027 Brackets)</title>
   <meta name="description" content="Calculate your exact 2026 and 2027 US federal effective tax rate versus marginal tax bracket. See a dollar-by-dollar progressive bracket breakdown and headroom to the next tier." />
+  <link rel="canonical" href="https://usefinmath.com/tax-bracket-calculator/" />
   <meta property="og:title" content="Effective vs. Marginal Tax Bracket Calculator — FinMath Tools" />
-  <meta property="og:description" content="Understand how progressive federal tax brackets work with a full 2026 & 2027 dollar-by-dollar breakdown." />
+  <meta property="og:description" content="Understand how progressive federal tax brackets work with a full 2026 &amp; 2027 dollar-by-dollar breakdown." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/tax-bracket-calculator/" />
+  <meta property="og:url" content="https://usefinmath.com/tax-bracket-calculator/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Effective vs. Marginal Tax Bracket Calculator",
-    "url": "https://gazozzy.github.io/tax-bracket-calculator/",
+    "url": "https://usefinmath.com/tax-bracket-calculator/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compute 2026 and 2027 US federal effective tax rate, marginal tax bracket, taxable income, and progressive tax owed per bracket."
@@ -48,7 +49,31 @@
         "name": "How do pre-tax 401(k) or HSA contributions reduce my tax bill?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pre-tax contributions reduce your taxable income from the top down—meaning every dollar you contribute saves taxes at your highest marginal tax rate rather than your lower effective rate."
+          "text": "Pre-tax contributions reduce your taxable income from the top down—meaning every dollar you contribute saves taxes at your highest marginal tax rate (for example, 22% or 24%) rather than your lower effective rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include Social Security and Medicare (FICA) payroll taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—the main breakdown isolates federal ordinary income tax (plus your optional state rate) so you can inspect exact IRS bracket math clearly. Remember that W-2 workers also pay 7.65% FICA on earned wages up to the annual Social Security wage cap, while self-employed contractors pay 15.3%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I take the Standard Deduction or Itemize my deductions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Take whichever figure is larger. Because the Standard Deduction is high ($16,100 Single / $32,200 Married Filing Jointly in 2026), roughly 90% of U.S. households save more with the Standard Deduction unless they have substantial mortgage interest, state and local taxes, and charitable donations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my marginal rate important when taking overtime or a side hustle?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every extra dollar you earn from overtime, bonuses, or a side hustle stacks on top of your existing income, so it is taxed at your marginal bracket rather than your lower effective rate."
         }
       }
     ]
@@ -75,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -86,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -135,9 +161,114 @@
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
     .active-row { background: rgba(56, 189, 248, 0.09); font-weight: 700; }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 4-Bucket Progressive Tax Flow */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 760px) { .bucket-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .bucket-grid { grid-template-columns: 1fr; } }
+    .bucket-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .bucket-card.b0 { border-top-color: var(--accent-2); }
+    .bucket-card.b1 { border-top-color: var(--accent); }
+    .bucket-card.b2 { border-top-color: #818cf8; }
+    .bucket-card.b3 { border-top-color: var(--warn); }
+    .bk-rate { font-size: 1.25rem; font-weight: 800; margin-bottom: 3px; }
+    .bucket-card.b0 .bk-rate { color: var(--accent-2); }
+    .bucket-card.b1 .bk-rate { color: var(--accent); }
+    .bucket-card.b2 .bk-rate { color: #818cf8; }
+    .bucket-card.b3 .bk-rate { color: var(--warn); }
+    .bk-slice { font-size: 0.84rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .bk-tax { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+    .myth-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.89rem;
+      color: #cbd5e1;
+    }
+    .myth-box strong { color: var(--text); }
+
+    /* Standard Deduction Table */
+    .std-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .std-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .std-table th, .std-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .std-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .std-table td:first-child { color: var(--text); font-weight: 600; }
+    .std-table th.num, .std-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .std-table td.inc { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .std-table tr:last-child td { border-bottom: none; }
+
+    /* 4 Tax Levers 2x2 Grid */
+    .lever-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .lever-grid { grid-template-columns: 1fr; } }
+    .lever-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .lever-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .lever-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -258,13 +389,109 @@
     </div>
 
     <section class="card content-section">
-      <h2>How Progressive Tax Brackets Actually Work</h2>
+      <h2>How Progressive Tax "Buckets" Work ($95,000 Default Walkthrough)</h2>
       <p>
-        First, your pre-tax retirement contributions and your <strong>Standard Deduction</strong> (or itemized deductions) are subtracted from Gross Income—meaning those initial dollars are taxed at <strong>0%</strong>.
+        Being in the <strong>22% tax bracket</strong> does <em>not</em> mean the IRS takes 22% of your entire paycheck. Instead, your gross income fills progressive tax buckets from bottom to top. Watch how the default 2026 Single filer (<strong>$95,000 gross</strong>, <strong>$6,000 pre-tax 401(k)/HSA</strong>, <strong>$16,100 standard deduction</strong> → <strong>$72,900 taxable income</strong>) ends up paying just <strong>11.32% effective federal tax</strong>:
       </p>
+
+      <div class="bucket-grid">
+        <div class="bucket-card b0">
+          <div class="bk-rate">0% Bucket</div>
+          <div class="bk-slice">$22,100 Sheltered</div>
+          <div class="bk-tax">$16,100 Standard Deduction + $6,000 Pre-Tax.<br><strong>Tax Owed: $0</strong></div>
+        </div>
+        <div class="bucket-card b1">
+          <div class="bk-rate">10% Bucket</div>
+          <div class="bk-slice">$12,400 Taxed</div>
+          <div class="bk-tax">First $12,400 of taxable income.<br><strong>Tax Owed: $1,240</strong></div>
+        </div>
+        <div class="bucket-card b2">
+          <div class="bk-rate">12% Bucket</div>
+          <div class="bk-slice">$38,000 Taxed</div>
+          <div class="bk-tax">Taxable dollars from $12,400 to $50,400.<br><strong>Tax Owed: $4,560</strong></div>
+        </div>
+        <div class="bucket-card b3">
+          <div class="bk-rate">22% Bucket</div>
+          <div class="bk-slice">$22,500 Taxed</div>
+          <div class="bk-tax">Only the top slice above $50,400.<br><strong>Tax Owed: $4,950</strong></div>
+        </div>
+      </div>
+
+      <div class="myth-box">
+        <strong>Myth Busted — Can a Raise Ever Lower Your Take-Home Pay?</strong> No. If your taxable income is $50,000 (12% bracket) and you receive a $10,000 raise, only the <strong>$9,600 above $50,400</strong> is taxed at 22% ($2,112)—your first $50,400 stays taxed at 10% and 12%. You still keep nearly $7,840 of that raise in federal after-tax cash.
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>2026 vs. 2027 Standard Deduction Quick Reference</h2>
       <p>
-        Your remaining <strong>Taxable Income</strong> fills each bracket bucket in order: 10%, then 12%, then 22%, and so on. That is why a single filer in the 22% marginal bracket often pays an actual effective federal rate of only 11% to 13% on total gross income.
+        Every year, the IRS adjusts the Standard Deduction and bracket thresholds upward for inflation to prevent "bracket creep." Here are the official Standard Deduction amounts built into this calculator:
       </p>
+
+      <div class="std-wrap">
+        <table class="std-table">
+          <thead>
+            <tr>
+              <th>Filing Status</th>
+              <th class="num">2026 Standard Deduction</th>
+              <th class="num">2027 Standard Deduction</th>
+              <th class="num">Inflation Bump</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Single</td>
+              <td class="num">$16,100</td>
+              <td class="num">$16,600</td>
+              <td class="inc">+$500</td>
+            </tr>
+            <tr>
+              <td>Married Filing Jointly (MFJ)</td>
+              <td class="num">$32,200</td>
+              <td class="num">$33,200</td>
+              <td class="inc">+$1,000</td>
+            </tr>
+            <tr>
+              <td>Head of Household (HOH)</td>
+              <td class="num">$24,150</td>
+              <td class="num">$24,925</td>
+              <td class="inc">+$775</td>
+            </tr>
+            <tr>
+              <td>Married Filing Separately (MFS)</td>
+              <td class="num">$16,100</td>
+              <td class="num">$16,600</td>
+              <td class="inc">+$500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>4 High-Impact Ways to Lower Your Marginal Tax Bill Legally</h2>
+      <p>
+        Knowing your exact marginal rate and <em>Next Bracket Room</em> unlocks smarter year-end tax planning:
+      </p>
+
+      <div class="lever-grid">
+        <div class="lever-card">
+          <h3>1. Pre-Tax 401(k) &amp; Traditional IRA ("Top-Down" Savings)</h3>
+          <p>Every pre-tax dollar contributed shaves taxable income off your <strong>highest bracket</strong>. In the 22% federal bracket (plus 5% state tax), contributing $6,000 cuts your tax bill by $1,620 immediately.</p>
+        </div>
+        <div class="lever-card">
+          <h3>2. Health Savings Account (HSA) Triple Advantage</h3>
+          <p>If you have an eligible High-Deductible Health Plan, HSA payroll contributions skip federal income tax, state tax (in most states), <em>and</em> 7.65% FICA payroll tax—then grow and withdraw tax-free for medical expenses.</p>
+        </div>
+        <div class="lever-card">
+          <h3>3. Know Separate Capital Gains Brackets</h3>
+          <p>Profits on investments held longer than one year are taxed at preferential Long-Term Capital Gains rates (0%, 15%, or 20%) rather than your ordinary income bracket shown above.</p>
+        </div>
+        <div class="lever-card">
+          <h3>4. Don't Forget FICA &amp; Self-Employment Taxes</h3>
+          <p>Federal income tax is only one piece of your paycheck. W-2 employees also pay 7.65% FICA, while 1099 contractors pay 15.3% self-employment tax—price contractor rates accurately in our <a href="/freelance-rate-calculator/">Freelance Rate Calculator</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -276,12 +503,42 @@
         </details>
         <details>
           <summary>Why is my marginal rate important when taking overtime or a side hustle?</summary>
-          <p>Every extra dollar you earn sits on top of your existing income, so it is taxed at your <strong>marginal bracket</strong>—not your lower effective rate. Model your true net extra hourly pay in our <a href="/overtime-side-hustle/" style="color:var(--accent);">Overtime &amp; Side-Hustle After-Tax Calculator</a>.</p>
+          <p>Every extra dollar you earn sits on top of your existing income, so it is taxed at your <strong>marginal bracket</strong>—not your lower effective rate. Model your true net extra hourly pay in our <a href="/overtime-side-hustle/">Overtime &amp; Side-Hustle After-Tax Calculator</a>.</p>
         </details>
         <details>
-          <summary>Comparing two job offers across different tax brackets?</summary>
-          <p>Plug your effective rates into our <a href="/job-offer-comparator/" style="color:var(--accent);">Job Offer &amp; Total Compensation Comparator</a> or test early 401(k) withdrawals in our <a href="/rule-of-55/" style="color:var(--accent);">Rule of 55 Penalty Calculator</a>.</p>
+          <summary>How is Effective Tax Rate calculated—on Gross Income or Taxable Income?</summary>
+          <p>This simulator divides total federal income tax by <strong>Gross Annual Income</strong> (for example, $10,750 ÷ $95,000 = 11.32%), because that shows the true share of your actual total earnings going to federal income tax.</p>
         </details>
+        <details>
+          <summary>When does Roth 401(k) / Roth IRA beat Pre-Tax contributions?</summary>
+          <p>If you are currently in the 10% or 12% federal bracket and expect higher income or tax rates in retirement, paying tax now via Roth is often attractive. Once you reach the 22%, 24%, or 32%+ brackets, pre-tax deductions usually provide stronger upfront tax arbitrage.</p>
+        </details>
+        <details>
+          <summary>How do I use my effective tax rate for monthly budgeting?</summary>
+          <p>Add your effective federal rate, state tax rate, and 7.65% FICA together, then plug that combined effective rate into our <a href="/salary-calculator/">Salary &amp; Savings Rate Calculator</a> to estimate exact monthly take-home pay.</p>
+        </details>
+        <details>
+          <summary>Comparing two job offers across different tax brackets or states?</summary>
+          <p>Plug both effective rates into our <a href="/job-offer-comparator/">Job Offer &amp; Total Compensation Comparator</a>, or test early 401(k) withdrawals in our <a href="/rule-of-55/">Rule of 55 Penalty Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Tax &amp; Income Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/overtime-side-hustle/">
+          <strong>Overtime &amp; Side Hustle &rarr;</strong>
+          <span>Calculate true after-tax hourly pay on extra work taxed at your top marginal bracket.</span>
+        </a>
+        <a class="related-card" href="/job-offer-comparator/">
+          <strong>Job Offer Comparator &rarr;</strong>
+          <span>Compare two offers across base pay, equity, benefits, effective tax rates, and COL.</span>
+        </a>
+        <a class="related-card" href="/salary-calculator/">
+          <strong>Salary &amp; Savings Rate &rarr;</strong>
+          <span>Convert gross salary into monthly take-home pay, net hourly wage, and savings rate.</span>
+        </a>
       </div>
     </section>
 
