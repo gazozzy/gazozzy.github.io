@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mortgage Recast vs. Refinance Calculator — Payment &amp; Break-Even Simulator</title>
   <meta name="description" content="Compare recasting your existing mortgage with a lump sum against refinancing to a lower rate. Calculate new monthly payments, total interest saved, and refinance break-even months." />
+  <link rel="canonical" href="https://usefinmath.com/recast-vs-refinance/" />
   <meta property="og:title" content="Mortgage Recast vs. Refinance Calculator — FinMath Tools" />
   <meta property="og:description" content="Decide whether a low-fee mortgage recast or a full refinance saves more money when applying a lump sum toward your home loan." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gazozzy.github.io/recast-vs-refinance/" />
+  <meta property="og:url" content="https://usefinmath.com/recast-vs-refinance/" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Mortgage Recast vs. Refinance Calculator",
-    "url": "https://gazozzy.github.io/recast-vs-refinance/",
+    "url": "https://usefinmath.com/recast-vs-refinance/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "description": "Compare monthly payments, upfront fees, total remaining interest, and break-even timeline between a mortgage recast and a mortgage refinance."
@@ -32,7 +33,7 @@
         "name": "What is a Mortgage Recast?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A mortgage recast (re-amortization) lets you make a large lump-sum principal payment and pay a small lender fee (typically $150–$500) to recalculate a lower monthly payment based on your new, smaller balance—while keeping your exact same interest rate and remaining loan term."
+          "text": "A mortgage recast (re-amortization) lets you make a large lump-sum principal payment and pay a small lender fee (typically $150 to $500) to recalculate a lower monthly payment based on your new, smaller balance—while keeping your exact same interest rate and remaining loan term."
         }
       },
       {
@@ -40,7 +41,15 @@
         "name": "When is a Mortgage Recast better than Refinancing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Recasting is ideal when you already hold a low mortgage rate (or rates have not dropped enough to justify $4,000–$8,000 in refinance closing costs), when you want to lower your monthly payment without restarting a 30-year clock, or when you plan to move before hitting a refinance break-even point."
+          "text": "Recasting is ideal when you already hold a low mortgage rate (or rates have not dropped enough to justify $4,000 to $8,000 in refinance closing costs), when you want to lower your monthly payment without restarting a 30-year clock, or when you plan to move before hitting your refinance break-even point."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the Refinance Break-Even timeline calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Refinance break-even divides the extra upfront cost of refinancing (Refinance Closing Costs minus Recast Fee) by the extra monthly payment savings that refinancing delivers over recasting."
         }
       },
       {
@@ -48,7 +57,23 @@
         "name": "Do all mortgages qualify for recasting?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most conventional conforming loans allow recasting (usually requiring a minimum lump sum of $5,000 to $10,000), whereas government-backed loans like FHA and VA mortgages typically do not permit recasting."
+          "text": "Most conventional conforming loans allow recasting (usually requiring a minimum lump sum of $5,000 to $10,000), whereas government-backed loans like FHA, VA, and USDA mortgages typically do not permit recasting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a mortgage recast require a credit check or home appraisal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Because you are keeping your existing loan contract, interest rate, and remaining term, a mortgage recast does not require a new credit pull, income verification, or home appraisal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I make a lump-sum payment without recasting or refinancing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you simply apply a lump sum to principal without recasting, your required monthly payment stays the same, but your loan pays off years earlier and saves even more total interest than a recast."
         }
       }
     ]
@@ -64,6 +89,7 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --danger: #f43f5e;
       --warn: #f59e0b;
       --border: #334155;
     }
@@ -74,6 +100,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -85,8 +112,8 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
-    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; }
-    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
     .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
     header { margin-bottom: 24px; }
     header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
@@ -133,9 +160,144 @@
     th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
+    /* 3 Ways to Deploy a Lump Sum */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .path-grid { grid-template-columns: 1fr; } }
+    .path-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .path-card.p1 { border-top-color: var(--warn); }
+    .path-card.p2 { border-top-color: var(--accent); }
+    .path-card.p3 { border-top-color: var(--accent-2); }
+    .p-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .path-card.p1 .p-tag { color: var(--warn); }
+    .path-card.p2 .p-tag { color: var(--accent); }
+    .path-card.p3 .p-tag { color: var(--accent-2); }
+    .path-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .path-card p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.5; }
+
+    /* Term Reset Trap Side-by-Side Comparison */
+    .trap-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .trap-compare { grid-template-columns: 1fr; } }
+    .tc-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .tc-card.good { border-left-color: var(--accent-2); }
+    .tc-card.bad { border-left-color: var(--danger); }
+    .tc-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .tc-card.good .tc-tag { color: var(--accent-2); }
+    .tc-card.bad .tc-tag { color: var(--danger); }
+    .tc-card h3 { margin-top: 0; color: var(--text); font-size: 0.98rem; margin-bottom: 8px; }
+    .tc-list { list-style: none; margin: 0 0 10px 0; padding: 0; font-size: 0.85rem; }
+    .tc-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      color: var(--muted);
+    }
+    .tc-list li:last-child { border-bottom: none; }
+    .tc-list li strong { color: var(--text); }
+    .tc-note { font-size: 0.84rem; color: var(--muted); margin-bottom: 0; line-height: 1.48; }
+
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-bar p { font-size: 0.85rem; margin-bottom: 0; }
+
+    /* Eligibility & Feature Matrix Table */
+    .elig-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .elig-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .elig-table th, .elig-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .elig-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .elig-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .elig-table tr:last-child td { border-bottom: none; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
     summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -266,13 +428,113 @@
     </div>
 
     <section class="card content-section">
+      <h2>3 Ways to Deploy a Mortgage Lump Sum</h2>
+      <p>
+        When you receive a windfall—such as selling a prior home, an annual bonus, or an inheritance—you have three distinct ways to apply that cash toward your mortgage, each optimizing for a different goal:
+      </p>
+
+      <div class="path-grid">
+        <div class="path-card p1">
+          <div class="p-tag">Goal: Debt-Free Fastest</div>
+          <h3>1. Principal-Only Payment</h3>
+          <p>Apply $50,000 directly to principal with <strong>$0 fee</strong>. Your required monthly payment stays unchanged, but you shave years off the loan and save the maximum interest without refinancing. Model it in our <a href="/loan-payoff-calculator/">Loan Payoff Simulator</a>.</p>
+        </div>
+        <div class="path-card p2">
+          <div class="p-tag">Goal: Lower Payment, Low Fee</div>
+          <h3>2. Mortgage Recast</h3>
+          <p>Pay a small lender fee (~$250) to re-amortize your reduced balance across your <strong>existing remaining term and rate</strong>. Cuts monthly cash-flow pressure immediately with no credit pull or appraisal.</p>
+        </div>
+        <div class="path-card p3">
+          <div class="p-tag">Goal: Slash Interest Rate</div>
+          <h3>3. Full Refinance</h3>
+          <p>Replace your entire mortgage contract at a lower APR. Requires $4,000–$8,000 in closing costs and full underwriting, but wins decisively if rates dropped by 0.75%–1.0%+ and you stay past break-even.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
       <h2>Watch Out for the "Term Reset" Trap When Refinancing</h2>
       <p>
-        Both options above apply your exact same lump sum to reduce the principal before re-amortizing. Notice what happens if you refinance a 25-year remaining loan back into a brand-new <strong>30-year</strong> loan: your monthly payment drops significantly, but adding 5 extra years of interest can wipe out your rate savings.
+        A lower monthly payment does not automatically mean you are saving money. Using the default scenario above (<strong>$320,000</strong> remaining balance at <strong>6.75%</strong> with <strong>25 years left</strong>, applying a <strong>$50,000</strong> lump sum), compare refinancing into a matching <strong>25-year term</strong> versus resetting the clock to a fresh <strong>30-year mortgage</strong> at the exact same 5.75% rate:
       </p>
+
+      <div class="trap-compare">
+        <div class="tc-card good">
+          <div class="tc-tag">Smart Match · Keeps 25-Yr Timeline</div>
+          <h3>Refinance to 25 Years (5.75%)</h3>
+          <ul class="tc-list">
+            <li><span>Monthly Payment (P&amp;I)</span><strong>$1,699 / mo</strong></li>
+            <li><span>Total Remaining Interest</span><strong>$239,577</strong></li>
+            <li><span>Total Cost (Int + $5,500 Fees)</span><strong style="color:var(--accent-2);">$245,077</strong></li>
+            <li><span>vs. Mortgage Recast ($289,888)</span><strong style="color:var(--accent-2);">Saves $44,811</strong></li>
+          </ul>
+          <p class="tc-note">Recovers the $5,250 extra closing cost in <strong>32 months (2.7 yrs)</strong> and keeps your exact payoff date intact.</p>
+        </div>
+
+        <div class="tc-card bad">
+          <div class="tc-tag">Term Reset Trap · Adds 5 Extra Years</div>
+          <h3>Refinance Reset to 30 Years (5.75%)</h3>
+          <ul class="tc-list">
+            <li><span>Monthly Payment (P&amp;I)</span><strong>$1,576 / mo</strong></li>
+            <li><span>Total Remaining Interest</span><strong>$297,234</strong></li>
+            <li><span>Total Cost (Int + $5,500 Fees)</span><strong style="color:var(--danger);">$302,734</strong></li>
+            <li><span>vs. Mortgage Recast ($289,888)</span><strong style="color:var(--danger);">Costs +$12,846 More</strong></li>
+          </ul>
+          <p class="tc-note">Even with a <strong>1.00% lower APR</strong>, adding 5 extra years of interest erases the entire rate cut and loses to a simple $250 Recast.</p>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <p><strong>Refinance vs. Recast Break-Even Formula:</strong></p>
+        <code>Break-Even Months = (Refinance Closing Costs − Recast Fee) ÷ (Recast Monthly Payment − Refi Monthly Payment)</code>
+        <p>If there is any chance you will sell the home or refinance again before crossing your Break-Even month, the low-fee recast protects your upfront cash.</p>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Recast vs. Refinance: Eligibility &amp; Process Comparison</h2>
       <p>
-        Always check the <strong>Refinance Break-Even</strong> metric above—if you plan to sell or move before recovering the higher closing costs, a simple low-fee recast is almost always the smarter move.
+        Before calling your lender, verify whether your mortgage type and timeline qualify for a recast:
       </p>
+
+      <div class="elig-wrap">
+        <table class="elig-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Mortgage Recast</th>
+              <th>Mortgage Refinance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Eligible Loan Types</td>
+              <td>Most conventional conforming loans (Fannie Mae / Freddie Mac). Typically <strong>not</strong> allowed on FHA, VA, or USDA loans.</td>
+              <td>Any loan type—conventional, FHA, VA, USDA, or jumbo—can be refinanced into a new loan.</td>
+            </tr>
+            <tr>
+              <td>Upfront Lender Cost</td>
+              <td>Typically $150 – $500 flat administrative fee.</td>
+              <td>Typically 2% – 5% of loan amount ($4,000 – $10,000+ in origination, title, and appraisal fees).</td>
+            </tr>
+            <tr>
+              <td>Credit Check &amp; Appraisal</td>
+              <td>None required; ideal if your credit score dipped or you recently became self-employed.</td>
+              <td>Full underwriting, hard credit pull, income documentation, and usually a home appraisal.</td>
+            </tr>
+            <tr>
+              <td>Minimum Lump Sum</td>
+              <td>Usually $5,000 – $10,000 (or 10% of remaining principal, depending on servicer).</td>
+              <td>No lump sum required (though adding cash can lower Loan-to-Value and remove PMI).</td>
+            </tr>
+            <tr>
+              <td>Processing Time</td>
+              <td>Often 15 – 45 days with minimal paperwork.</td>
+              <td>Typically 30 – 60 days from application to closing table.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card content-section">
@@ -280,16 +542,46 @@
       <div class="faq-list">
         <details open>
           <summary>How is the Refinance Break-Even timeline calculated?</summary>
-          <p>It divides the extra upfront cost of refinancing (Refinance Closing Costs minus Recast Fee) by the extra monthly payment reduction that refinancing delivers over recasting.</p>
+          <p>It divides the extra upfront cost of refinancing (Refinance Closing Costs minus Recast Fee) by the extra monthly payment reduction that refinancing delivers over recasting. For example, $5,250 ÷ $167/mo ≈ 32 months.</p>
+        </details>
+        <details>
+          <summary>Can a mortgage recast remove Private Mortgage Insurance (PMI)?</summary>
+          <p>If your lump-sum payment pushes your Loan-to-Value (LTV) ratio down to <strong>80% or lower</strong> on a conventional loan, you can generally request PMI cancellation at the same time—giving you an extra monthly savings boost on top of the recast payment drop.</p>
+        </details>
+        <details>
+          <summary>What if I already have a 3% or 4% mortgage rate?</summary>
+          <p>Never refinance out of a 3%–4% rate into a higher market rate just to lower your payment. A mortgage recast preserves your low rate while lowering your monthly bill—though before tying up $50,000 in a low-rate mortgage, compare that guaranteed return against investing in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
         </details>
         <details>
           <summary>What if I make a lump sum payment WITHOUT recasting or refinancing?</summary>
-          <p>Your monthly payment stays the same, but your loan pays off years earlier and saves even more total interest. Model that exact scenario in our <a href="/loan-payoff-calculator/" style="color:var(--accent);">Loan &amp; Debt Payoff Simulator</a>.</p>
+          <p>Your monthly payment stays the same, but your loan pays off years earlier and saves even more total interest than recasting. Model that exact scenario in our <a href="/loan-payoff-calculator/">Loan &amp; Debt Payoff Simulator</a>.</p>
         </details>
         <details>
-          <summary>Want to combine your mortgage with biweekly payments instead?</summary>
-          <p>Test how 26 half-payments per year accelerate mortgage payoff in our <a href="/biweekly-mortgage/" style="color:var(--accent);">Biweekly vs. Monthly Mortgage Calculator</a>.</p>
+          <summary>Why don't FHA or VA loans allow mortgage recasting?</summary>
+          <p>Government-backed loan programs (FHA, VA, USDA) have strict federal servicing guidelines that prohibit standard re-amortization. Borrowers with FHA or VA loans who want a lower monthly payment typically use streamlined refinance programs (FHA Streamline or VA IRRRL) instead.</p>
         </details>
+        <details>
+          <summary>Want to accelerate your mortgage with biweekly payments instead?</summary>
+          <p>Test how 26 half-payments per year add one extra full payment annually and cut years off your mortgage in our <a href="/biweekly-mortgage/">Biweekly vs. Monthly Mortgage Calculator</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Mortgage &amp; Real Estate Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/loan-payoff-calculator/">
+          <strong>Loan &amp; Mortgage Payoff &rarr;</strong>
+          <span>See how keeping your same monthly payment after a lump sum cuts years off your loan.</span>
+        </a>
+        <a class="related-card" href="/biweekly-mortgage/">
+          <strong>Biweekly Mortgage Calculator &rarr;</strong>
+          <span>Compare paying half your mortgage every two weeks against standard monthly billing.</span>
+        </a>
+        <a class="related-card" href="/rent-vs-buy/">
+          <strong>Rent vs. Buy Calculator &rarr;</strong>
+          <span>Compare long-term wealth between homeownership and renting while investing the difference.</span>
+        </a>
       </div>
     </section>
 
