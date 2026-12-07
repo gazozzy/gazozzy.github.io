@@ -160,4 +160,34 @@
     <loc>https://usefinmath.com/terms.html</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://usefinmath.com/guides/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://usefinmath.com/guides/dynamic-swr-guardrails-vs-4-percent-rule/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://usefinmath.com/guides/etf-expense-ratio-fee-drag/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://usefinmath.com/guides/mortgage-recast-vs-refinance-math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://usefinmath.com/guides/w2-salary-to-1099-freelance-rate-math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://usefinmath.com/guides/emergency-fund-sizing-cash-drag-math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
