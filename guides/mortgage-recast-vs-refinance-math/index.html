@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Recast vs. Refinance: Break-Even Math for Lump-Sum Payments | FinMath Tools</title>
+  <meta name="description" content="Compare mortgage recasting, refinancing, and plain principal curtailment with exact amortization math, closing-cost break-even tables, and the 30-year term-reset trap." />
+  <link rel="canonical" href="https://usefinmath.com/guides/mortgage-recast-vs-refinance-math/" />
+  <meta property="og:title" content="Mortgage Recast vs. Refinance: Break-Even Math for Lump-Sum Payments" />
+  <meta property="og:description" content="Exact amortization math comparing a $50,000 lump-sum recast vs. refinancing across rate drops, closing costs, and loan term resets." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://usefinmath.com/guides/mortgage-recast-vs-refinance-math/" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mortgage Recast vs. Refinance: Break-Even Math for Lump-Sum Payments",
+    "description": "A mathematical breakdown of mortgage recasting (re-amortization), rate-and-term refinancing, closing-cost break-even timelines, and opportunity cost for lump-sum cash.",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://usefinmath.com/guides/mortgage-recast-vs-refinance-math/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://usefinmath.com/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Mortgage Recast vs. Refinance Math",
+        "item": "https://usefinmath.com/guides/mortgage-recast-vs-refinance-math/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a mortgage recast and a regular extra principal payment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both apply a lump sum directly to your loan principal. A regular principal curtailment keeps your required monthly payment unchanged, which shortens your payoff timeline and saves the maximum total interest. A mortgage recast re-amortizes the lower balance across your remaining term, lowering your required monthly payment in exchange for paying more lifetime interest than a plain curtailment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can FHA, VA, or USDA loans be recast?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Generally no. Mortgage recasting (re-amortization) is typically available only on eligible conventional conforming loans (such as Fannie Mae and Freddie Mac mortgages) and certain portfolio loans, subject to servicer approval and a minimum lump-sum curtailment. Government-backed FHA, VA, and USDA loans are generally ineligible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate the true break-even point between recasting and refinancing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The cash-flow break-even equals extra upfront closing costs divided by monthly payment savings. However, the true economic break-even is often faster because a lower interest rate also accelerates principal paydown each month—combining cash-flow savings and extra equity buildup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does refinancing into a lower rate always save money over the life of the loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. If you reset a partially paid mortgage (for example, 25 years remaining) back to a brand-new 30-year term, the five extra years of interest plus upfront closing costs can exceed the savings from a 1.00% rate cut—making total lifetime cost higher than simply recasting your existing higher-rate loan."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="article-container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link active">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep">/</span>
+      <span>Mortgage Recast vs. Refinance Math</span>
+    </nav>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="cat-pill cat-debt">Debt &amp; Real Estate</span>
+          <span>8 min read</span>
+          <span>·</span>
+          <span>Updated December 7, 2026</span>
+        </div>
+        <h1>Mortgage Recast vs. Refinance: Break-Even Math for Lump-Sum Payments</h1>
+        <p class="article-lead">
+          When you receive a cash windfall—from selling a previous home, a bonus, or an inheritance—you have three distinct ways to deploy it against your mortgage: a plain principal curtailment, a <strong>mortgage recast</strong>, or a <strong>rate-and-term refinance</strong>. Each option optimizes a different variable (total interest, monthly cash flow, or interest rate), and picking the wrong one can quietly cost tens of thousands of dollars.
+        </p>
+      </header>
+
+      <div class="tldr-box">
+        <div class="tldr-title">Key Mathematical Takeaways</div>
+        <ul>
+          <li><strong>Recasting buys cash flow, not maximum interest savings:</strong> Putting $50,000 toward a $350,000 mortgage at 7.00% (25 yrs left) via a recast drops payments by <strong>$353/month</strong> for a ~$250 fee—but saves <strong>$56,017</strong> in interest vs. <strong>$169,392</strong> if you kept payments unchanged.</li>
+          <li><strong>Watch the 30-year Term-Reset Trap:</strong> Refinancing that same 25-year loan from 7.00% down to 6.00% on a <em>new 30-year term</em> lowers payments more, yet costs <strong>$17,164 MORE</strong> in total interest and closing fees than simply recasting at 7.00%.</li>
+          <li><strong>True economic break-even is faster than payment break-even:</strong> On an apples-to-apples 25-year refi from 7.00% to 6.00% ($5,750 extra closing cost), monthly payment break-even takes <strong>31 months</strong>, while true interest + equity break-even takes just <strong>~24 months</strong>.</li>
+          <li><strong>Rate-locked homeowners win with recasting:</strong> If your existing mortgage rate is below current market rates (e.g., 3%–5%), refinancing destroys your rate—making recasting (or investing the cash) the only mathematically viable move.</li>
+        </ul>
+      </div>
+
+      <nav class="toc-box" aria-label="Table of contents">
+        <strong>In This Guide</strong>
+        <ol>
+          <li><a href="#three-options-mechanics">Recast vs. Refinance vs. Principal Curtailment: The Mechanics</a></li>
+          <li><a href="#worked-four-way-comparison">Worked 4-Way Comparison ($350,000 Mortgage + $50,000 Cash)</a></li>
+          <li><a href="#rate-drop-breakeven">Break-Even Sensitivity Table: How Much Rate Drop Beats a Recast?</a></li>
+          <li><a href="#payment-vs-economic-breakeven">Payment Break-Even vs. True Economic Break-Even</a></li>
+          <li><a href="#eligibility-and-opportunity-cost">Eligibility Rules &amp; The Opportunity-Cost Test (Pay Down vs. Invest)</a></li>
+          <li><a href="#faq">Frequently Asked Questions &amp; Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="three-options-mechanics">
+        <h2>1. Recast vs. Refinance vs. Principal Curtailment: The Mechanics</h2>
+        <p>
+          Every fixed-rate mortgage payment is governed by three variables: remaining principal balance (<code>B</code>), monthly interest rate (<code>r</code>), and remaining months (<code>n</code>). The three lump-sum strategies differ strictly in which of those variables they change:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">Fixed-Rate Mortgage Amortization Formula</div>
+          <pre>Monthly P&amp;I Payment:  M = B × [ r(1 + r)^n ÷ ((1 + r)^n − 1) ]
+Recast New Payment:   M_recast = (B − LumpSum) × [ r_old(1 + r_old)^n_old ÷ ((1 + r_old)^n_old − 1) ]
+Refi New Payment:     M_refi   = (B − LumpSum) × [ r_new(1 + r_new)^n_new ÷ ((1 + r_new)^n_new − 1) ]</pre>
+          <p>Notice a useful algebraic shortcut: because a recast keeps both <code>r_old</code> and <code>n_old</code> constant, your new monthly payment drops in <strong>exact proportion</strong> to your balance reduction. Cutting your balance by 1/7th ($50,000 off $350,000) reduces your required monthly principal-and-interest payment by exactly 1/7th.</p>
+        </div>
+
+        <ul>
+          <li><strong>Plain Principal Curtailment ($0 fee):</strong> Lowers <code>B</code> while keeping <code>M</code> and <code>r</code> unchanged. Because every future payment sends a much larger slice toward principal, the loan ends years earlier and minimizes total interest—but gives zero monthly budget relief today.</li>
+          <li><strong>Mortgage Recast / Re-Amortization (~$150–$500 fee):</strong> Lowers <code>B</code> and recalculates <code>M</code> across your existing remaining term <code>n_old</code> at your existing rate <code>r_old</code>. No new credit check, no appraisal, and no title insurance—your loan contract stays intact.</li>
+          <li><strong>Rate-and-Term Refinance (~2%–6% closing costs):</strong> Replaces your mortgage with a brand-new loan. According to Freddie Mac, refinancing closing costs typically range from 3% to 6% of loan principal (while CFPB data shows median residential mortgage closing fees reaching roughly $6,000). Refinancing requires underwriting, an appraisal, and title work, but it is the only way to lower <code>r</code>.</li>
+        </ul>
+      </section>
+
+      <section id="worked-four-way-comparison">
+        <h2>2. Worked 4-Way Comparison ($350,000 Mortgage + $50,000 Cash)</h2>
+        <p>
+          To compare all paths fairly without muddying the math, let's model a realistic homeowner holding a higher-rate mortgage who receives a <strong>$50,000 lump sum</strong>.
+        </p>
+
+        <div class="case-card">
+          <div class="case-tag">Worked Case Study · 7.00% Current Rate vs. 6.00% Refinance Market</div>
+          <h3>Comparing Total Cost, Monthly Cash Flow, and Payoff Speed</h3>
+          <p>
+            <strong>Explicit Assumptions:</strong> Current remaining balance is <strong>$350,000</strong> at <strong>7.00% fixed</strong> with exactly <strong>25 years (300 months)</strong> remaining (current P&amp;I = <strong>$2,473.73/mo</strong>; remaining interest if untouched = <strong>$392,118</strong>). The borrower puts <strong>$50,000</strong> toward principal, lowering the working balance to <strong>$300,000</strong>. Upfront fees are paid separately in cash: <strong>$0</strong> for plain curtailment, <strong>$250</strong> for a recast, and <strong>$6,000</strong> for refinancing (2.0% of the $300,000 new loan). Taxes, homeowners insurance, escrow, and potential tax deductions are excluded to isolate pure loan math.
+          </p>
+
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Strategy ($300k Post-Lump Balance)</th>
+                  <th class="num">Rate / Term</th>
+                  <th class="num">Upfront Fee</th>
+                  <th class="num">Monthly P&amp;I</th>
+                  <th class="num">Mo. Cash Freed</th>
+                  <th class="num">Total Interest + Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Baseline (Keep $350k Loan As-Is)</td>
+                  <td class="num">7.00% · 25 yr</td>
+                  <td class="num">$0</td>
+                  <td class="num">$2,474</td>
+                  <td class="num">$0</td>
+                  <td class="num">$392,118</td>
+                </tr>
+                <tr>
+                  <td>1. Principal Curtailment Only</td>
+                  <td class="num">7.00% · 17.6 yr</td>
+                  <td class="num">$0</td>
+                  <td class="num">$2,474</td>
+                  <td class="num">$0</td>
+                  <td class="good">$222,726</td>
+                </tr>
+                <tr>
+                  <td>2. Mortgage Recast</td>
+                  <td class="num">7.00% · 25 yr</td>
+                  <td class="num">$250</td>
+                  <td class="num">$2,120</td>
+                  <td class="good">+$353/mo</td>
+                  <td class="num">$336,351</td>
+                </tr>
+                <tr>
+                  <td>3A. Refinance (Match Remaining Term)</td>
+                  <td class="num">6.00% · 25 yr</td>
+                  <td class="num">$6,000</td>
+                  <td class="num">$1,933</td>
+                  <td class="good">+$541/mo</td>
+                  <td class="good">$285,871</td>
+                </tr>
+                <tr>
+                  <td>3B. Refinance (Reset to 30 Years)</td>
+                  <td class="num">6.00% · 30 yr</td>
+                  <td class="num">$6,000</td>
+                  <td class="num">$1,799</td>
+                  <td class="good">+$675/mo</td>
+                  <td class="bad">$353,515</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <div class="sp-lbl">Curtailment Time Saved</div>
+              <div class="sp-val" style="color:var(--accent-2);">7.4 Years</div>
+            </div>
+            <div class="stat-pill">
+              <div class="sp-lbl">25-Yr Refi Edge vs. Recast</div>
+              <div class="sp-val" style="color:var(--accent);">+$50,480</div>
+            </div>
+            <div class="stat-pill">
+              <div class="sp-lbl">30-Yr Reset Penalty vs. Recast</div>
+              <div class="sp-val" style="color:var(--danger);">-$17,164</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>The 30-Year Term-Reset Trap (Row 3B):</strong> Look closely at Option 3B vs. Option 2. Refinancing into a brand-new 30-year mortgage at 6.00% looks appealing because the monthly payment drops to <strong>$1,799</strong> ($322/month below the recast). Yet stretching repayment back out by 5 extra years adds so much compounding interest—plus $6,000 in closing costs—that you end up paying <strong>$17,164 MORE</strong> over the life of the loan than if you had simply paid $250 to recast your 7.00% mortgage! If you refinance to a 30-year loan for safety, avoid the trap by voluntarily continuing to pay at least the 25-year schedule amount ($1,933/mo) whenever cash flow allows.
+        </div>
+
+        <p>
+          Also notice Option 1 vs. Option 2: if you do <em>not</em> need monthly payment relief, simply sending the $50,000 as an unscheduled principal curtailment shaves <strong>88.7 months (7.4 years)</strong> off your loan and saves <strong>$169,392</strong> in interest—more than triple the recast's $56,017 savings. You can model how extra lump sums or accelerated schedules compress loan terms in our <a href="/loan-payoff-calculator/">Loan &amp; Debt Payoff Calculator</a>.
+        </p>
+      </section>
+
+      <section id="rate-drop-breakeven">
+        <h2>3. Break-Even Sensitivity Table: How Much Rate Drop Beats a Recast?</h2>
+        <p>
+          Whether refinancing beats recasting depends entirely on two numbers: <strong>how large the interest-rate drop is</strong> and <strong>how long you will keep the loan before selling or refinancing again</strong>.
+        </p>
+        <p>
+          <strong>Explicit Assumptions:</strong> Apples-to-apples <strong>25-year remaining term</strong> on a <strong>$300,000</strong> balance (after your $50,000 lump sum), comparing a <strong>7.00% Recast</strong> ($2,120.34/mo, $250 fee) against refinancing at lower rates with <strong>$6,000</strong> in closing costs (an incremental upfront fee spread of <strong>$5,750</strong>).
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>New Refi Rate (25-Yr)</th>
+                <th class="num">Rate Drop</th>
+                <th class="num">New P&amp;I</th>
+                <th class="num">Savings vs. Recast</th>
+                <th class="num">Payment Break-Even</th>
+                <th class="num">Net 25-Yr Savings vs. Recast</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6.75%</td>
+                <td class="num">-0.25%</td>
+                <td class="num">$2,073</td>
+                <td class="num">$48 / mo</td>
+                <td class="bad">121 mos (10.1 yrs)</td>
+                <td class="num">+$8,531</td>
+              </tr>
+              <tr>
+                <td>6.50%</td>
+                <td class="num">-0.50%</td>
+                <td class="num">$2,026</td>
+                <td class="num">$95 / mo</td>
+                <td class="warn">61 mos (5.1 yrs)</td>
+                <td class="num">+$22,665</td>
+              </tr>
+              <tr>
+                <td>6.25%</td>
+                <td class="num">-0.75%</td>
+                <td class="num">$1,979</td>
+                <td class="num">$141 / mo</td>
+                <td class="warn">41 mos (3.4 yrs)</td>
+                <td class="good">+$36,649</td>
+              </tr>
+              <tr>
+                <td>6.00%</td>
+                <td class="num">-1.00%</td>
+                <td class="num">$1,933</td>
+                <td class="num">$187 / mo</td>
+                <td class="good">31 mos (2.6 yrs)</td>
+                <td class="good">+$50,480</td>
+              </tr>
+              <tr>
+                <td>5.50%</td>
+                <td class="num">-1.50%</td>
+                <td class="num">$1,842</td>
+                <td class="num">$278 / mo</td>
+                <td class="good">21 mos (1.7 yrs)</td>
+                <td class="good">+$77,672</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="calc-cta">
+          <div class="calc-cta-text">
+            <strong>Run Your Exact Balance, Rate Drop &amp; Closing Costs</strong>
+            <span>Compare mortgage recasting vs. refinancing side by side to find your exact monthly payment, break-even month, and lifetime interest difference.</span>
+          </div>
+          <!-- OPTIONAL: Replace href with your Share Scenario hash from /recast-vs-refinance/ (e.g. /recast-vs-refinance/#s=z...) -->
+          <a href="/recast-vs-refinance/" class="cta-btn">Open Recast vs. Refinance Calculator &rarr;</a>
+        </div>
+      </section>
+
+      <section id="payment-vs-economic-breakeven">
+        <h2>4. Payment Break-Even vs. True Economic Break-Even</h2>
+        <p>
+          Almost every online article calculates refinance break-even with one formula: <code>Extra Closing Costs &divide; Monthly Payment Reduction</code>. For our 7.00% &rarr; 6.00% scenario, that gives <code>$5,750 &divide; $187.44 = 30.7 months</code> (~31 months).
+        </p>
+        <p>
+          While that formula accurately tells you when your <em>checking account cash flow</em> recovers the $5,750 fee difference, it understates how fast refinancing builds your <strong>net worth</strong>. Look at Month 1 of both 25-year loans on the exact same $300,000 balance:
+        </p>
+
+        <div class="two-col">
+          <div class="mini-card mc-warn">
+            <h3>Month 1: 7.00% Recast ($2,120.34)</h3>
+            <p><strong>Interest charged:</strong> $1,750.00<br /><strong>Principal paid down:</strong> $370.34<br /><strong>Ending Month 1 balance:</strong> $299,629.66</p>
+          </div>
+          <div class="mini-card mc-good">
+            <h3>Month 1: 6.00% Refinance ($1,932.90)</h3>
+            <p><strong>Interest charged:</strong> $1,500.00<br /><strong>Principal paid down:</strong> $432.90<br /><strong>Ending Month 1 balance:</strong> $299,567.10</p>
+          </div>
+        </div>
+
+        <p>
+          Even though your payment dropped by <strong>$187.44</strong>, your principal balance simultaneously shrank by an extra <strong>$62.56</strong> in Month 1—delivering <strong>$250.00</strong> of total Month 1 economic value (<code>1.00% &times; $300,000 &divide; 12</code>). Across the first two years (as the loan amortizes toward ~$289,000), interest savings average ~$245/month, meaning your <strong>true economic break-even is roughly 24 months (2.0 years)</strong> rather than 31 months. If you sell the house in Month 26, your lower payoff balance at closing puts you slightly ahead even though monthly cash-flow break-even had not yet arrived.
+        </p>
+      </section>
+
+      <section id="eligibility-and-opportunity-cost">
+        <h2>5. Eligibility Rules &amp; The Opportunity-Cost Test (Pay Down vs. Invest)</h2>
+        <p>
+          Before calling your loan servicer, verify two practical constraints that frequently override pure break-even spreadsheets:
+        </p>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h3>Loan Eligibility &amp; Servicer Rules</h3>
+            <p>Fannie Mae's Servicing Guide authorizes servicers to process a re-amortization (recast) after a substantial principal curtailment on current conventional loans, typically requiring a <strong>$5,000–$10,000 minimum lump sum</strong> and a clean payment history. However, servicers are not legally required to offer recasting, and <strong>FHA, VA, and USDA loans are generally ineligible</strong>. Jumbo and portfolio loans depend strictly on lender policy.</p>
+          </div>
+          <div class="mini-card mc-good">
+            <h3>The Opportunity-Cost Hurdle Rate</h3>
+            <p>Deploying $50,000 into a <strong>7.00%</strong> mortgage earns a <strong>guaranteed 7.00% after-tax return</strong> if you take the standard deduction (or <code>7.00% &times; (1 − 0.24) = 5.32%</code> if you itemize at a 24% marginal tax rate under IRS Publication 936 rules). By contrast, recasting a <strong>3.50%</strong> mortgage only earns 3.50% guaranteed—often trailing long-term diversified index returns or even taxable Treasuries. Model the compounding trade-off in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Decision Rule Summary:</strong> Choose a <strong>Principal Curtailment</strong> if you want maximum lifetime interest savings and do not need lower monthly bills. Choose a <strong>Recast</strong> if you already have a low rate, plan to move within 2–3 years, or want immediate monthly payment relief for ~$250. Choose a <strong>Matched-Term Refinance</strong> when market rates sit at least 0.75%–1.00% below your current rate and you will keep the loan well past the ~2–3 year economic break-even mark.
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Can I recast my mortgage more than once?</summary>
+            <p>Many conventional loan servicers allow multiple recasts over the life of a mortgage, provided you meet their minimum lump-sum threshold (commonly $5,000 or $10,000) and pay the administrative fee each time. Others limit recasts to once per year or once per loan—always confirm your servicer's written policy before wiring funds.</p>
+          </details>
+          <details>
+            <summary>Does a mortgage recast remove Private Mortgage Insurance (PMI)?</summary>
+            <p>Indirectly, yes—if your lump-sum principal payment pushes your loan-to-value (LTV) ratio to 80% or below based on your original home value, you can submit a written PMI cancellation request at the same time (or shortly after) the curtailment is posted. Note that PMI removal is a separate servicer process from the re-amortization itself.</p>
+          </details>
+          <details>
+            <summary>What about a "no-closing-cost refinance"—does that make break-even instant?</summary>
+            <p>Rarely. As the CFPB explains, "no-closing-cost" refinances do not eliminate lender or title fees—they either roll the fees into a higher loan balance or charge a higher interest rate (using lender credits) to offset upfront costs. That higher rate shrinks your monthly savings every year you keep the loan, which can make a no-cost refi smart for a short 2-year stay but expensive over 15+ years.</p>
+          </details>
+          <details>
+            <summary>Should I recast before applying for a refinance if I want a lower balance?</summary>
+            <p>No—paying a $250 recast fee right before refinancing is wasted money. If you already plan to refinance, simply bring your $50,000 cash directly to the refinance closing ("cash-in refinance") to reduce the new loan balance, potentially qualify for a better LTV pricing tier, and avoid PMI in one transaction.</p>
+          </details>
+        </div>
+
+        <h3>Sources &amp; Primary Methodology</h3>
+        <ul>
+          <li>
+            <strong>Fannie Mae Servicing Guide (C-1.2-01).</strong>
+            <a href="https://servicing-guide.fanniemae.com/svc/c-1.2-01/processing-additional-principal-payments" target="_blank" rel="noopener noreferrer">"Processing Additional Principal Payments &amp; Re-Amortization."</a>
+            Fannie Mae Single-Family Servicing Guide (official guidelines for principal curtailments and Form 181 mortgage re-amortization).
+          </li>
+          <li>
+            <strong>Freddie Mac — My Home.</strong>
+            <a href="https://myhome.freddiemac.com/refinancing/costs-of-refinancing" target="_blank" rel="noopener noreferrer">"Understanding the Costs of Refinancing."</a>
+            Freddie Mac consumer reference (3%–6% typical closing-cost range and itemized settlement charges).
+          </li>
+          <li>
+            <strong>Consumer Financial Protection Bureau (CFPB) (May 2024).</strong>
+            <a href="https://files.consumerfinance.gov/f/documents/cfpb_rfi-closing-costs_2024-05.pdf" target="_blank" rel="noopener noreferrer">"Request for Information Regarding Fees Imposed in Residential Mortgage Transactions"</a>
+            (PDF; closing-cost trends and median ~$6,000 residential loan fees) and
+            <a href="https://www.consumerfinance.gov/ask-cfpb/what-fees-or-charges-are-paid-when-closing-on-a-mortgage-and-who-pays-them-en-1845/" target="_blank" rel="noopener noreferrer">"What fees or charges are paid when closing on a mortgage?"</a>
+          </li>
+          <li>
+            <strong>Board of Governors of the Federal Reserve System.</strong>
+            <a href="https://www.federalreserve.gov/pubs/refinancings/" target="_blank" rel="noopener noreferrer">"A Consumer's Guide to Mortgage Refinancings."</a>
+            Federal Reserve Board (term adjustments, break-even considerations, and prepayment vs. refinance comparisons).
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/forms-pubs/about-publication-936" target="_blank" rel="noopener noreferrer">"Publication 936: Home Mortgage Interest Deduction."</a>
+            IRS.gov (rules governing itemized mortgage interest deductibility and points amortization).
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="related-box">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/recast-vs-refinance/">
+          <strong>Mortgage Recast vs. Refinance &rarr;</strong>
+          <span>Model your exact lump sum, recast fee, closing costs, and break-even timeline.</span>
+        </a>
+        <a class="related-card" href="/loan-payoff-calculator/">
+          <strong>Loan &amp; Debt Payoff Calculator &rarr;</strong>
+          <span>Test how extra principal curtailments shorten your loan without re-amortizing.</span>
+        </a>
+        <a class="related-card" href="/biweekly-mortgage/">
+          <strong>Biweekly Mortgage Simulator &rarr;</strong>
+          <span>See how making one extra payment per year trims years of mortgage interest.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> All amortization examples and break-even calculations in this guide are mathematical illustrations for educational purposes only and do not constitute personalized mortgage, legal, or tax advice. Always verify current Loan Estimates, servicer recast policies, and tax treatment with qualified professionals.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
