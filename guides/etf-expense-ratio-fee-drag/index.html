@@ -293,7 +293,7 @@ Wealth Retained (%): Retained = [(1 + r_gross − f) ÷ (1 + r_gross)]^t</pre>
           Most people do not invest a single lump sum and walk away—they build wealth through recurring monthly contributions. Ongoing deposits lower the <em>percentage</em> of ending wealth lost (because later contributions compound for fewer years), but they massively increase the <em>dollar cost</em> of high fees.
         </p>
         <p>
-          <strong>Explicit Assumptions:</strong> Starting balance of <strong>$50,000</strong>, monthly contributions of <strong>$1,000</strong> at month-end for <strong>30 years</strong> (360 months; <strong>$410,000</strong> total out-of-pocket cash contributed), <strong>8.00% gross nominal annual return</strong> compounded monthly (<code>r_net &divide; 12</code>), before taxes.
+          <strong>Explicit Assumptions:</strong> Starting balance of <strong>$50,000</strong>, monthly contributions of <strong>$1,000</strong> at month-end for <strong>30 years</strong> (360 months; <strong>$410,000</strong> total out-of-pocket cash contributed), and an <strong>8.00% gross effective annual return</strong> converted to its equivalent monthly compounding rate (<code>(1 + r_net)^(1/12) − 1</code>) to match our ETF Fee Drag Calculator, before taxes.
         </p>
 
         <div class="table-wrap">
@@ -311,28 +311,27 @@ Wealth Retained (%): Retained = [(1 + r_gross − f) ÷ (1 + r_gross)]^t</pre>
               <tr>
                 <td>0.03% Broad Index ETF</td>
                 <td class="num">$410,000</td>
-                <td class="good">$2,023,234</td>
+                <td class="good">$1,899,599</td>
                 <td class="num">$0</td>
                 <td class="num">&mdash;</td>
               </tr>
               <tr>
                 <td>0.50% Thematic / Active ETF</td>
                 <td class="num">$410,000</td>
-                <td class="warn">$1,818,522</td>
-                <td class="warn">-$204,712</td>
-                <td class="warn">17.1 yrs of deposits</td>
+                <td class="warn">$1,720,636</td>
+                <td class="warn">-$178,963</td>
+                <td class="warn">14.9 yrs of deposits</td>
               </tr>
               <tr>
                 <td>1.00% Active / AUM Layer</td>
                 <td class="num">$410,000</td>
-                <td class="bad">$1,625,796</td>
-                <td class="bad">-$397,438</td>
-                <td class="bad">33.1 yrs of deposits</td>
+                <td class="bad">$1,550,065</td>
+                <td class="bad">-$349,534</td>
+                <td class="bad">29.1 yrs of deposits</td>
               </tr>
             </tbody>
           </table>
         </div>
-
         <div class="callout callout-warn">
           <strong>The Paycheck Perspective:</strong> Choosing a 1.00% fee structure instead of a 0.03% index ETF costs this investor <strong>$397,438</strong> over 30 years—virtually identical to the entire <strong>$410,000</strong> they saved out of their own paychecks over three decades. Even a 0.50% fee erases <strong>$204,712</strong>, which at a 4% withdrawal rate equals <strong>$8,188/year</strong> in permanently lost retirement income (see our <a href="/guides/dynamic-swr-guardrails-vs-4-percent-rule/">Dynamic SWR &amp; 4% Rule Guide</a>).
         </div>
