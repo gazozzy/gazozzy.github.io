@@ -316,6 +316,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
 </head>
 <body>
@@ -464,6 +478,14 @@
         <p><strong>Exact Monthly Sinking Fund Annuity Formula Used Above:</strong></p>
         <code>PMT = [ Target − Saved × (1 + r_m)^n ] × [ r_m ÷ ((1 + r_m)^n − 1) ]</code>
         <p>Your current saved balance compounds forward first at effective monthly rate <em>r_m = (1 + APY)^(1/12) − 1</em>; the remaining gap is then spread evenly across <em>n</em> monthly deposits.</p>
+      </div>
+    
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>Emergency Fund vs. Sinking Funds: Avoiding Cash Drag</strong>
+          Learn how separating predictable sinking funds from your core survival buffer keeps your cash lean and productive.
+        </div>
+        <a class="guide-callout-link" href="/guides/emergency-fund-sizing-cash-drag-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 

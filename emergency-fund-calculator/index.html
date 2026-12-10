@@ -316,6 +316,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
 </head>
 <body>
@@ -478,6 +492,14 @@
         <p><strong>Core Financial Runway Formula:</strong></p>
         <code>Current Runway (Months) = Liquid Emergency Savings ÷ Bare-Bones Monthly Essential Burn</code>
         <p>In the default scenario above, $6,000 in savings divided by $2,900/month of essential bills yields <strong>2.1 months</strong> of runway—and saving $600/month at 4.0% APY closes the remaining $11,400 gap to 6 months in <strong>1 year and 6 months</strong>.</p>
+      </div>
+    
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>Emergency Fund Sizing &amp; Cash Drag Math</strong>
+          Compare bare-bones survival runways, after-tax HYSA vs. Treasury Bill yields, and the 30-year opportunity cost of excess cash.
+        </div>
+        <a class="guide-callout-link" href="/guides/emergency-fund-sizing-cash-drag-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 

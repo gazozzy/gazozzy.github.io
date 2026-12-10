@@ -299,6 +299,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
 </head>
 <body>
@@ -464,6 +478,14 @@
         <p><strong>Exact True Hourly Wage Formula:</strong></p>
         <code>True Hourly Wage = [ Gross Salary × (1 − Tax Rate) − Annual Work Costs ] ÷ (Paid + Commute + Unpaid Prep Hours)</code>
         <p>Those 500 unpaid hours per year (250 hours commuting + 250 hours prep/overtime) equal <strong>12.5 extra full-time workweeks</strong>—nearly three extra months of unpaid labor every single year.</p>
+      </div>
+    
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>W-2 Salary to 1099 Freelance Rate: Full Compensation Math</strong>
+          Compare your true W-2 hourly pay against the exact freelance billing rate required to match benefits and self-employment taxes.
+        </div>
+        <a class="guide-callout-link" href="/guides/w2-salary-to-1099-freelance-rate-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 
