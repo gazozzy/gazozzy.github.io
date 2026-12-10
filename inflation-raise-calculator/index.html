@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Inflation-Adjusted Raise Calculator — Real Pay Increase vs. Pay Cut</title>
   <meta name="description" content="Check whether your salary raise actually beat inflation or resulted in a real pay cut. Calculate your break-even salary, real raise percentage, and 10-year purchasing power trend." />
   <link rel="canonical" href="https://usefinmath.com/inflation-raise-calculator/" />
@@ -592,9 +593,12 @@
     function calculate() {
       const sym = els.currency.value;
       const oldSal = Math.max(1, parseFloat(els.oldSalary.value) || 0);
-      const raiseDec = (parseFloat(els.raisePct.value) || 0) / 100;
-      const infDec = (parseFloat(els.infPct.value) || 0) / 100;
-      const yrs = Math.max(1, Math.min(15, parseInt(els.years.value, 10) || 1));
+      const rawRaise = parseFloat(els.raisePct.value);
+      const raiseDec = Math.max(-1, Math.min(5, (Number.isFinite(rawRaise) ? rawRaise : 0) / 100));
+      const rawInf = parseFloat(els.infPct.value);
+      const infDec = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
+      const rawYrs = parseInt(els.years.value, 10);
+      const yrs = Number.isFinite(rawYrs) ? Math.max(1, Math.min(15, rawYrs)) : 1;
       const margTax = Math.max(0, Math.min(85, parseFloat(els.margTax.value) || 0)) / 100;
 
       const newSal = oldSal * (1 + raiseDec);
@@ -628,7 +632,8 @@
         els.heroReal.style.color = "var(--danger)";
         els.heroSub.textContent = `Purchasing power lost: ${fmt(realDollarDiff, sym)}/yr (Short of break-even by ${fmt(Math.abs(gapVsBe), sym)})`;
         els.infoBox.className = "info-box loss";
-        els.infoBox.innerHTML = `<strong>Hidden Inflation Pay Cut:</strong> Cumulative inflation over ${yrs} year${yrs > 1 ? "s" : ""} was <strong>${cumInfPct.toFixed(1)}%</strong>. You need a salary of <strong>${fmt(breakEvenSal, sym)}</strong> (+${cumInfPct.toFixed(1)}%) just to maintain your previous standard of living. After ${(margTax * 100).toFixed(0)}% marginal tax, your current raise adds only <strong>${fmtSigned(netRaiseCash / 12, sym)}/mo</strong> net.`;
+        const infSign = cumInfPct >= 0 ? "+" : "";
+        els.infoBox.innerHTML = `<strong>Hidden Inflation Pay Cut:</strong> Cumulative inflation over ${yrs} year${yrs > 1 ? "s" : ""} was <strong>${cumInfPct.toFixed(1)}%</strong>. You need a salary of <strong>${fmt(breakEvenSal, sym)}</strong> (${infSign}${cumInfPct.toFixed(1)}%) just to maintain your previous standard of living. After ${(margTax * 100).toFixed(0)}% marginal tax, your current raise adds only <strong>${fmtSigned(netRaiseCash / 12, sym)}/mo</strong> net.`;
       } else {
         els.heroLabel.textContent = "Exact Inflation Break-Even";
         els.heroReal.textContent = "0.00%";
@@ -638,10 +643,10 @@
         els.infoBox.innerHTML = `<strong>Flat Real Income:</strong> Your purchasing power stayed unchanged over ${yrs} year${yrs > 1 ? "s" : ""}.`;
       }
 
-      const annRaise = Math.pow(Math.max(0.01, 1 + raiseDec), 1 / yrs) - 1;
+      const annRaise = (1 + raiseDec) > 0 ? Math.pow(1 + raiseDec, 1 / yrs) - 1 : -1;
       let rowsHtml = "";
       for (let y = 1; y <= 10; y++) {
-        const nomY = oldSal * Math.pow(1 + annRaise, y);
+        const nomY = annRaise === -1 ? 0 : oldSal * Math.pow(1 + annRaise, y);
         const beY = oldSal * Math.pow(1 + infDec, y);
         const realY = nomY / Math.pow(1 + infDec, y);
         const driftPct = ((realY / oldSal) - 1) * 100;

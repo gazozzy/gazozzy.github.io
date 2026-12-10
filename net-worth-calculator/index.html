@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Net Worth &amp; Asset Allocation Calculator — Balance Sheet Snapshot</title>
   <meta name="description" content="Calculate your exact net worth, liquid assets, home equity, debt-to-asset ratio, and personal asset allocation breakdown directly in your browser with full privacy." />
   <link rel="canonical" href="https://usefinmath.com/net-worth-calculator/" />
@@ -628,11 +629,12 @@
       const liquidAssets = cash + inv;
       const homeEquity = re - mort;
       const nonMortDebt = loans + cc + othD;
-      const dtaRatio = totalAssets > 0 ? (totalDebt / totalAssets) * 100 : (totalDebt > 0 ? 100 : 0);
+      const dtaRatio = totalAssets > 0 ? (totalDebt / totalAssets) * 100 : (totalDebt > 0 ? Infinity : 0);
+      const dtaLabel = isFinite(dtaRatio) ? `${dtaRatio.toFixed(1)}%` : "∞ (No Assets)";
 
       els.heroNw.textContent = fmt(netWorth, sym);
       els.heroNw.style.color = netWorth >= 0 ? "var(--accent-2)" : "var(--danger)";
-      els.heroSub.textContent = `Debt-to-Asset Ratio: ${dtaRatio.toFixed(1)}% · Net Home Equity: ${fmt(homeEquity, sym)}`;
+      els.heroSub.textContent = `Debt-to-Asset Ratio: ${dtaLabel} · Net Home Equity: ${fmt(homeEquity, sym)}`;
 
       els.statAssets.textContent = fmt(totalAssets, sym);
       els.statDebt.textContent = fmt(totalDebt, sym);

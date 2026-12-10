@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Dividend Yield on Cost (YoC) Calculator — Growth &amp; Payback Simulator</title>
   <meta name="description" content="Calculate your current and future Dividend Yield on Cost (YoC), compare it against current market yield, and project cumulative dividend payback over time." />
   <link rel="canonical" href="https://usefinmath.com/yield-on-cost/" />
@@ -593,8 +594,11 @@
       const costP = Math.max(0.0001, parseFloat(els.costBasis.value) || 0.01);
       const currP = Math.max(0.0001, parseFloat(els.currPrice.value) || 0.01);
       const currD = Math.max(0, parseFloat(els.currDiv.value) || 0);
-      const g = (parseFloat(els.divGrowth.value) || 0) / 100;
-      const years = Math.max(1, Math.min(40, parseInt(els.years.value, 10) || 15));
+      const rawG = parseFloat(els.divGrowth.value);
+      const g = Math.max(-1, Math.min(1, (Number.isFinite(rawG) ? rawG : 0) / 100));
+      const rawYrs = parseInt(els.years.value, 10);
+      const yearsClamped = !Number.isFinite(rawYrs) || rawYrs < 1;
+      const years = yearsClamped ? 1 : Math.min(40, rawYrs);
 
       const totalCost = shares * costP;
       const currVal = shares * currP;
@@ -607,7 +611,8 @@
       const futureYoc = yocNow * Math.pow(1 + g, years);
 
       els.heroYoc.textContent = yocNow.toFixed(2) + "%";
-      els.heroSub.textContent = `Current Market Yield: ${mktYield.toFixed(2)}% · Year ${years} Projected YoC: ${futureYoc.toFixed(2)}%`;
+      const minYrsNote = yearsClamped ? " · Minimum projection period is 1 year (calculated for 1 year)" : "";
+      els.heroSub.textContent = `Current Market Yield: ${mktYield.toFixed(2)}% · Year ${years} Projected YoC: ${futureYoc.toFixed(2)}%${minYrsNote}`;
 
       els.statCost.textContent = fmt(totalCost, sym);
       els.statInc.textContent = fmt(currInc, sym) + " / yr";

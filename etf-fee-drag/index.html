@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>ETF &amp; Mutual Fund Expense Ratio Fee Drag Calculator — FinMath Tools</title>
   <meta name="description" content="Calculate how much ETF and mutual fund expense ratios cost you over 10–40 years. Compare a low-cost index fund against a higher-fee fund, including lost compounding." />
   <link rel="canonical" href="https://usefinmath.com/etf-fee-drag/" />
@@ -589,14 +590,17 @@
       const sym = els.currency.value;
       const P = Math.max(0, parseFloat(els.initial.value) || 0);
       const PMT = Math.max(0, parseFloat(els.monthly.value) || 0);
-      const years = Math.max(1, Math.min(50, parseInt(els.years.value, 10) || 30));
-      const rGross = (parseFloat(els.grossRet.value) || 0) / 100;
-      const fA = Math.max(0, parseFloat(els.feeA.value) || 0) / 100;
-      const fB = Math.max(0, parseFloat(els.feeB.value) || 0) / 100;
+      const rawYears = parseInt(els.years.value, 10);
+      const yearsClamped = !Number.isFinite(rawYears) || rawYears < 1;
+      const years = yearsClamped ? 1 : Math.min(50, rawYears);
+      const rawRet = parseFloat(els.grossRet.value);
+      const rGross = Math.max(-0.99, Math.min(1, (Number.isFinite(rawRet) ? rawRet : 0) / 100));
+      const fA = Math.max(0, Math.min(20, parseFloat(els.feeA.value) || 0)) / 100;
+      const fB = Math.max(0, Math.min(20, parseFloat(els.feeB.value) || 0)) / 100;
 
-      const rGrossM = Math.pow(1 + rGross, 1 / 12) - 1;
-      const rAM = Math.pow(1 + (rGross - fA), 1 / 12) - 1;
-      const rBM = Math.pow(1 + (rGross - fB), 1 / 12) - 1;
+      const rGrossM = Math.pow(Math.max(0.01, 1 + rGross), 1 / 12) - 1;
+      const rAM = Math.pow(Math.max(0.01, 1 + (rGross - fA)), 1 / 12) - 1;
+      const rBM = Math.pow(Math.max(0.01, 1 + (rGross - fB)), 1 / 12) - 1;
 
       let bal0 = P;
       let balA = P;
@@ -632,21 +636,30 @@
       els.statB.textContent = fmt(balB, sym);
       els.statTotalDrag.textContent = fmt(totalDragB, sym);
 
+      const yrsLabel = years === 1 ? "1 year" : `${years} years`;
+      const minYrsNote = yearsClamped ? " (Minimum projection period is 1 year; calculated for 1 year.)" : "";
       if (Math.abs(diffAB) < 1) {
+        els.heroLabel.textContent = `Fee Difference Over ${yrsLabel} (Fund B vs. A)`;
         els.heroDrag.textContent = fmt(0, sym);
         els.heroDrag.style.color = "var(--accent)";
-        els.heroSub.textContent = "Both funds have identical expense ratios.";
+        els.heroSub.textContent = `Both funds have identical expense ratios over ${yrsLabel}.${minYrsNote}`;
       } else if (diffAB > 0) {
+        els.heroLabel.textContent = `Total Wealth Lost to Higher Fee Over ${yrsLabel} (Fund B vs. A)`;
         els.heroDrag.textContent = fmt(diffAB, sym);
         els.heroDrag.style.color = "var(--danger)";
-        els.heroSub.textContent = `Fund B (${(fB * 100).toFixed(2)}%) reduces your final portfolio by ${pctLostVsA.toFixed(1)}% vs. Fund A (${(fA * 100).toFixed(2)}%).`;
+        els.heroSub.textContent = `Fund B (${(fB * 100).toFixed(2)}%) reduces your final portfolio by ${pctLostVsA.toFixed(1)}% vs. Fund A (${(fA * 100).toFixed(2)}%).${minYrsNote}`;
       } else {
+        els.heroLabel.textContent = `Total Wealth Saved by Lower Fee Over ${yrsLabel} (Fund B vs. A)`;
         els.heroDrag.textContent = fmt(Math.abs(diffAB), sym);
         els.heroDrag.style.color = "var(--accent-2)";
-        els.heroSub.textContent = `Fund B is cheaper and finishes ${pctLostVsA.toFixed(1)}% ahead of Fund A.`;
+        els.heroSub.textContent = `Fund B (${(fB * 100).toFixed(2)}%) is cheaper and finishes ${pctLostVsA.toFixed(1)}% ahead of Fund A (${(fA * 100).toFixed(2)}%).${minYrsNote}`;
       }
 
-      els.compareBox.innerHTML = `<strong>Inside Fund B's Total Cost (${fmt(totalDragB, sym)} vs. 0% fee):</strong> You pay roughly <strong>${fmt(directFeesB, sym)}</strong> in direct management fees, and forfeit an additional <strong>${fmt(lostCompoundingB, sym)}</strong> in lost compound growth over ${years} years.`;
+      if (rGross < 0 && directFeesB > totalDragB) {
+        els.compareBox.innerHTML = `<strong>Inside Fund B's Fee Impact (${fmt(totalDragB, sym)} vs. 0% fee):</strong> You pay roughly <strong>${fmt(directFeesB, sym)}</strong> in direct management fees over ${yrsLabel}; because gross returns are negative, fees deducted early avoid subsequent market losses, lowering net ending wealth drag to <strong>${fmt(totalDragB, sym)}</strong>.`;
+      } else {
+        els.compareBox.innerHTML = `<strong>Inside Fund B's Total Cost (${fmt(totalDragB, sym)} vs. 0% fee):</strong> You pay roughly <strong>${fmt(directFeesB, sym)}</strong> in direct management fees, and forfeit an additional <strong>${fmt(lostCompoundingB, sym)}</strong> in lost compound growth over ${yrsLabel}.`;
+      }
 
       els.tbody.innerHTML = rowsHtml;
     }

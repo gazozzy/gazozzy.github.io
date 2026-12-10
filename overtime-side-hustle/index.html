@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Overtime &amp; Side-Hustle After-Tax Calculator — True Net Extra Pay</title>
   <meta name="description" content="Calculate how much you actually keep from overtime shifts or a side hustle after marginal income tax, payroll/self-employment taxes, and work expenses." />
   <link rel="canonical" href="https://usefinmath.com/overtime-side-hustle/" />
@@ -427,11 +428,11 @@
           <h3>Higher Immediate Take-Home</h3>
           <ul class="vs-list">
             <li><span>Combined Tax Bite (27% + 7.65%)</span><strong style="color:var(--warn);">34.65%</strong></li>
-            <li><span>Annual Taxes &amp; Costs</span><strong>-$5,631</strong></li>
-            <li><span>Annual Net Extra Cash</span><strong style="color:var(--accent-2);">$9,489 / yr</strong></li>
-            <li><span>True Net Hourly Pay</span><strong style="color:var(--accent-2);">$32.95 / hr</strong></li>
+            <li><span>Annual Taxes &amp; Costs</span><strong>-$5,839</strong></li>
+            <li><span>Annual Net Extra Cash</span><strong style="color:var(--accent-2);">$9,281 / yr</strong></li>
+            <li><span>True Net Hourly Pay</span><strong style="color:var(--accent-2);">$32.23 / hr</strong></li>
           </ul>
-          <p class="vs-note">Zero marketing or invoicing time and half the payroll tax—hard to beat for fast, guaranteed cash.</p>
+          <p class="vs-note">Zero marketing or invoicing time and half the payroll tax—hard to beat for fast, guaranteed cash (note: W-2 job expenses are paid after-tax federally).</p>
         </div>
 
         <div class="vs-card gig">
@@ -448,14 +449,15 @@
       </div>
 
       <div class="formula-bar">
-        <p><strong>Exact Net Extra Hourly Pay Formula:</strong></p>
-        <code>Net Hourly Pay = [ Gross Extra Pay − Expenses − (Taxable Profit × (Marginal Tax + Payroll Tax)) ] ÷ Extra Hours</code>
-        <p>Always compare your resulting <em>Net Hourly Pay</em> against the personal value of your evenings and weekends before saying yes to extra shifts.</p>
+        <p><strong>Exact Net Extra Hourly Pay Formulas:</strong></p>
+        <code>W-2 Overtime (1.5x / 2.0x): Net Hourly = [ Gross − (Gross × (Marginal + Payroll Tax)) − Expenses ] ÷ Extra Hours</code>
+        <code>1099 Side Hustle (1.0x):    Net Hourly = [ Gross − Expenses − ((Gross − Expenses) × (Marginal + SE Tax)) ] ÷ Extra Hours</code>
+        <p>Under federal U.S. rules, unreimbursed W-2 employee work expenses are generally non-deductible, whereas ordinary 1099 business expenses reduce taxable profit before tax. Note that tax rules—including state-level W-2 exceptions, the 1099 half-SE-tax adjustment, and year-specific overtime provisions—vary by state and tax year.</p>
       </div>
     </section>
 
     <section class="card content-section">
-      <h2>The "100% Savings Rate" Superpower: Turning 6 Extra Hours Into $450k</h2>
+      <h2>The "100% Savings Rate" Superpower: Turning 6 Extra Hours Into $440k</h2>
       <p>
         Even though marginal taxes take a noticeable bite, overtime and side-hustle cash have one massive mathematical advantage: <strong>your base salary already covers your rent, utilities, and groceries</strong>. That means 100% of your net extra pay can flow straight into investments. Look at what investing the default 1.5× overtime net pay at <strong>8% annual return</strong> builds over 10 and 20 years:
       </p>
@@ -473,27 +475,27 @@
           <tbody>
             <tr>
               <td>2 hrs / wk (Light)</td>
-              <td class="num">$2,902 / yr</td>
-              <td class="num">$43,553</td>
-              <td class="grow">$137,581</td>
+              <td class="num">$2,694 / yr</td>
+              <td class="num">$40,432</td>
+              <td class="grow">$127,723</td>
             </tr>
             <tr>
               <td>5 hrs / wk (Steady)</td>
-              <td class="num">$7,842 / yr</td>
-              <td class="num">$117,711</td>
-              <td class="grow">$371,842</td>
+              <td class="num">$7,634 / yr</td>
+              <td class="num">$114,591</td>
+              <td class="grow">$361,983</td>
             </tr>
             <tr>
               <td>6 hrs / wk (Default ★)</td>
-              <td class="num">$9,489 / yr</td>
-              <td class="num">$142,431</td>
-              <td class="grow">$449,927</td>
+              <td class="num">$9,281 / yr</td>
+              <td class="num">$139,310</td>
+              <td class="grow">$440,070</td>
             </tr>
             <tr>
               <td>10 hrs / wk (Aggressive)</td>
-              <td class="num">$16,076 / yr</td>
-              <td class="num">$241,308</td>
-              <td class="grow">$762,275</td>
+              <td class="num">$15,868 / yr</td>
+              <td class="num">$238,187</td>
+              <td class="grow">$752,416</td>
             </tr>
           </tbody>
         </table>
@@ -617,12 +619,12 @@
       return pmt * ((Math.pow(1 + rM, n) - 1) / rM);
     }
 
-    function calcScenario(hrsWk, grossHr, weeks, annExp, totalTaxRate) {
+    function calcScenario(hrsWk, grossHr, weeks, annExp, totalTaxRate, deductExpenses) {
       const annHrs = hrsWk * weeks;
       const grossAnn = annHrs * grossHr;
-      const taxableProfit = Math.max(0, grossAnn - annExp);
-      const taxes = taxableProfit * totalTaxRate;
-      const netAnn = grossAnn - annExp - taxes;
+      const taxableIncome = deductExpenses ? Math.max(0, grossAnn - annExp) : grossAnn;
+      const taxes = taxableIncome * totalTaxRate;
+      const netAnn = grossAnn - taxes - annExp;
       const netHr = annHrs > 0 ? netAnn / annHrs : 0;
       const inv10 = fvMonthly(Math.max(0, netAnn) / 12, 0.08, 10);
       return { annHrs, grossAnn, totalDrain: annExp + taxes, taxes, netAnn, netHr, inv10 };
@@ -632,8 +634,11 @@
       const sym = els.currency.value;
       const base = Math.max(0, parseFloat(els.baseRate.value) || 0);
       const mult = parseFloat(els.mult.value) || 1.5;
-      const hrsWk = Math.max(0.5, parseFloat(els.extraHrs.value) || 6);
-      const weeks = Math.max(1, Math.min(52, parseFloat(els.weeksYr.value) || 48));
+      const is1099 = Math.abs(mult - 1.0) < 0.01;
+      const rawHrs = parseFloat(els.extraHrs.value);
+      const hrsWk = Number.isFinite(rawHrs) ? Math.max(0.5, Math.min(80, rawHrs)) : 6;
+      const rawWeeks = parseFloat(els.weeksYr.value);
+      const weeks = Number.isFinite(rawWeeks) ? Math.max(1, Math.min(52, rawWeeks)) : 48;
       const annExp = Math.max(0, parseFloat(els.expenses.value) || 0) * 12;
       const marg = Math.max(0, Math.min(80, parseFloat(els.margTax.value) || 0)) / 100;
       const pay = Math.max(0, Math.min(40, parseFloat(els.payrollTax.value) || 0)) / 100;
@@ -641,7 +646,7 @@
       const totalTaxRate = Math.min(0.95, marg + pay);
       const grossHr = base * mult;
 
-      const cur = calcScenario(hrsWk, grossHr, weeks, annExp, totalTaxRate);
+      const cur = calcScenario(hrsWk, grossHr, weeks, annExp, totalTaxRate, is1099);
       const keepPct = cur.grossAnn > 0 ? (cur.netAnn / cur.grossAnn) * 100 : 0;
 
       els.heroNetHr.textContent = fmt(cur.netHr, sym, 2) + " / hr";
@@ -652,7 +657,13 @@
       els.statBite.textContent = (totalTaxRate * 100).toFixed(1) + "%";
       els.statInv.textContent = fmt(cur.inv10, sym, 0);
 
-      els.infoBox.innerHTML = `<strong>Keep vs. Tax Split:</strong> Out of <strong>${fmt(cur.grossAnn, sym, 0)}</strong> gross extra pay (${cur.annHrs.toFixed(0)} hrs/yr), taxes and expenses take <strong>${fmt(cur.totalDrain, sym, 0)}</strong>—leaving you <strong>${keepPct.toFixed(1)}%</strong> (${fmt(cur.netAnn, sym, 0)}). Investing that net cash at 8%/yr grows to <strong>${fmt(cur.inv10, sym, 0)}</strong> in 10 years.`;
+      const expModeNote = is1099
+        ? "1099 mode: expenses deducted pre-tax"
+        : "W-2 mode: expenses paid after-tax";
+      const otScopeNote = is1099
+        ? "Tax rules (including the 1099 half-SE-tax adjustment and state rules) vary by year and state."
+        : "Scope note: The temporary federal Qualified Overtime Deduction (2025–2028) is not included—it does not cover all overtime pay (only eligible FLSA overtime premium up to $12,500 single / $25,000 joint, subject to eligibility and income phaseouts). Tax rules also vary by year and state.";
+      els.infoBox.innerHTML = `<strong>Keep vs. Tax Split (${expModeNote}):</strong> Out of <strong>${fmt(cur.grossAnn, sym, 0)}</strong> gross extra pay (${cur.annHrs.toFixed(0)} hrs/yr), taxes and expenses take <strong>${fmt(cur.totalDrain, sym, 0)}</strong>—leaving you <strong>${keepPct.toFixed(1)}%</strong> (${fmt(cur.netAnn, sym, 0)}). Investing that net cash at 8%/yr grows to <strong>${fmt(cur.inv10, sym, 0)}</strong> in 10 years.<br><span style="opacity:0.85; font-size:0.82rem; display:inline-block; margin-top:4px;">${otScopeNote}</span>`;
 
       const tiers = [2, 5, 8, 10, 15];
       if (!tiers.includes(hrsWk)) {
@@ -661,7 +672,7 @@
       }
 
       els.tbody.innerHTML = tiers.map(h => {
-        const s = calcScenario(h, grossHr, weeks, annExp, totalTaxRate);
+        const s = calcScenario(h, grossHr, weeks, annExp, totalTaxRate, is1099);
         const active = Math.abs(h - hrsWk) < 0.01 ? ' style="background:rgba(56,189,248,0.08); font-weight:700;"' : "";
         return `<tr${active}>
           <td>${h} hrs/wk${active ? " ★" : ""}</td>

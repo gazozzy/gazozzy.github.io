@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Variable Safe Withdrawal Rate (Dynamic SWR) Calculator — Guardrails Simulator</title>
   <meta name="description" content="Compare a fixed inflation-adjusted withdrawal rate against a dynamic guardrails (Guyton-Klinger) strategy across bear markets and volatile cycles." />
   <link rel="canonical" href="https://usefinmath.com/dynamic-swr/" />
@@ -669,8 +670,10 @@
       const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
       const initSwr = Math.max(0.5, Math.min(15, parseFloat(els.initSwr.value) || 5)) / 100;
       const Y = Math.max(5, Math.min(50, parseInt(els.years.value, 10) || 30));
-      const inf = (parseFloat(els.inflation.value) || 0) / 100;
-      const norm = (parseFloat(els.normalRet.value) || 0) / 100;
+      const rawInf = parseFloat(els.inflation.value);
+      const inf = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
+      const rawNorm = parseFloat(els.normalRet.value);
+      const norm = Math.max(-1, Math.min(2, (Number.isFinite(rawNorm) ? rawNorm : 0) / 100));
       const band = Math.max(5, Math.min(50, parseFloat(els.band.value) || 20)) / 100;
       const adj = Math.max(1, Math.min(40, parseFloat(els.adj.value) || 10)) / 100;
       const returns = getReturns(els.scenario.value, Y, norm);
@@ -729,13 +732,13 @@
         if (balDyn > 0) {
           actualDynW = Math.min(balDyn, wDyn);
           totalDynSpent += actualDynW;
-          if (actualDynW < minDynW) minDynW = actualDynW;
           balDyn = (balDyn - actualDynW) * (1 + r);
           if (balDyn <= 0.01) {
             balDyn = 0;
             if (dynDepleted === -1) dynDepleted = y;
           }
         }
+        if (actualDynW < minDynW) minDynW = actualDynW;
 
         rowsHtml += `<tr>
           <td>${y}</td>
@@ -751,7 +754,10 @@
       els.statMin.textContent = fmt(minDynW, sym);
       els.statSpent.textContent = fmt(totalDynSpent, sym);
 
-      if (dynDepleted !== -1) {
+      if (P <= 0) {
+        els.heroDyn.style.color = "var(--danger)";
+        els.heroDyn.textContent = `No Portfolio (${fmt(0, sym)})`;
+      } else if (dynDepleted !== -1) {
         els.heroDyn.style.color = "var(--danger)";
         els.heroDyn.textContent = `Depleted Yr ${dynDepleted}`;
       } else {

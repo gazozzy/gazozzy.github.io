@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Debt Snowball vs. Debt Avalanche Calculator — Payoff Comparator</title>
   <meta name="description" content="Compare Debt Snowball (smallest balance first) against Debt Avalanche (highest APR first). Calculate total interest saved, payoff dates, and exact debt-free order." />
   <link rel="canonical" href="https://usefinmath.com/debt-snowball-vs-avalanche/" />
@@ -711,6 +712,11 @@
       if (activeInput.length === 0) {
         heroSaved.textContent = fmt(0, sym);
         heroSub.textContent = "Enter at least one debt balance above 0.";
+        avalTime.textContent = "0m";
+        avalMeta.innerHTML = `Total Interest: <strong>${fmt(0, sym)}</strong><br>First Paid: N/A`;
+        snowTime.textContent = "0m";
+        snowMeta.innerHTML = `Total Interest: <strong>${fmt(0, sym)}</strong><br>First Paid: N/A`;
+        compareBox.innerHTML = "Add at least one active debt above to compare Debt Avalanche vs. Debt Snowball.";
         tbody.innerHTML = "";
         return;
       }
@@ -736,20 +742,26 @@
       const intSaved = Math.max(0, snow.totalInterest - aval.totalInterest);
       const monthsSaved = Math.max(0, snow.months - aval.months);
 
-      heroSaved.textContent = intSaved < 1 ? "Tie ($0)" : fmt(intSaved, sym);
+      heroSaved.textContent = intSaved < 1 ? `Tie (${fmt(0, sym)})` : fmt(intSaved, sym);
       heroSub.textContent = `Total Debt: ${fmt(totalDebt, sym)} · Fixed Monthly Budget: ${fmt(totalMonthly, sym)}/mo`;
 
-      avalTime.textContent = fmtYM(aval.months);
+      avalTime.textContent = aval.unfinished ? "50+ yrs" : fmtYM(aval.months);
       avalMeta.innerHTML = `Total Interest: <strong>${fmt(aval.totalInterest, sym)}</strong><br>First Paid: ${aval.firstWinMonth ? fmtYM(aval.firstWinMonth) : 'N/A'}`;
 
-      snowTime.textContent = fmtYM(snow.months);
+      snowTime.textContent = snow.unfinished ? "50+ yrs" : fmtYM(snow.months);
       snowMeta.innerHTML = `Total Interest: <strong>${fmt(snow.totalInterest, sym)}</strong><br>First Paid: ${snow.firstWinMonth ? fmtYM(snow.firstWinMonth) : 'N/A'}`;
 
-      const quickWinDiff = aval.firstWinMonth - snow.firstWinMonth;
-      if (intSaved < 1 && monthsSaved === 0) {
+      const avalFirst = aval.firstWinMonth || Infinity;
+      const snowFirst = snow.firstWinMonth || Infinity;
+      const quickWinDiff = isFinite(snowFirst) && isFinite(avalFirst) ? (avalFirst - snowFirst) : 0;
+      if (intSaved < 1 && monthsSaved === 0 && !aval.unfinished && !snow.unfinished) {
         compareBox.innerHTML = `<strong>Exact Tie:</strong> Your smallest balances also carry your highest APRs, so Snowball and Avalanche follow the exact same payoff path.`;
+      } else if (!isFinite(avalFirst) && isFinite(snowFirst)) {
+        compareBox.innerHTML = `<strong>Math vs. Psychology:</strong> Avalanche saves <strong>${fmt(intSaved, sym)}</strong> over the 50-year window, while Snowball eliminates your first debt (<em>${escapeHtml(snow.firstWinName)}</em>) in <strong>${fmtYM(snow.firstWinMonth)}</strong> (Avalanche does not clear a debt within 50 years).`;
       } else if (quickWinDiff > 0) {
         compareBox.innerHTML = `<strong>Math vs. Psychology:</strong> Avalanche saves <strong>${fmt(intSaved, sym)}</strong>${monthsSaved > 0 ? ` and finishes <strong>${fmtYM(monthsSaved)} earlier</strong>` : ""}, while Snowball eliminates your first debt (<em>${escapeHtml(snow.firstWinName)}</em>) <strong>${fmtYM(quickWinDiff)} sooner</strong>.`;
+      } else if (!isFinite(avalFirst) && !isFinite(snowFirst)) {
+        compareBox.innerHTML = `<strong>Insufficient Payment Budget:</strong> Neither strategy pays off a debt within 50 years at the current payment level. Increase your monthly payment budget.`;
       } else {
         compareBox.innerHTML = `<strong>Clear Avalanche Advantage:</strong> Avalanche saves <strong>${fmt(intSaved, sym)}</strong>${monthsSaved > 0 ? ` and finishes <strong>${fmtYM(monthsSaved)} faster</strong>` : ""} without delaying your first quick win.`;
       }

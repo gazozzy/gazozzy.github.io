@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Dividend Snowball (DRIP) Calculator — Passive Income &amp; Reinvestment Simulator</title>
   <meta name="description" content="Simulate the dividend snowball effect with quarterly DRIP reinvestment, annual dividend growth, share price appreciation, and dividend taxes." />
   <link rel="canonical" href="https://usefinmath.com/dividend-drip/" />
@@ -607,10 +608,13 @@
       const sym = els.currency.value;
       const init = Math.max(0, parseFloat(els.initial.value) || 0);
       const monthly = Math.max(0, parseFloat(els.monthly.value) || 0);
-      const years = Math.max(1, Math.min(50, parseInt(els.years.value, 10) || 20));
-      const yld = Math.max(0, parseFloat(els.yield.value) || 0) / 100;
-      const dGrowth = (parseFloat(els.divGrowth.value) || 0) / 100;
-      const pGrowth = (parseFloat(els.priceGrowth.value) || 0) / 100;
+      const rawYrs = parseInt(els.years.value, 10);
+      const years = Number.isFinite(rawYrs) ? Math.max(1, Math.min(50, rawYrs)) : 1;
+      const yld = Math.max(0, Math.min(100, parseFloat(els.yield.value) || 0)) / 100;
+      const rawDG = parseFloat(els.divGrowth.value);
+      const dGrowth = Math.max(-1, Math.min(1, (Number.isFinite(rawDG) ? rawDG : 0) / 100));
+      const rawPG = parseFloat(els.priceGrowth.value);
+      const pGrowth = Math.max(-0.99, Math.min(1, (Number.isFinite(rawPG) ? rawPG : 0) / 100));
       const tax = Math.max(0, Math.min(60, parseFloat(els.divTax.value) || 0)) / 100;
 
       let price = 100;

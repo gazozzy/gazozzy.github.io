@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Crypto &amp; Stock Position Size &amp; Risk Calculator — FinMath Tools</title>
   <meta name="description" content="Calculate exact position size, coin or share quantity, stop-loss distance, trading fees, and risk-to-reward ratio for crypto, stocks, and high-volatility assets." />
   <link rel="canonical" href="https://usefinmath.com/position-size-calculator/" />
@@ -637,8 +638,14 @@
       els.warnBox.classList.add("hidden");
 
       if (entry <= 0 || stop <= 0 || Math.abs(entry - stop) < 1e-12) {
+        els.heroLabel.textContent = "Recommended Position Size";
         els.heroPos.textContent = "Invalid Setup";
         els.heroSub.textContent = "Entry Price and Stop-Loss Price must be positive and different.";
+        els.statStop.textContent = "—";
+        els.statRr.textContent = "—";
+        els.statRr.style.color = "var(--muted)";
+        els.statProfit.textContent = "—";
+        els.statProfit.style.color = "var(--muted)";
         els.tbody.innerHTML = "";
         return;
       }
@@ -654,20 +661,21 @@
       const posVal = units * entry;
       const leverage = acct > 0 ? posVal / acct : 0;
 
-      const rawRewardPerUnit = isLong ? (target - entry) : (entry - target);
-      const netRewardPerUnit = rawRewardPerUnit - (entry * fee) - (target * fee);
-      const estProfit = units * netRewardPerUnit;
-      const rr = maxRiskAmt > 0 ? estProfit / maxRiskAmt : 0;
+      const hasValidTarget = target > 0 && (isLong ? target > entry : target < entry);
+      const rawRewardPerUnit = hasValidTarget ? (isLong ? (target - entry) : (entry - target)) : 0;
+      const netRewardPerUnit = hasValidTarget ? (rawRewardPerUnit - (entry * fee) - (target * fee)) : 0;
+      const estProfit = hasValidTarget ? (units * netRewardPerUnit) : 0;
+      const rr = (hasValidTarget && maxRiskAmt > 0) ? estProfit / maxRiskAmt : 0;
 
       els.heroLabel.textContent = `Recommended Position Size (${dirLabel})`;
       els.heroPos.textContent = fmt(posVal, sym, 0);
       els.heroSub.textContent = `Quantity: ${fmtUnits(units)} units · Max Risk: ${fmt(maxRiskAmt, sym, 0)} (${(leverage * 100).toFixed(0)}% of account)`;
 
       els.statStop.textContent = stopDistPct.toFixed(2) + "%";
-      els.statRr.textContent = rr > 0 ? `1 : ${rr.toFixed(2)}` : "Invalid Target";
-      els.statRr.style.color = rr >= 2 ? "var(--accent-2)" : (rr > 0 ? "var(--warn)" : "var(--danger)");
-      els.statProfit.textContent = fmt(estProfit, sym, 0);
-      els.statProfit.style.color = estProfit > 0 ? "var(--accent-2)" : "var(--danger)";
+      els.statRr.textContent = (hasValidTarget && rr > 0) ? `1 : ${rr.toFixed(2)}` : "Invalid Target";
+      els.statRr.style.color = (hasValidTarget && rr >= 2) ? "var(--accent-2)" : ((hasValidTarget && rr > 0) ? "var(--warn)" : "var(--danger)");
+      els.statProfit.textContent = hasValidTarget ? fmt(estProfit, sym, 0) : "—";
+      els.statProfit.style.color = (hasValidTarget && estProfit > 0) ? "var(--accent-2)" : "var(--danger)";
 
       if (leverage > 1.001) {
         els.warnBox.textContent = `Implied Leverage: ${leverage.toFixed(2)}x. Because your stop-loss (${stopDistPct.toFixed(2)}%) is tighter than your risk setting, full sizing exceeds 100% of your account balance.`;

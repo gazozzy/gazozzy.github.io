@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Biweekly vs. Monthly Mortgage Payoff Calculator — Interest Savings Simulator</title>
   <meta name="description" content="Compare a standard monthly mortgage schedule against biweekly payments (26 half-payments per year). See exact years cut off your loan and total interest saved." />
   <link rel="canonical" href="https://usefinmath.com/biweekly-mortgage/" />
@@ -593,8 +594,9 @@
     function calculate() {
       const sym = els.currency.value;
       const P = Math.max(0, parseFloat(els.loan.value) || 0);
-      const apr = Math.max(0, parseFloat(els.rate.value) || 0) / 100;
-      const termY = Math.max(1, Math.min(50, parseInt(els.term.value, 10) || 30));
+      const apr = Math.max(0, Math.min(200, parseFloat(els.rate.value) || 0)) / 100;
+      const rawTerm = parseInt(els.term.value, 10);
+      const termY = Number.isFinite(rawTerm) ? Math.max(1, Math.min(50, rawTerm)) : 30;
       const extraBw = Math.max(0, parseFloat(els.extraBw.value) || 0);
 
       const nMo = termY * 12;
@@ -602,10 +604,13 @@
       let pmtMo = 0;
       if (P > 0) {
         if (rMo === 0) pmtMo = P / nMo;
-        else pmtMo = P * (rMo * Math.pow(1 + rMo, nMo)) / (Math.pow(1 + rMo, nMo) - 1);
+        else {
+          const factor = Math.pow(1 + rMo, nMo);
+          pmtMo = isFinite(factor) ? P * (rMo * factor) / (factor - 1) : P * rMo;
+        }
       }
 
-      const pmtBw = (pmtMo / 2) + extraBw;
+      const pmtBw = P > 0 ? (pmtMo / 2) + extraBw : 0;
       const rBw = apr / 26;
 
       let balMo = P;
@@ -616,6 +621,7 @@
         const principal = Math.min(balMo, pmtMo - interest);
         intMoTotal += interest;
         balMo = Math.max(0, balMo - principal);
+        if (balMo < 1e-6) balMo = 0;
         if (m % 12 === 0) {
           moSnap.push({ bal: balMo, cumInt: intMoTotal });
         }
@@ -628,10 +634,10 @@
       const maxBw = termY * 26;
 
       for (let k = 1; k <= maxBw; k++) {
-        if (balBw > 0.01) {
+        if (balBw > 1e-6) {
           bwPeriods = k;
           const interest = balBw * rBw;
-          if (balBw + interest <= pmtBw) {
+          if (balBw + interest <= pmtBw + 1e-6) {
             intBwTotal += interest;
             balBw = 0;
           } else {
@@ -645,29 +651,35 @@
       }
 
       const bwYears = bwPeriods / 26;
-      const yearsSaved = Math.max(0, termY - bwYears);
+      const yearsSaved = P > 0 ? Math.max(0, termY - bwYears) : 0;
       const intSaved = Math.max(0, intMoTotal - intBwTotal);
-      const diyExtraMonthly = pmtMo / 12;
+      const diyExtraMonthly = (pmtMo / 12) + ((extraBw * 26) / 12);
 
       els.heroSaved.textContent = fmt(intSaved, sym, 0);
-      els.heroSub.textContent = `Paid off ${fmtYearsMonths(yearsSaved)} earlier (${bwPeriods} biweekly payments)`;
+      els.heroSub.textContent = P > 0
+        ? `Paid off ${fmtYearsMonths(yearsSaved)} earlier (${bwPeriods} biweekly payments)`
+        : "Enter a loan balance above 0 to simulate biweekly savings.";
       els.statMo.textContent = fmt(pmtMo, sym, 0) + " / mo";
       els.statBw.textContent = fmt(pmtBw, sym, 0) + " / 2wk";
       els.statTime.textContent = fmtYearsMonths(bwYears);
 
-      els.compareBox.innerHTML = `<strong>Monthly vs. Biweekly Total Interest:</strong> Standard monthly costs <strong>${fmt(intMoTotal, sym, 0)}</strong> in interest vs. <strong>${fmt(intBwTotal, sym, 0)}</strong> biweekly. <em>DIY tip:</em> Adding <strong>${fmt(diyExtraMonthly, sym, 0)}/mo</strong> extra principal achieves nearly identical savings without any lender program.`;
+      els.compareBox.innerHTML = P > 0
+        ? `<strong>Monthly vs. Biweekly Total Interest:</strong> Standard monthly costs <strong>${fmt(intMoTotal, sym, 0)}</strong> in interest vs. <strong>${fmt(intBwTotal, sym, 0)}</strong> biweekly. <em>DIY tip:</em> Adding <strong>${fmt(diyExtraMonthly, sym, 0)}/mo</strong> extra principal achieves nearly identical savings without any lender program.`
+        : `Enter a mortgage balance above 0 to compare standard monthly vs. accelerated biweekly amortization.`;
 
       let rowsHtml = "";
-      for (let y = 1; y <= termY; y++) {
-        const mS = moSnap[y - 1] || { bal: 0, cumInt: intMoTotal };
-        const bS = bwSnap[y - 1] || { bal: 0, cumInt: intBwTotal };
-        const savedY = Math.max(0, mS.cumInt - bS.cumInt);
-        rowsHtml += `<tr>
-          <td>Year ${y}</td>
-          <td>${fmt(mS.bal, sym, 0)}</td>
-          <td style="color:${bS.bal === 0 ? 'var(--accent-2)' : 'var(--text)'}">${bS.bal === 0 ? 'Paid Off' : fmt(bS.bal, sym, 0)}</td>
-          <td style="color:var(--accent-2)">${fmt(savedY, sym, 0)}</td>
-        </tr>`;
+      if (P > 0) {
+        for (let y = 1; y <= termY; y++) {
+          const mS = moSnap[y - 1] || { bal: 0, cumInt: intMoTotal };
+          const bS = bwSnap[y - 1] || { bal: 0, cumInt: intBwTotal };
+          const savedY = Math.max(0, mS.cumInt - bS.cumInt);
+          rowsHtml += `<tr>
+            <td>Year ${y}</td>
+            <td>${fmt(mS.bal, sym, 0)}</td>
+            <td style="color:${bS.bal === 0 ? 'var(--accent-2)' : 'var(--text)'}">${bS.bal === 0 ? 'Paid Off' : fmt(bS.bal, sym, 0)}</td>
+            <td style="color:var(--accent-2)">${fmt(savedY, sym, 0)}</td>
+          </tr>`;
+        }
       }
       els.tbody.innerHTML = rowsHtml;
     }

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Job Offer &amp; Total Compensation Comparator — COL &amp; Tax Adjusted</title>
   <meta name="description" content="Compare two job offers side by side across base salary, bonuses, RSUs, retirement match, benefits, effective tax rates, and city Cost of Living (COL) differences." />
   <link rel="canonical" href="https://usefinmath.com/job-offer-comparator/" />
@@ -667,7 +668,6 @@
       const aReal = A.netTotal;
       const bReal = B.netTotal * (aCol / bCol);
       const realDiff = bReal - aReal;
-      const realPct = aReal > 0 ? (realDiff / aReal) * 100 : 0;
 
       els.statTcA.textContent = fmt(A.totalGross, sym);
       els.statTcB.textContent = fmt(B.totalGross, sym);
@@ -681,11 +681,15 @@
       } else if (realDiff > 0) {
         els.heroWinner.textContent = `Offer B Wins by +${fmt(realDiff, sym)}/yr`;
         els.heroWinner.style.color = "var(--accent-2)";
-        els.heroSub.textContent = `Offer B delivers +${realPct.toFixed(1)}% more real purchasing power in Offer A's city dollars.`;
+        els.heroSub.textContent = aReal > 0
+          ? `Offer B delivers +${((realDiff / aReal) * 100).toFixed(1)}% more real purchasing power in Offer A's city dollars.`
+          : `Offer B delivers ${fmt(bReal, sym)}/yr in real purchasing power vs. ${fmt(0, sym)} for Offer A.`;
       } else {
         els.heroWinner.textContent = `Offer A Wins by +${fmt(Math.abs(realDiff), sym)}/yr`;
         els.heroWinner.style.color = "var(--accent)";
-        els.heroSub.textContent = `Offer A keeps you +${Math.abs(realPct).toFixed(1)}% ahead after adjusting for taxes and Cost of Living.`;
+        els.heroSub.textContent = bReal > 0
+          ? `Offer A keeps you +${((Math.abs(realDiff) / bReal) * 100).toFixed(1)}% ahead after adjusting for taxes and Cost of Living.`
+          : `Offer A delivers ${fmt(aReal, sym)}/yr in real purchasing power vs. ${fmt(0, sym)} for Offer B.`;
       }
 
       const nomDiff = B.totalGross - A.totalGross;

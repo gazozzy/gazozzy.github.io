@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Sinking Fund &amp; Multi-Goal Savings Calculator — FinMath Tools</title>
   <meta name="description" content="Plan up to 5 sinking funds simultaneously—travel, car repairs, home maintenance, or annual bills—and calculate exact monthly deposits with HYSA interest." />
   <link rel="canonical" href="https://usefinmath.com/sinking-fund-calculator/" />
@@ -636,14 +637,15 @@
 
     function calculate() {
       const sym = els.currency.value;
-      const apyDec = Math.max(0, parseFloat(els.apy.value) || 0) / 100;
+      const apyDec = Math.max(0, Math.min(100, parseFloat(els.apy.value) || 0)) / 100;
       const rM = Math.pow(1 + apyDec, 1 / 12) - 1;
 
       const goals = Array.from(document.querySelectorAll(".goal-row")).map((row, idx) => {
         const name = row.querySelector(".g-name").value.trim() || `Goal ${idx + 1}`;
         const target = Math.max(0, parseFloat(row.querySelector(".g-target").value) || 0);
         const saved = Math.max(0, parseFloat(row.querySelector(".g-saved").value) || 0);
-        const months = Math.max(1, Math.min(240, parseInt(row.querySelector(".g-months").value, 10) || 12));
+        const rawMo = parseInt(row.querySelector(".g-months").value, 10);
+        const months = Number.isFinite(rawMo) ? Math.max(1, Math.min(240, rawMo)) : 12;
         return { name, target, saved, months };
       }).filter(g => g.target > 0);
 
@@ -662,6 +664,7 @@
       let totalTarget = 0;
       let totalSaved = 0;
       let totalInterest = 0;
+      let totalFutureDeposits = 0;
       let topGoal = null;
 
       const results = goals.map(g => {
@@ -683,6 +686,7 @@
         totalTarget += g.target;
         totalSaved += g.saved;
         totalInterest += intEarned;
+        totalFutureDeposits += totalContribs;
 
         if (!topGoal || pmt > topGoal.pmt) {
           topGoal = { name: g.name, pmt };
@@ -692,7 +696,7 @@
       });
 
       const weeklyEq = (totalMonthly * 12) / 52;
-      const outOfPocketLeft = Math.max(0, totalTarget - totalSaved - totalInterest);
+      const outOfPocketLeft = totalFutureDeposits;
 
       els.heroMonthly.textContent = fmt(totalMonthly, sym) + " / mo";
       els.heroSub.textContent = `Weekly Equivalent: ${fmt(weeklyEq, sym)}/wk across ${results.length} active goal${results.length > 1 ? "s" : ""}`;

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Auto Loan 20/4/10 Rule Calculator — How Much Car Can I Afford?</title>
   <meta name="description" content="Calculate the maximum car price you can safely afford using the 20/4/10 rule (20% down, 4-year loan max, 10% of monthly income including insurance and fuel)." />
   <link rel="canonical" href="https://usefinmath.com/auto-loan-20-4-10/" />
@@ -610,15 +611,20 @@
       return pmt * (1 - Math.pow(1 + rMonthly, -months)) / rMonthly;
     }
 
+    function parseNum(val, fallback) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
     function calculate() {
       const sym = els.currency.value;
-      const annualInc = Math.max(0, parseFloat(els.annualIncome.value) || 0);
+      const annualInc = Math.max(0, parseNum(els.annualIncome.value, 0));
       const monthlyInc = annualInc / 12;
-      const running = Math.max(0, parseFloat(els.runningCost.value) || 0);
-      const apr = Math.max(0, parseFloat(els.apr.value) || 0) / 100;
-      const downPct = Math.max(0, Math.min(95, parseFloat(els.downPct.value) || 20)) / 100;
-      const maxPct = Math.max(1, Math.min(50, parseFloat(els.maxPct.value) || 10)) / 100;
-      const targetPrice = Math.max(0, parseFloat(els.targetCar.value) || 0);
+      const running = Math.max(0, parseNum(els.runningCost.value, 0));
+      const apr = Math.max(0, Math.min(200, parseNum(els.apr.value, 0))) / 100;
+      const downPct = Math.max(0, Math.min(95, parseNum(els.downPct.value, 0))) / 100;
+      const maxPct = Math.max(1, Math.min(50, parseNum(els.maxPct.value, 10))) / 100;
+      const targetPrice = Math.max(0, parseNum(els.targetCar.value, 0));
 
       const rM = apr / 12;
       const totalCap = monthlyInc * maxPct;
@@ -631,7 +637,11 @@
       els.statPmt.textContent = fmt(maxLoanPmt, sym) + " / mo";
       els.statLoan.textContent = fmt(maxLoan, sym);
 
-      if (maxLoanPmt <= 0) {
+      if (monthlyInc <= 0) {
+        els.heroMax.textContent = fmt(0, sym);
+        els.heroMax.style.color = "var(--danger)";
+        els.heroSub.textContent = "Enter a gross annual income above 0 to calculate your safe car budget.";
+      } else if (maxLoanPmt <= 0) {
         els.heroMax.textContent = fmt(0, sym);
         els.heroMax.style.color = "var(--danger)";
         els.heroSub.textContent = `Running costs (${fmt(running, sym)}/mo) already consume your entire ${(maxPct * 100).toFixed(0)}% cap.`;
@@ -645,32 +655,34 @@
       const targetLoan = Math.max(0, targetPrice - targetDown);
       const targetPmt48 = monthlyPayment(targetLoan, rM, 48);
       const targetTotalMo = targetPmt48 + running;
-      const targetShare = monthlyInc > 0 ? (targetTotalMo / monthlyInc) * 100 : 0;
-      const passesRule = targetTotalMo <= totalCap + 0.5 && downPct >= 0.2;
+      const targetShare = monthlyInc > 0 ? (targetTotalMo / monthlyInc) * 100 : (targetTotalMo > 0 ? Infinity : 0);
+      const passesRule = monthlyInc > 0 && targetTotalMo <= totalCap + 0.5 && downPct >= 0.2;
+      const shareStr = isFinite(targetShare) ? `${targetShare.toFixed(1)}%` : "N/A";
 
       if (passesRule) {
         els.auditBox.className = "audit-box pass";
-        els.auditBox.innerHTML = `<strong>Target Car (${fmt(targetPrice, sym)}) PASSES 20/4/10:</strong> With ${fmt(targetDown, sym)} down on a 48-month loan, total auto cost is <strong>${fmt(targetTotalMo, sym)}/mo</strong> (<strong>${targetShare.toFixed(1)}%</strong> of monthly income — within your ${(maxPct * 100).toFixed(0)}% limit).`;
+        els.auditBox.innerHTML = `<strong>Target Car (${fmt(targetPrice, sym)}) PASSES 20/4/10:</strong> With ${fmt(targetDown, sym)} down on a 48-month loan, total auto cost is <strong>${fmt(targetTotalMo, sym)}/mo</strong> (<strong>${shareStr}</strong> of monthly income — within your ${(maxPct * 100).toFixed(0)}% limit).`;
       } else {
         els.auditBox.className = "audit-box fail";
         const overAmt = Math.max(0, targetTotalMo - totalCap);
         const downWarn = downPct < 0.2 ? " Down payment is below 20%." : "";
-        els.auditBox.innerHTML = `<strong>Target Car (${fmt(targetPrice, sym)}) FAILS 20/4/10:</strong> On a 48-month loan, total cost hits <strong>${fmt(targetTotalMo, sym)}/mo</strong> (<strong>${targetShare.toFixed(1)}%</strong> of income — ${fmt(overAmt, sym)}/mo over cap).${downWarn}`;
+        const incWarn = monthlyInc <= 0 ? " Monthly income is $0." : "";
+        els.auditBox.innerHTML = `<strong>Target Car (${fmt(targetPrice, sym)}) FAILS 20/4/10:</strong> On a 48-month loan, total cost hits <strong>${fmt(targetTotalMo, sym)}/mo</strong> (<strong>${shareStr}</strong> of income — ${fmt(overAmt, sym)}/mo over cap).${downWarn}${incWarn}`;
       }
 
       const terms = [36, 48, 60, 72, 84];
       els.tbody.innerHTML = terms.map(m => {
         const pmt = monthlyPayment(targetLoan, rM, m);
         const totMo = pmt + running;
-        const incShare = monthlyInc > 0 ? (totMo / monthlyInc) * 100 : 0;
+        const incShare = monthlyInc > 0 ? (totMo / monthlyInc) * 100 : (totMo > 0 ? Infinity : 0);
         const totInt = Math.max(0, (pmt * m) - targetLoan);
         const highlight = m === 48 ? ' style="background:rgba(56,189,248,0.08); font-weight:700;"' : "";
-        const color = m <= 48 && incShare <= maxPct * 100 ? "var(--accent-2)" : (m > 48 ? "var(--warn)" : "var(--danger)");
+        const color = (monthlyInc > 0 && m <= 48 && incShare <= maxPct * 100) ? "var(--accent-2)" : (m > 48 && monthlyInc > 0 ? "var(--warn)" : "var(--danger)");
         return `<tr${highlight}>
           <td>${m} mo (${m / 12} yr)${m === 48 ? " ★" : ""}</td>
           <td>${fmt(pmt, sym)}</td>
           <td>${fmt(totMo, sym)}</td>
-          <td style="color:${color}">${incShare.toFixed(1)}%</td>
+          <td style="color:${color}">${isFinite(incShare) ? incShare.toFixed(1) + "%" : "N/A"}</td>
           <td style="color:var(--danger)">${fmt(totInt, sym)}</td>
         </tr>`;
       }).join("");

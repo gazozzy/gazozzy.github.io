@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Sequence of Returns Risk (SORR) Simulator — Retirement Crash Stress Test</title>
   <meta name="description" content="Simulate how an early retirement market crash impacts portfolio survival versus a late crash with the exact same average annual return (CAGR)." />
   <link rel="canonical" href="https://usefinmath.com/sequence-of-returns/" />
@@ -587,10 +588,14 @@
       const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
       const W0 = Math.max(0, parseFloat(els.withdrawal.value) || 0);
       const Y = Math.max(5, Math.min(50, parseInt(els.years.value, 10) || 30));
-      const inf = (parseFloat(els.inflation.value) || 0) / 100;
-      const c1 = (parseFloat(els.crash1.value) || 0) / 100;
-      const c2 = (parseFloat(els.crash2.value) || 0) / 100;
-      const norm = (parseFloat(els.normalRet.value) || 0) / 100;
+      const rawInf = parseFloat(els.inflation.value);
+      const inf = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
+      const rawC1 = parseFloat(els.crash1.value);
+      const c1 = Math.max(-1, Math.min(2, (Number.isFinite(rawC1) ? rawC1 : 0) / 100));
+      const rawC2 = parseFloat(els.crash2.value);
+      const c2 = Math.max(-1, Math.min(2, (Number.isFinite(rawC2) ? rawC2 : 0) / 100));
+      const rawNorm = parseFloat(els.normalRet.value);
+      const norm = Math.max(-1, Math.min(2, (Number.isFinite(rawNorm) ? rawNorm : 0) / 100));
 
       const earlySeq = [];
       for (let i = 0; i < Y; i++) {
@@ -608,8 +613,8 @@
 
       let balEarly = P;
       let balLate = P;
-      let earlyDepletedYr = -1;
-      let lateDepletedYr = -1;
+      let earlyDepletedYr = (P <= 0 && W0 > 0) ? 1 : -1;
+      let lateDepletedYr = (P <= 0 && W0 > 0) ? 1 : -1;
       let rowsHtml = "";
 
       for (let y = 1; y <= Y; y++) {
@@ -618,18 +623,28 @@
         const rL = lateSeq[y - 1];
 
         if (balEarly > 0) {
-          balEarly = (balEarly - w) * (1 + rE);
-          if (balEarly <= 0) {
+          if (balEarly <= w) {
             balEarly = 0;
             if (earlyDepletedYr === -1) earlyDepletedYr = y;
+          } else {
+            balEarly = (balEarly - w) * (1 + rE);
+            if (balEarly <= 0) {
+              balEarly = 0;
+              if (earlyDepletedYr === -1) earlyDepletedYr = y;
+            }
           }
         }
 
         if (balLate > 0) {
-          balLate = (balLate - w) * (1 + rL);
-          if (balLate <= 0) {
+          if (balLate <= w) {
             balLate = 0;
             if (lateDepletedYr === -1) lateDepletedYr = y;
+          } else {
+            balLate = (balLate - w) * (1 + rL);
+            if (balLate <= 0) {
+              balLate = 0;
+              if (lateDepletedYr === -1) lateDepletedYr = y;
+            }
           }
         }
 
@@ -645,11 +660,14 @@
 
       els.statCagr.textContent = cagr.toFixed(2) + "%";
       els.statEarly.textContent = earlyDepletedYr !== -1 ? `Depleted Yr ${earlyDepletedYr}` : fmt(balEarly, sym);
-      els.statEarly.style.color = earlyDepletedYr !== -1 ? "var(--danger)" : "var(--accent-2)";
+      els.statEarly.style.color = (earlyDepletedYr !== -1 || P <= 0) ? "var(--danger)" : "var(--accent-2)";
       els.statLate.textContent = lateDepletedYr !== -1 ? `Depleted Yr ${lateDepletedYr}` : fmt(balLate, sym);
-      els.statLate.style.color = lateDepletedYr !== -1 ? "var(--danger)" : "var(--accent-2)";
+      els.statLate.style.color = (lateDepletedYr !== -1 || P <= 0) ? "var(--danger)" : "var(--accent-2)";
 
-      if (earlyDepletedYr !== -1) {
+      if (P <= 0) {
+        els.heroVal.style.color = "var(--danger)";
+        els.heroVal.textContent = W0 > 0 ? "Depleted in Year 1" : `No Portfolio (${fmt(0, sym)})`;
+      } else if (earlyDepletedYr !== -1) {
         els.heroVal.style.color = "var(--danger)";
         els.heroVal.textContent = `Depleted in Year ${earlyDepletedYr}`;
       } else {

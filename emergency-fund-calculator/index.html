@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Emergency Fund &amp; Financial Runway Calculator — HYSA Timeline Simulator</title>
   <meta name="description" content="Calculate your exact 3 to 12-month emergency fund target based on essential expenses, measure your current cash runway, and project your payoff timeline with HYSA interest." />
   <link rel="canonical" href="https://usefinmath.com/emergency-fund-calculator/" />
@@ -710,7 +711,9 @@
         els.infoBox.innerHTML = `<strong>Safety Net Complete:</strong> Your ${fmt(curr, sym)} covers <strong>${runway.toFixed(1)} months</strong> of essential expenses (${fmt(essMo, sym)}/mo). Keeping your ${fmt(targetFund, sym)} target at ${(apyDec * 100).toFixed(2)}% APY generates <strong>${fmt(fullYieldYr, sym)}/yr</strong> passively—consider investing any surplus above your target.`;
       } else if (!isFinite(sim.months)) {
         els.heroSub.style.color = "var(--warn)";
-        els.heroSub.textContent = "Add a monthly contribution or APY > 0% to project your target date.";
+        els.heroSub.textContent = curr === 0
+          ? "Add a monthly contribution (or starting savings with APY > 0%) to project your target date."
+          : "Add a monthly contribution or APY > 0% to project your target date.";
         els.infoBox.innerHTML = `<strong>Action Needed:</strong> You currently have <strong>${runway.toFixed(1)} months</strong> of runway (${fmt(curr, sym)}). Add a monthly savings contribution above to calculate your exact completion timeline.`;
       } else {
         els.heroSub.style.color = "var(--accent)";

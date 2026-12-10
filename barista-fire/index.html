@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Barista FIRE Calculator — Semi-Retirement &amp; Part-Time Income Simulator</title>
   <meta name="description" content="Calculate your Barista FIRE number and see how many years earlier you can leave your full-time career by covering part of your living expenses with low-stress part-time work." />
   <link rel="canonical" href="https://usefinmath.com/barista-fire/" />
@@ -739,15 +740,17 @@
       const swr = Math.max(0.5, Math.min(20, parseFloat(els.swr.value) || 4));
       const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
       const PMT = Math.max(0, parseFloat(els.monthly.value) || 0);
-      const rNom = (parseFloat(els.returnRate.value) || 0) / 100;
-      const inf = (parseFloat(els.inflation.value) || 0) / 100;
+      const rawRet = parseFloat(els.returnRate.value);
+      const rNom = Math.max(-0.99, Math.min(1, (Number.isFinite(rawRet) ? rawRet : 0) / 100));
+      const rawInf = parseFloat(els.inflation.value);
+      const inf = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
 
       const gap = Math.max(0, expenses - baristaInc);
       const baristaNum = gap / (swr / 100);
       const fullNum = expenses / (swr / 100);
       const targetReduction = Math.max(0, fullNum - baristaNum);
 
-      const rRealAnnual = ((1 + rNom) / (1 + inf)) - 1;
+      const rRealAnnual = Math.max(-0.99, ((1 + rNom) / (1 + inf)) - 1);
       const rRealMonthly = Math.pow(1 + rRealAnnual, 1 / 12) - 1;
 
       els.statBarista.textContent = fmt(baristaNum, sym);
@@ -768,9 +771,13 @@
         els.heroSub.textContent = `Barista FIRE Target: ${fmt(baristaNum, sym)} (Portfolio covers ${fmt(gap / 12, sym)}/mo)`;
       }
 
-      if (mFull >= 0 && mBarista >= 0) {
+      if (mFull >= 0 && mFull < 1200 && mBarista >= 0 && mBarista < 1200) {
         const savedMonths = Math.max(0, mFull - mBarista);
         els.compareBox.innerHTML = `<strong>vs. Full FIRE (${fmt(fullNum, sym)}):</strong> Part-time income reduces your required portfolio by <strong>${fmt(targetReduction, sym)}</strong> and lets you leave full-time work <strong>${fmtYM(savedMonths)} earlier</strong> (Full FIRE takes ${fmtYM(mFull)}).`;
+      } else if (mBarista >= 0 && mBarista < 1200 && (mFull >= 1200 || mFull === -1)) {
+        els.compareBox.innerHTML = `<strong>vs. Full FIRE (${fmt(fullNum, sym)}):</strong> Part-time income reduces your required portfolio by <strong>${fmt(targetReduction, sym)}</strong>, reaching Barista FIRE in <strong>${mBarista === 0 ? "0m (Reached)" : fmtYM(mBarista)}</strong> while Full FIRE takes <strong>100+ years</strong> at current inputs.`;
+      } else if (mBarista >= 1200) {
+        els.compareBox.innerHTML = `<strong>100+ Year Horizon:</strong> Part-time income reduces your required portfolio by <strong>${fmt(targetReduction, sym)}</strong>, but neither Barista FIRE nor Full FIRE is reached within 100 years at current savings and returns.`;
       } else {
         els.compareBox.innerHTML = `Part-time income reduces your required FIRE portfolio by <strong>${fmt(targetReduction, sym)}</strong>.`;
       }

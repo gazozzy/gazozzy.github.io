@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Subscription Creep &amp; Habit Opportunity Cost Calculator — FinMath Tools</title>
   <meta name="description" content="Calculate the true 10, 20, and 30-year invested opportunity cost of recurring subscriptions and daily habits—plus how much extra FIRE portfolio they require." />
   <link rel="canonical" href="https://usefinmath.com/subscription-opportunity-cost/" />
@@ -485,7 +486,7 @@
         <div class="pen-card p2">
           <div class="p-tag">Lost Compounding (8%)</div>
           <div class="p-val">$177,338 Total</div>
-          <p>Forfeiting <strong>$102,538</strong> in market growth—worth <strong>$131,732</strong> in today's inflation-adjusted purchasing power.</p>
+          <p>Forfeiting <strong>$102,538</strong> in market growth—worth <strong>$108,224</strong> in today's inflation-adjusted purchasing power (assuming constant nominal subscription prices discounted at 2.5% inflation).</p>
         </div>
         <div class="pen-card p3">
           <div class="p-tag">Rule of 300 (4% SWR)</div>
@@ -694,11 +695,15 @@
 
     function calculate() {
       const sym = els.currency.value;
-      const yrs = Math.max(1, Math.min(50, parseInt(els.years.value, 10) || 20));
-      const rNom = Math.max(0, parseFloat(els.returnRate.value) || 0) / 100;
-      const inf = Math.max(0, parseFloat(els.inflation.value) || 0) / 100;
-      const swr = Math.max(0.5, Math.min(20, parseFloat(els.swr.value) || 4)) / 100;
-      const rReal = ((1 + rNom) / (1 + inf)) - 1;
+      const rawYrs = parseInt(els.years.value, 10);
+      const yearsClamped = !Number.isFinite(rawYrs) || rawYrs < 1;
+      const yrs = yearsClamped ? 1 : Math.min(50, rawYrs);
+      const rawRet = parseFloat(els.returnRate.value);
+      const rNom = Math.max(-0.99, Math.min(1, (Number.isFinite(rawRet) ? rawRet : 0) / 100));
+      const rawInf = parseFloat(els.inflation.value);
+      const inf = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
+      const rawSwr = parseFloat(els.swr.value);
+      const swr = Math.max(0.5, Math.min(20, Number.isFinite(rawSwr) ? rawSwr : 4)) / 100;
 
       const items = Array.from(document.querySelectorAll(".sub-row")).map((row, idx) => {
         const name = row.querySelector(".s-name").value.trim() || `Expense ${idx + 1}`;
@@ -713,20 +718,22 @@
       const totalYr = totalMo * 12;
       const totalCashOut = totalYr * yrs;
       const fvNom = fvStream(totalMo, rNom, yrs);
-      const fvReal = fvStream(totalMo, rReal, yrs);
+      const fvReal = fvNom / Math.pow(1 + inf, yrs);
       const lostGrowth = Math.max(0, fvNom - totalCashOut);
       const extraFire = totalYr / swr;
 
+      const minYrsNote = yearsClamped ? " · Minimum projection period is 1 year (calculated for 1 year)" : "";
       els.heroLabel.textContent = `${yrs}-Year Invested Opportunity Cost (Nominal)`;
       els.heroOpp.textContent = fmt(fvNom, sym);
-      els.heroSub.textContent = `Real Purchasing Power (Today's ${sym}): ${fmt(fvReal, sym)}`;
+      els.heroSub.textContent = `Real Purchasing Power (Today's ${sym}): ${fmt(fvReal, sym)}${minYrsNote}`;
       els.thHor.textContent = `${yrs}-Yr Inv.`;
 
       els.statMo.textContent = fmt(totalMo, sym) + " / mo";
       els.statYr.textContent = fmt(totalYr, sym) + " / yr";
       els.statFire.textContent = fmt(extraFire, sym);
 
-      els.infoBox.innerHTML = `<strong>Out-of-Pocket vs. Lost Compounding:</strong> Over ${yrs} years, you spend <strong>${fmt(totalCashOut, sym)}</strong> in cash and forfeit an extra <strong>${fmt(lostGrowth, sym)}</strong> in compound investment returns (at ${(rNom * 100).toFixed(1)}%/yr)—while adding <strong>${fmt(extraFire, sym)}</strong> to your FIRE target.`;
+      const yrsWord = yrs === 1 ? "1 year" : `${yrs} years`;
+      els.infoBox.innerHTML = `<strong>Out-of-Pocket vs. Lost Compounding:</strong> Over ${yrsWord}, you spend <strong>${fmt(totalCashOut, sym)}</strong> in cash and forfeit an extra <strong>${fmt(lostGrowth, sym)}</strong> in compound investment returns (at ${(rNom * 100).toFixed(1)}%/yr)—while adding <strong>${fmt(extraFire, sym)}</strong> to your FIRE target.`;
 
       if (items.length === 0) {
         els.tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Enter at least one recurring cost above 0.</td></tr>`;

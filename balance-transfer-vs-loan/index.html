@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>0% APR Balance Transfer vs. Personal Loan Calculator — FinMath Tools</title>
   <meta name="description" content="Compare a 0% APR balance transfer credit card (including transfer fees and post-promo APR) against a fixed-rate debt consolidation personal loan." />
   <link rel="canonical" href="https://usefinmath.com/balance-transfer-vs-loan/" />
@@ -632,13 +633,15 @@
       const sym = els.currency.value;
       const bal = Math.max(0, parseFloat(els.balance.value) || 0);
       const planned = Math.max(1, parseFloat(els.plannedPay.value) || 1);
-      const currApr = Math.max(0, parseFloat(els.currApr.value) || 0);
-      const btFeePct = Math.max(0, parseFloat(els.btFee.value) || 0) / 100;
-      const promoM = Math.max(1, parseInt(els.promoMonths.value, 10) || 18);
-      const revertApr = Math.max(0, parseFloat(els.revertApr.value) || 0);
-      const loanApr = Math.max(0, parseFloat(els.loanApr.value) || 0);
-      const origFeePct = Math.max(0, parseFloat(els.origFee.value) || 0) / 100;
-      const loanTerm = Math.max(1, parseInt(els.loanTerm.value, 10) || 36);
+      const currApr = Math.max(0, Math.min(200, parseFloat(els.currApr.value) || 0));
+      const btFeePct = Math.max(0, Math.min(50, parseFloat(els.btFee.value) || 0)) / 100;
+      const rawPromo = parseInt(els.promoMonths.value, 10);
+      const promoM = Number.isFinite(rawPromo) ? Math.max(1, Math.min(120, rawPromo)) : 18;
+      const revertApr = Math.max(0, Math.min(200, parseFloat(els.revertApr.value) || 0));
+      const loanApr = Math.max(0, Math.min(200, parseFloat(els.loanApr.value) || 0));
+      const origFeePct = Math.max(0, Math.min(50, parseFloat(els.origFee.value) || 0)) / 100;
+      const rawTerm = parseInt(els.loanTerm.value, 10);
+      const loanTerm = Number.isFinite(rawTerm) ? Math.max(1, Math.min(360, rawTerm)) : 36;
 
       const btFeeAmt = bal * btFeePct;
       const btStartBal = bal + btFeeAmt;
@@ -683,10 +686,13 @@
       }
 
       if (btRes.leftoverAfterPromo > 1) {
-        els.infoBox.innerHTML = `<strong>Promo Cliff Alert:</strong> At ${fmt(planned, sym)}/mo, you will still owe <strong>${fmt(btRes.leftoverAfterPromo, sym)}</strong> when the ${promoM}-month 0% promo expires, triggering <strong>${fmt(btRes.totalInt, sym)}</strong> in ${revertApr}% revert interest. Paying <strong>${fmt(Math.ceil(zeroIntTarget), sym)}/mo</strong> avoids all interest.`;
+        const revertNote = isFinite(btRes.totalInt)
+          ? `triggering <strong>${fmt(btRes.totalInt, sym)}</strong> in ${revertApr}% revert interest`
+          : `at which point your ${fmt(planned, sym)}/mo payment will not even cover ${revertApr}% monthly revert interest`;
+        els.infoBox.innerHTML = `<strong>Promo Cliff Alert:</strong> At ${fmt(planned, sym)}/mo, you will still owe <strong>${fmt(btRes.leftoverAfterPromo, sym)}</strong> when the ${promoM}-month 0% promo expires, ${revertNote}. Paying <strong>${fmt(Math.ceil(zeroIntTarget), sym)}/mo</strong> avoids all interest.`;
       } else {
         const vsCurr = isFinite(currTotalCost) ? Math.max(0, currTotalCost - btTotalCost) : 0;
-        els.infoBox.innerHTML = `<strong>Zero-Interest Payoff Achieved:</strong> Your ${fmt(planned, sym)}/mo payment clears the entire balance within ${promoM} months—paying <strong>$0 interest</strong> and saving <strong>${isFinite(currTotalCost) ? fmt(vsCurr, sym) : "thousands"}</strong> vs. keeping your current card.`;
+        els.infoBox.innerHTML = `<strong>Zero-Interest Payoff Achieved:</strong> Your ${fmt(planned, sym)}/mo payment clears the entire balance within ${promoM} months—paying <strong>${fmt(0, sym)} interest</strong> and saving <strong>${isFinite(currTotalCost) ? fmt(vsCurr, sym) : "thousands"}</strong> vs. keeping your current card.`;
       }
 
       els.tbody.innerHTML = `

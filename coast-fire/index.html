@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Coast FIRE Calculator — Inflation-Adjusted Retirement Simulator</title>
   <meta name="description" content="Calculate your exact Coast FIRE number and find out when you can stop saving for retirement and let compound growth carry your portfolio to your target age." />
   <link rel="canonical" href="https://usefinmath.com/coast-fire/" />
@@ -751,13 +752,15 @@
       const retireAge = Math.max(currentAge, parseInt(els.retireAge.value, 10) || 65);
       const P = Math.max(0, parseFloat(els.portfolio.value) || 0);
       const PMT = Math.max(0, parseFloat(els.monthly.value) || 0);
-      const rNom = (parseFloat(els.returnRate.value) || 0) / 100;
-      const inf = (parseFloat(els.inflation.value) || 0) / 100;
+      const rawRet = parseFloat(els.returnRate.value);
+      const rNom = Math.max(-0.99, Math.min(1, (Number.isFinite(rawRet) ? rawRet : 0) / 100));
+      const rawInf = parseFloat(els.inflation.value);
+      const inf = Math.max(-0.5, Math.min(1, (Number.isFinite(rawInf) ? rawInf : 0) / 100));
       const swr = Math.max(0.5, Math.min(20, parseFloat(els.swr.value) || 4));
 
       const yearsLeft = retireAge - currentAge;
       const fireNum = expenses / (swr / 100);
-      const rRealAnnual = ((1 + rNom) / (1 + inf)) - 1;
+      const rRealAnnual = Math.max(-0.99, ((1 + rNom) / (1 + inf)) - 1);
       const rRealMonthly = Math.pow(1 + rRealAnnual, 1 / 12) - 1;
 
       const coastToday = yearsLeft > 0 ? fireNum / Math.pow(1 + rRealAnnual, yearsLeft) : fireNum;

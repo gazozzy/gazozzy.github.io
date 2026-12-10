@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>True Hourly Wage Calculator — Commute, Taxes &amp; Hidden Job Costs</title>
   <meta name="description" content="Calculate your true net hourly wage after taxes, unpaid commute time, unpaid overtime, and work-related expenses—and find the equivalent 100% remote salary." />
   <link rel="canonical" href="https://usefinmath.com/true-hourly-wage/" />
@@ -654,7 +655,8 @@
 
       const remoteNetEq = trueHr * paidHrsYr;
       const remoteGrossEq = taxPct < 1 ? remoteNetEq / (1 - taxPct) : 0;
-      const payCutSameWage = Math.max(0, salary - remoteGrossEq);
+      const remoteGrossClamped = Math.max(0, remoteGrossEq);
+      const payCutSameWage = Math.max(0, salary - remoteGrossClamped);
 
       els.heroWage.textContent = fmt(trueHr, sym, 2) + " / hr";
       els.heroWage.style.color = trueHr > 0 ? "var(--accent)" : "var(--danger)";
@@ -664,7 +666,11 @@
       els.statHrs.textContent = totalHrsWk.toFixed(1) + " hrs/wk";
       els.statCosts.textContent = fmt(annualCosts, sym, 0) + " / yr";
 
-      els.infoBox.innerHTML = `<strong>Remote Job Equivalent:</strong> A 100% remote job paying <strong>${fmt(Math.max(0, remoteGrossEq), sym, 0)}/yr</strong> (${fmt(payCutSameWage, sym, 0)} less on paper) with zero commute and zero extra work costs delivers the <strong>exact same ${fmt(trueHr, sym, 2)}/hr</strong> true hourly wage—while giving you back <strong>${(commHrsYr + unpaidHrsYr).toFixed(0)} hours</strong> every year.`;
+      if (trueHr < 0) {
+        els.infoBox.innerHTML = `<strong>Negative Net Pay:</strong> Your annual job costs (${fmt(annualCosts, sym)}/yr) exceed your after-tax salary (${fmt(netBeforeCosts, sym)}/yr). Eliminating commute and office expenses would immediately put you ahead by <strong>${fmt(Math.abs(trueNetAnnual), sym)}/yr</strong> while saving <strong>${(commHrsYr + unpaidHrsYr).toFixed(0)} hours</strong> every year.`;
+      } else {
+        els.infoBox.innerHTML = `<strong>Remote Job Equivalent:</strong> A 100% remote job paying <strong>${fmt(remoteGrossClamped, sym, 0)}/yr</strong> (${fmt(payCutSameWage, sym, 0)} less on paper) with zero commute and zero extra work costs delivers the <strong>exact same ${fmt(trueHr, sym, 2)}/hr</strong> true hourly wage—while giving you back <strong>${(commHrsYr + unpaidHrsYr).toFixed(0)} hours</strong> every year.`;
+      }
 
       els.tbody.innerHTML = `
         <tr><td>1. Headline Gross Salary</td><td>${fmt(salary, sym)}</td><td>${paidHrsYr.toLocaleString("en-US", { maximumFractionDigits: 0 })} hrs</td><td>${fmt(headlineHr, sym, 2)}</td></tr>
