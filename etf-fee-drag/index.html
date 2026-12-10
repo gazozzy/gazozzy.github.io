@@ -295,6 +295,14 @@
     }
     footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
     footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+    /* Mobile overflow guard */
+    .grid > *, .card, .form-group, .row-2 > *, .row-3 > *, .asset-row > *, .debt-row > *, .sub-row > *, .goal-row > * { min-width: 0; }
+    input, select, textarea { min-width: 0; max-width: 100%; }
+    .table-wrap, .formula-bar code { max-width: 100%; }
+    @media (max-width: 480px) {
+      .card { padding: 15px; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
