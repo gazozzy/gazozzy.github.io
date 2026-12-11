@@ -295,6 +295,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
 </head>
 <body>
@@ -437,6 +451,14 @@
           <div class="m-val">17.66% YoC</div>
           <p>Annual dividends reach <strong>$8.83/share</strong> ($1,766/yr) with <strong>$17,208</strong> collected in cumulative cash.</p>
         </div>
+      </div>
+    
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>Dividend Growth vs. High Yield: Total-Return &amp; DRIP Crossover Math</strong>
+          See how dividend growth, price appreciation, and account tax location interact with Yield on Cost over 25 years.
+        </div>
+        <a class="guide-callout-link" href="/guides/dividend-drip-growth-vs-high-yield-crossover-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 

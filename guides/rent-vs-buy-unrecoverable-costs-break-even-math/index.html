@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>Rent vs. Buy Break-Even Math: Unrecoverable Costs, the 5% Rule &amp; Rate Sensitivity | FinMath Tools</title>
+  <meta name="description" content="Derive the exact Rent vs. Buy break-even math using unrecoverable ownership costs, the 5% rule, opportunity cost of a 20% down payment, and mortgage rate sensitivity tables." />
+  <link rel="canonical" href="https://usefinmath.com/guides/rent-vs-buy-unrecoverable-costs-break-even-math/" />
+  <meta property="og:title" content="Rent vs. Buy Break-Even Math: Unrecoverable Costs, the 5% Rule &amp; Rate Sensitivity" />
+  <meta property="og:description" content="Compare net worth trajectories of buying vs. renting and investing across 4.5% to 7.5% mortgage rates and price-to-rent ratios using transparent formulas." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://usefinmath.com/guides/rent-vs-buy-unrecoverable-costs-break-even-math/" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Rent vs. Buy Break-Even Math: Unrecoverable Costs, the 5% Rule, and Mortgage Rate Sensitivity",
+    "description": "A formula-driven comparison of renting and investing versus homeownership across unrecoverable costs, transaction friction, mortgage rates, and holding periods.",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "author": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://usefinmath.com/guides/rent-vs-buy-unrecoverable-costs-break-even-math/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://usefinmath.com/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Rent vs. Buy Break-Even Math",
+        "item": "https://usefinmath.com/guides/rent-vs-buy-unrecoverable-costs-break-even-math/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the unrecoverable costs of buying a home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unrecoverable ownership costs are housing expenses that never build equity: mortgage interest, property taxes, homeowners insurance, maintenance and capital repairs, HOA dues, buying and selling closing costs, and the foregone investment return (opportunity cost) on your down payment and closing cash."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the 5% Rule work for comparing rent vs. buy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 5% Rule estimates annual unrecoverable ownership costs at roughly 5% of a home's value (approximately 1% property tax, 1% maintenance, and 3% cost of capital). Multiply the home price by 0.05 and divide by 12 to find a rough monthly rent break-even; however, when mortgage rates exceed 6%–7% or property taxes exceed 1.5%, true unrecoverable costs often exceed 5%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can buying still lose to renting over 30 years at high mortgage rates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When mortgage APRs are high relative to local rents and stock market expected returns, the buyer's higher upfront cash (down payment plus closing fees) and higher monthly cash outflows give the renter a large compounding head start in equities. If starting rent is low relative to the purchase price (a high price-to-rent ratio), the renter's compounded portfolio can stay ahead even after the mortgage is paid off."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does renting only beat buying if you actually invest the difference?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The financial advantage of renting relies on investing both the upfront cash you did not spend on a down payment and closing costs, plus any monthly savings whenever rent is lower than total ownership outflows. If a renter spends that surplus on lifestyle consumption instead of investing it, homeownership usually wins through forced equity savings."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="article-container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link active">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep">/</span>
+      <span>Rent vs. Buy Break-Even Math</span>
+    </nav>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="cat-pill cat-debt">Debt &amp; Real Estate</span>
+          <span>8 min read</span>
+          <span>·</span>
+          <span>Updated December 11, 2026</span>
+        </div>
+        <h1>Rent vs. Buy Break-Even Math: Unrecoverable Costs, the 5% Rule, and Mortgage Rate Sensitivity</h1>
+        <p class="article-lead">
+          Comparing a monthly rent check directly against a monthly mortgage payment is one of the most expensive math shortcuts in personal finance. Rent is the <em>maximum</em> you will pay for shelter in a given month; a mortgage principal-and-interest payment is only the <em>floor</em>. To know whether buying or renting builds more wealth, you must compare both sides on <strong>unrecoverable costs</strong>, <strong>transaction friction</strong>, and <strong>ending net worth</strong> under identical cash-flow discipline.
+        </p>
+      </header>
+
+      <div class="tldr-box">
+        <div class="tldr-title">Key Mathematical Takeaways</div>
+        <ul>
+          <li><strong>Both sides pay unrecoverable costs:</strong> Renters lose rent; homeowners lose mortgage interest, property taxes, insurance, maintenance, round-trip closing fees (often 9% combined), and the opportunity cost of cash locked in equity.</li>
+          <li><strong>Baseline worked case ($400,000 home vs. $2,200/mo rent at 6.5% APR):</strong> With 20% down, 2.2% property/maintenance costs, 3.5% home appreciation, 3.0% rent growth, and 7.5% investment returns, renting leads for the first 10 years—buying does not break even until <strong>Year 11</strong> and finishes <strong>+$23,289</strong> ahead at Year 15.</li>
+          <li><strong>Mortgage rates shift break-even dramatically:</strong> Holding everything else equal on that $400,000 home, buying breaks even in <strong>Year 4</strong> at 4.5% APR, <strong>Year 6</strong> at 5.5% APR, <strong>Year 11</strong> at 6.5% APR, and <strong>never within 30 years</strong> at 7.5% APR.</li>
+          <li><strong>The Price-to-Rent ratio dominates short horizons:</strong> At 6.5% APR, dropping starting rent from $2,600/mo (12.8&times; price-to-rent) to $2,000/mo (16.7&times;) flips a 5-year buyer break-even into a 30-year renter victory.</li>
+        </ul>
+      </div>
+
+      <nav class="toc-box" aria-label="Table of contents">
+        <strong>In This Guide</strong>
+        <ol>
+          <li><a href="#unrecoverable-costs">Unrecoverable Costs &amp; Where the 5% Rule Breaks Down</a></li>
+          <li><a href="#worked-trajectory">30-Year Net Worth Trajectory: $400,000 Home vs. $2,200 Rent</a></li>
+          <li><a href="#rate-sensitivity">Mortgage Rate Sensitivity: 4.5% vs. 5.5% vs. 6.5% vs. 7.5%</a></li>
+          <li><a href="#price-to-rent">Price-to-Rent Sensitivity &amp; The Round-Trip Friction Wall</a></li>
+          <li><a href="#liquidity-behavior">Liquid Net Worth vs. Home Equity (And the Behavioral Caveat)</a></li>
+          <li><a href="#faq">Frequently Asked Questions &amp; Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="unrecoverable-costs">
+        <h2>1. Unrecoverable Costs &amp; Where the 5% Rule Breaks Down</h2>
+        <p>
+          An <strong>unrecoverable cost</strong> is any housing dollar that leaves your balance sheet permanently without creating equity. For a renter, the calculation is simple: rent (plus modest renters insurance) is 100% unrecoverable. For a homeowner, principal repayment is a transfer from cash to home equity—not an expense—but five other costs are permanently unrecoverable:
+        </p>
+        <ul>
+          <li><strong>Mortgage interest:</strong> Front-loaded in early years (at 6.5% on a $320,000 30-year loan, 86% of Year-1 P&amp;I goes straight to interest).</li>
+          <li><strong>Property taxes, homeowners insurance, and HOA dues:</strong> Recurring costs that typically rise alongside home values.</li>
+          <li><strong>Maintenance and capital replacements:</strong> Roofs, HVAC systems, plumbing, appliances, and exterior upkeep average roughly 1% of home value per year over long horizons.</li>
+          <li><strong>Round-trip transaction friction:</strong> Typically 2%–4% in upfront buying closing costs plus 5%–6% in agent commissions and selling costs when you exit.</li>
+          <li><strong>Opportunity cost of equity:</strong> Every dollar tied up in a down payment and closing fees forfeits the expected return it could have earned in a diversified equity/bond portfolio, minus the home's own expected appreciation.</li>
+        </ul>
+
+        <div class="formula-box">
+          <div class="f-title">The 5% Rule Shortcut vs. Full Net Worth Equivalence</div>
+          <code>Rough Annual Unrecoverable Cost &approx; Home Price &times; (Property Tax % + Maintenance % + Weighted Cost of Capital %)</code>
+          <code>Buyer Net Worth(t)  = Home Value(t) &times; (1 &minus; Sell Cost %) &minus; Remaining Loan(t) + Buyer Side Portfolio(t)</code>
+          <code>Renter Net Worth(t) = Compounded Upfront Cash(t) + Compounded Monthly Cash-Flow Savings(t)</code>
+          <p class="f-note">Note: Our simulator invests every dollar of monthly cash-flow difference into the side portfolio of whichever party pays less in that month, ensuring an exact apples-to-apples cash outflow comparison.</p>
+        </div>
+
+        <p>
+          Portfolio manager Ben Felix popularized the <strong>5% Rule</strong> as a quick mental benchmark: assume roughly 1% property tax, 1% maintenance, and 3% blended cost of capital (interest on debt plus equity opportunity cost minus real home appreciation). On a $400,000 home, <code>$400,000 &times; 0.05 &divide; 12 = $1,667/month</code>. However, the 5% benchmark was calibrated to a ~3%–4% mortgage era. When mortgage rates sit at 6.5%–7.5% or local property taxes plus insurance and maintenance reach 2.2%–3.0%, annual unrecoverable costs often climb to <strong>6%–7% of home value</strong>, making a full multi-year cash-flow model far more accurate than any fixed rule of thumb.
+        </p>
+      </section>
+
+      <section id="worked-trajectory">
+        <h2>2. 30-Year Net Worth Trajectory: $400,000 Home vs. $2,200 Rent</h2>
+        <p>
+          To see how these forces interact over time, consider the exact default scenario in our <a href="/rent-vs-buy/">Rent vs. Buy Break-Even Simulator</a>:
+        </p>
+        <ul>
+          <li><strong>Home Purchase:</strong> $400,000 price, 20% down ($80,000), 3.0% buying closing costs ($12,000) &rarr; <strong>$92,000 upfront cash</strong>; $320,000 mortgage at <strong>6.5% APR</strong> for 30 years ($2,023/mo P&amp;I).</li>
+          <li><strong>Ownership Ongoing Costs &amp; Exit:</strong> 2.2%/yr combined property tax, insurance, and maintenance ($733/mo in Year 1 &rarr; <strong>$2,756/mo total Year-1 outflow</strong>); 3.5%/yr home appreciation; 6.0% selling cost.</li>
+          <li><strong>Renting &amp; Investing Alternative:</strong> $2,200/mo starting rent growing at 3.0%/yr; $92,000 upfront cash plus monthly savings invested at <strong>7.5%/yr</strong> nominal return (compounded monthly). Whenever rent later exceeds total ownership outflow, the buyer invests that surplus at the same 7.5%/yr.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Monthly Rent</th>
+                <th class="num">Buyer Net Worth</th>
+                <th class="num">Renter Portfolio</th>
+                <th class="num">Buying Advantage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Year 1</td>
+                <td class="num">$2,200</td>
+                <td class="num">$72,736</td>
+                <td class="num">$105,940</td>
+                <td class="bad">&minus;$33,204</td>
+              </tr>
+              <tr>
+                <td>Year 3</td>
+                <td class="num">$2,334</td>
+                <td class="num">$108,343</td>
+                <td class="num">$135,501</td>
+                <td class="bad">&minus;$27,158</td>
+              </tr>
+              <tr>
+                <td>Year 5</td>
+                <td class="num">$2,476</td>
+                <td class="num">$147,014</td>
+                <td class="num">$167,494</td>
+                <td class="bad">&minus;$20,480</td>
+              </tr>
+              <tr>
+                <td>Year 7</td>
+                <td class="num">$2,627</td>
+                <td class="num">$189,044</td>
+                <td class="num">$202,183</td>
+                <td class="bad">&minus;$13,139</td>
+              </tr>
+              <tr>
+                <td>Year 10</td>
+                <td class="num">$2,871</td>
+                <td class="num">$259,100</td>
+                <td class="num">$259,929</td>
+                <td class="warn">&minus;$829</td>
+              </tr>
+              <tr>
+                <td>Year 15</td>
+                <td class="num">$3,328</td>
+                <td class="num">$399,558</td>
+                <td class="num">$376,268</td>
+                <td class="good">+$23,289</td>
+              </tr>
+              <tr>
+                <td>Year 20</td>
+                <td class="num">$3,858</td>
+                <td class="num">$592,065</td>
+                <td class="num">$540,182</td>
+                <td class="good">+$51,883</td>
+              </tr>
+              <tr>
+                <td>Year 30</td>
+                <td class="num">$5,184</td>
+                <td class="num">$1,232,350</td>
+                <td class="num">$1,113,332</td>
+                <td class="good">+$119,018</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Look closely at <strong>Year 1</strong>: the buyer puts $92,000 cash into the transaction, yet after accounting for 3% buying fees and 6% selling costs upon resale, immediate realizable home equity is only <strong>$72,736</strong>—creating an instant <strong>&minus;$33,204 net worth hole</strong> against the renter's $105,940 invested portfolio. Because fixed P&amp;I stays locked at $2,023/mo while rent compounds at 3%/yr (crossing $3,328/mo by Year 15 and $5,184/mo by Year 30), buying gradually catches up, crosses into positive territory in <strong>Year 11</strong>, and eventually builds a <strong>$176,995 side investment portfolio</strong> on top of $1,055,354 in net home equity by Year 30.
+        </p>
+
+        <div class="cta-strip">
+          <div class="cta-text">
+            <strong>Test Your Exact Local Home Price &amp; Rent</strong>
+            <span>Plug in your actual property tax rate, expected holding period, and mortgage quote to see your exact break-even year.</span>
+          </div>
+          <a class="cta-btn" href="/rent-vs-buy/">Open Rent vs. Buy Simulator &rarr;</a>
+        </div>
+      </section>
+
+      <section id="rate-sensitivity">
+        <h2>3. Mortgage Rate Sensitivity: 4.5% vs. 5.5% vs. 6.5% vs. 7.5%</h2>
+        <p>
+          Nothing moves the Rent vs. Buy break-even horizon faster than the mortgage interest rate. Holding the exact same $400,000 home, $2,200 starting rent, 2.2% property cost, 3.5% appreciation, and 7.5% investment return constant, watch what happens as the 30-year mortgage APR climbs in 1-percentage-point steps:
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>30-Yr Mortgage APR</th>
+                <th class="num">Year-1 Buy Outflow</th>
+                <th class="num">Break-Even Year</th>
+                <th class="num">Year-10 Buy Adv.</th>
+                <th class="num">Year-15 Buy Adv.</th>
+                <th class="num">Year-30 Buy Adv.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>4.5% APR</td>
+                <td class="num">$2,355 / mo</td>
+                <td class="good">Year 4</td>
+                <td class="good">+$84,593</td>
+                <td class="good">+$173,550</td>
+                <td class="good">+$633,754</td>
+              </tr>
+              <tr>
+                <td>5.5% APR</td>
+                <td class="num">$2,550 / mo</td>
+                <td class="good">Year 6</td>
+                <td class="good">+$42,428</td>
+                <td class="good">+$99,768</td>
+                <td class="good">+$382,909</td>
+              </tr>
+              <tr>
+                <td>6.5% APR (Baseline)</td>
+                <td class="num">$2,756 / mo</td>
+                <td class="warn">Year 11</td>
+                <td class="warn">&minus;$829</td>
+                <td class="good">+$23,289</td>
+                <td class="good">+$119,018</td>
+              </tr>
+              <tr>
+                <td>7.5% APR</td>
+                <td class="num">$2,971 / mo</td>
+                <td class="bad">Never (&gt;30 yrs)</td>
+                <td class="bad">&minus;$45,005</td>
+                <td class="bad">&minus;$55,516</td>
+                <td class="bad">&minus;$156,636</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          That table explains why generational housing advice breaks down when interest regimes shift. At <strong>4.5% APR</strong>, Year-1 ownership costs ($2,355/mo) barely exceed $2,200 rent, so leveraged appreciation overcomes closing friction in just <strong>4 years</strong>. At <strong>7.5% APR</strong>, the buyer spends $771/mo more than the renter in Year 1—giving the renter so much extra investable cash early on that buying <strong>never catches up across a full 30-year mortgage</strong> unless you later refinance to a materially lower rate (which you can model with our <a href="/loan-payoff-calculator/">Loan Payoff Calculator</a> and <a href="/recast-vs-refinance/">Recast vs. Refinance Comparator</a>).
+        </p>
+      </section>
+
+      <section id="price-to-rent">
+        <h2>4. Price-to-Rent Sensitivity &amp; The Round-Trip Friction Wall</h2>
+        <p>
+          Even at the exact same 6.5% mortgage rate, real estate markets vary wildly in how expensive purchase prices are relative to comparable rents. Investors measure this using the <strong>Price-to-Rent Ratio</strong>: <code>Home Price &divide; Annual Rent</code>. On our $400,000 baseline home at 6.5% APR:
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Starting Monthly Rent</th>
+                <th class="num">Price-to-Rent Ratio</th>
+                <th class="num">Break-Even Year</th>
+                <th class="num">Year-5 Buy Adv.</th>
+                <th class="num">Year-10 Buy Adv.</th>
+                <th class="num">Year-15 Buy Adv.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$1,800 / mo</td>
+                <td class="num">18.5&times;</td>
+                <td class="bad">Never (&gt;30 yrs)</td>
+                <td class="bad">&minus;$50,958</td>
+                <td class="bad">&minus;$79,917</td>
+                <td class="bad">&minus;$131,211</td>
+              </tr>
+              <tr>
+                <td>$2,000 / mo</td>
+                <td class="num">16.7&times;</td>
+                <td class="bad">Never (&gt;30 yrs)</td>
+                <td class="bad">&minus;$35,719</td>
+                <td class="bad">&minus;$40,373</td>
+                <td class="bad">&minus;$53,961</td>
+              </tr>
+              <tr>
+                <td>$2,200 / mo (Baseline)</td>
+                <td class="num">15.2&times;</td>
+                <td class="warn">Year 11</td>
+                <td class="bad">&minus;$20,480</td>
+                <td class="warn">&minus;$829</td>
+                <td class="good">+$23,289</td>
+              </tr>
+              <tr>
+                <td>$2,600 / mo</td>
+                <td class="num">12.8&times;</td>
+                <td class="good">Year 5</td>
+                <td class="good">+$9,998</td>
+                <td class="good">+$78,258</td>
+                <td class="good">+$177,789</td>
+              </tr>
+              <tr>
+                <td>$3,000 / mo</td>
+                <td class="num">11.1&times;</td>
+                <td class="good">Year 3</td>
+                <td class="good">+$40,476</td>
+                <td class="good">+$157,345</td>
+                <td class="good">+$332,289</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Notice two sharp structural thresholds at 6.5% APR:
+        </p>
+        <ul>
+          <li><strong>Below ~13&times; Price-to-Rent (e.g., $2,600+ rent on a $400k home):</strong> Buying overcomes round-trip closing costs within 3 to 5 years and compounds a large long-term lead.</li>
+          <li><strong>Above ~16.5&times; Price-to-Rent (common in coastal metros like San Francisco, Seattle, New York, or Vancouver):</strong> Even a 15- to 30-year stay can favor disciplined renting and investing unless local home appreciation materially outpaces long-run averages or interest rates fall substantially.</li>
+        </ul>
+      </section>
+
+      <section id="liquidity-behavior">
+        <h2>5. Liquid Net Worth vs. Home Equity (And the Behavioral Caveat)</h2>
+        <p>
+          Even when two households finish Year 15 with roughly $390,000 in total net worth, their <strong>balance sheet flexibility</strong> looks completely different. In our baseline Year-15 snapshot, <strong>99.5% of the buyer's $399,558 net worth is locked inside illiquid home equity</strong> ($397,743 equity + $1,815 side investments), whereas <strong>100% of the renter's $376,268 net worth sits in liquid, income-producing financial assets</strong>. Tracking both numbers separately in our <a href="/net-worth-calculator/">Net Worth &amp; Asset Allocation Calculator</a> prevents the classic "house-rich, cash-poor" trap.
+        </p>
+
+        <div class="two-col">
+          <div class="mini-card mc-good">
+            <h3>Where Buying Wins in Real Life</h3>
+            <p><strong>Forced savings &amp; inflation hedge:</strong> A 30-year fixed mortgage locks your largest living expense in nominal dollars while compelling monthly principal paydown. For households that would otherwise spend monthly cash surpluses rather than auto-investing them, homeownership acts as an effective behavioral wealth engine.</p>
+          </div>
+          <div class="mini-card mc-warn">
+            <h3>Where Renting Wins in Real Life</h3>
+            <p><strong>Career mobility &amp; capped risk:</strong> If there is a meaningful chance you will relocate within 5 years for a higher-paying job, avoiding 9% round-trip closing costs protects tens of thousands of dollars—and a surprise $18,000 roof or foundation repair is your landlord's liability, not yours.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Important Model Assumptions:</strong> The tables above exclude potential U.S. mortgage interest tax deductions (which only help taxpayers whose itemized deductions exceed the 2026 standard deduction of $16,100 single / $32,200 married filing jointly) and exclude capital gains taxes on the renter's taxable brokerage account (while noting U.S. primary residences receive a $250k/$500k Section 121 capital gains exclusion). Depending on your tax bracket and whether you invest inside tax-advantaged accounts (401(k)/IRA/Roth), after-tax investment returns can shift break-even by 1 to 3 years.
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Does renting really only beat buying if I invest the difference?</summary>
+            <p>Yes. Every Rent vs. Buy model assumes identical total cash outflows for both households. If renting saves you $550/month plus $92,000 upfront and you invest that exact difference in broad index funds, renting can outperform buying in high-rate or high price-to-rent markets. If you spend the monthly savings on dining or travel instead, the homeowner's forced principal paydown will almost always finish ahead.</p>
+          </details>
+          <details>
+            <summary>Why is 3.5% used for long-run home appreciation instead of recent boom years?</summary>
+            <p>Historical U.S. residential real estate data (such as the S&amp;P CoreLogic Case-Shiller National Home Price Index) shows long-run home prices have appreciated roughly 0.5% to 1.5% above consumer inflation over multi-decade windows—around 3.0%–4.0% nominal—despite dramatic local boom and bust cycles.</p>
+          </details>
+          <details>
+            <summary>What if I plan to refinance later when mortgage rates drop?</summary>
+            <p>Refinancing can shorten a buyer's break-even timeline, but it is not free: refinancing typically adds 2%–3% of the loan balance in closing costs and carries no guarantee on future rate timing. Base your purchase decision on numbers you can comfortably afford at today's quoted rate, and treat a future refinance as upside rather than a requirement.</p>
+          </details>
+          <details>
+            <summary>How does home equity count toward my retirement (FIRE) number?</summary>
+            <p>Primary residence equity boosts your total net worth and lowers your housing expense once paid off, but you cannot spend drywall at the grocery store without selling, downsizing, or borrowing against it. Keep liquid investable assets separated from home equity when sizing your retirement portfolio.</p>
+          </details>
+        </div>
+
+        <h3>Sources &amp; Primary Methodology</h3>
+        <ul>
+          <li>
+            <strong>Federal Reserve Bank of St. Louis (FRED) / S&amp;P Dow Jones Indices.</strong>
+            <a href="https://fred.stlouisfed.org/series/CSUSHPINSA" target="_blank" rel="noopener noreferrer">"S&amp;P CoreLogic Case-Shiller U.S. National Home Price Index (CSUSHPINSA)."</a>
+            Long-run nominal U.S. home price appreciation series.
+          </li>
+          <li>
+            <strong>Freddie Mac Primary Mortgage Market Survey (PMMS).</strong>
+            <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener noreferrer">"Weekly 30-Year Fixed-Rate Mortgage Average in the United States."</a>
+            Historical benchmark mortgage rates.
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/publications/p523" target="_blank" rel="noopener noreferrer">"Publication 523: Selling Your Home (Section 121 Exclusion)"</a> and
+            <a href="https://www.irs.gov/publications/p936" target="_blank" rel="noopener noreferrer">"Publication 936: Home Mortgage Interest Deduction."</a>
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="related-box">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/rent-vs-buy/">
+          <strong>Rent vs. Buy Simulator &rarr;</strong>
+          <span>Run your own home price, mortgage rate, rent growth, and investment return assumptions.</span>
+        </a>
+        <a class="related-card" href="/net-worth-calculator/">
+          <strong>Net Worth Calculator &rarr;</strong>
+          <span>Separate liquid investable assets from home equity on your personal balance sheet.</span>
+        </a>
+        <a class="related-card" href="/loan-payoff-calculator/">
+          <strong>Loan Payoff Calculator &rarr;</strong>
+          <span>See how extra principal payments or a lump sum shorten your mortgage and cut interest.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

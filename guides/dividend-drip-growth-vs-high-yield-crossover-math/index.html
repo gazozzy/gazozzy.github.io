@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>Dividend Growth vs. High Yield Under DRIP: Crossover &amp; Tax-Drag Math | FinMath Tools</title>
+  <meta name="description" content="Exact quarterly DRIP math comparing dividend-growth stocks against high-yield portfolios across total wealth, annual cash-flow crossover timelines, and 0% vs. 15% vs. 24% dividend taxes." />
+  <link rel="canonical" href="https://usefinmath.com/guides/dividend-drip-growth-vs-high-yield-crossover-math/" />
+  <meta property="og:title" content="Dividend Growth vs. High Yield Under DRIP: Crossover &amp; Tax-Drag Math" />
+  <meta property="og:description" content="Why total-return crossover and dividend-income crossover happen decades apart under DRIP—and how annual dividend taxes reshape both paths." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://usefinmath.com/guides/dividend-drip-growth-vs-high-yield-crossover-math/" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dividend Growth vs. High Yield Under DRIP: Crossover Timelines, Tax Drag, and Total-Return Math",
+    "description": "A transparent quarterly DRIP analysis comparing dividend growth, flat high yield, and eroding yield traps across total portfolio value, annual cash flow, and tax-location drag.",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "author": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://usefinmath.com/guides/dividend-drip-growth-vs-high-yield-crossover-math/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://usefinmath.com/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Dividend Growth vs. High Yield Math",
+        "item": "https://usefinmath.com/guides/dividend-drip-growth-vs-high-yield-crossover-math/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does a dividend-growth portfolio always beat a high-yield portfolio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Outcomes depend on total return (starting yield plus share price appreciation), dividend sustainability, tax rate, and holding period. Over short 5- to 10-year horizons or in tax-free accounts, a sustainable 7.5% high-yield holding can produce more immediate cash flow and even match or slightly lead a 3% grower before compounding growth takes over in later decades."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the dividend-income crossover take much longer than the total-wealth crossover under DRIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When high-yield dividends are reinvested quarterly into flat-priced shares, your share count compounds rapidly—keeping annual cash dividends higher for 20+ years even after a dividend-growth portfolio overtakes it in total account value. However, the investor with the larger total portfolio can always reallocate into higher-yielding assets later to unlock higher income immediately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does dividend tax drag hurt high-yield investments more than dividend growers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every dividend distribution in a taxable brokerage account is taxed in the year paid—even when automatically reinvested via DRIP—whereas share price appreciation compounds tax-deferred until sold. A high-yield asset taxed at ordinary income rates (e.g., 24% on REITs or covered-call ETFs) loses substantially more compounding velocity than a lower-yield stock generating qualified dividends (15%) and unrealized capital gains."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Yield on Cost (YoC) and what is its limitation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yield on Cost divides your current annual dividend income by your original purchase cost basis. It is useful for tracking how dividend growth compounds against your original capital, but it should never override current market yield and total return when deciding whether to keep or reallocate capital today."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="article-container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link active">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep">/</span>
+      <span>Dividend Growth vs. High Yield Math</span>
+    </nav>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="cat-pill cat-housing">Investing &amp; Portfolio</span>
+          <span>8 min read</span>
+          <span>·</span>
+          <span>Updated December 11, 2026</span>
+        </div>
+        <h1>Dividend Growth vs. High Yield Under DRIP: Crossover Timelines, Tax Drag, and Total-Return Math</h1>
+        <p class="article-lead">
+          Income investors face a classic choice: buy a <strong>3.0% dividend grower</strong> with strong earnings appreciation, or buy a <strong>7.5%–8.5% high-yield asset</strong> for immediate cash flow? Many oversimplified guides claim dividend growth always wins within a decade. Running the exact quarterly Dividend Reinvestment Plan (DRIP) math reveals a sharper, more nuanced truth: <strong>total-wealth crossover</strong> and <strong>cash-dividend crossover</strong> happen on completely different timelines—and tax location can swing 25-year outcomes by over $200,000.
+        </p>
+      </header>
+
+      <div class="tldr-box">
+        <div class="tldr-title">Key Mathematical Takeaways</div>
+        <ul>
+          <li><strong>Total wealth vs. cash-flow crossover are separate events:</strong> Investing $25,000 upfront + $500/month ($175,000 contributed over 25 years) at a 15% qualified dividend tax rate, a <strong>3% Grower</strong> (8% dividend growth, 5% price growth) leads a <strong>7.5% Flat High-Yielder</strong> (1% dividend growth, 1% price growth) in total portfolio value from <strong>Year 1</strong>—finishing <strong>$746,336 vs. $584,514 (+$161,822)</strong>—yet the high-yielder's DRIP cash dividend stays higher until <strong>Year 26</strong>.</li>
+          <li><strong>DRIP does the heavy lifting for high yield, but only if payouts survive:</strong> Without reinvesting dividends, the 7.5% Flat portfolio finishes Year 25 at $378,379 ($12,644/yr income) vs. $584,514 ($35,341/yr) with DRIP. If a high-yielder is a <strong>Yield Trap</strong> (8.5% yield, &minus;2% dividend cuts, &minus;1.5% price erosion), 25-year DRIP wealth plunges to <strong>$403,221</strong>.</li>
+          <li><strong>Annual tax drag hits high yield far harder:</strong> Moving the 7.5% High-Yielder from a <strong>0% tax-free account</strong> ($718,641) to a <strong>24% ordinary-income taxable account</strong> ($517,655) destroys <strong>$200,986 (&minus;28.0%)</strong> in terminal wealth—compared to &minus;11.6% for the 3% Grower at 15% qualified tax.</li>
+          <li><strong>Center your decision on total return, not headline yield:</strong> Dividends are not free money; when a stock pays a dividend, its share price drops by the distribution amount on the ex-dividend date.</li>
+        </ul>
+      </div>
+
+      <nav class="toc-box" aria-label="Table of contents">
+        <strong>In This Guide</strong>
+        <ol>
+          <li><a href="#three-engines">The Three Compounding Engines of DRIP (And Total-Return Reality)</a></li>
+          <li><a href="#four-profiles">25-Year Worked Comparison: Grower vs. High Yield vs. Yield Trap</a></li>
+          <li><a href="#two-crossovers">Why Total-Wealth Crossover and Income Crossover Happen Decades Apart</a></li>
+          <li><a href="#tax-location">Account Location: How 0% vs. 15% vs. 24% Tax Drag Reshapes DRIP</a></li>
+          <li><a href="#when-each-wins">When High Yield Makes Sense vs. When Dividend Growth Wins</a></li>
+          <li><a href="#faq">Frequently Asked Questions &amp; Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="three-engines">
+        <h2>1. The Three Compounding Engines of DRIP (And Total-Return Reality)</h2>
+        <p>
+          Every dividend-reinvesting portfolio compounds through three interacting variables—the exact three engines modeled quarterly inside our <a href="/dividend-drip/">Dividend Snowball (DRIP) Calculator</a>:
+        </p>
+        <ol>
+          <li><strong>Quarterly Share Accumulation:</strong> Both new monthly contributions (<code>qContrib = monthly &times; 3</code>) and after-tax quarterly dividends (<code>shares &times; (DPS &divide; 4) &times; (1 &minus; tax)</code>) buy additional shares at the current share price.</li>
+          <li><strong>Annual Dividend-Per-Share (DPS) Growth:</strong> Companies that raise cash payouts faster than inflation expand your income stream even without adding new capital.</li>
+          <li><strong>Share Price Appreciation:</strong> Rising share prices build capital gains (untaxed until sold), though higher share prices also mean each reinvested dividend buys slightly fewer new shares per quarter.</li>
+        </ol>
+
+        <div class="formula-box">
+          <div class="f-title">Exact Quarterly DRIP Step &amp; Yield-on-Cost Formula</div>
+          <code>Quarterly Price Factor = (1 + Annual Price Growth)<sup>0.25</sup></code>
+          <code>Reinvested Shares(q)   = [ Shares &times; (DPS &divide; 4) &times; (1 &minus; Div Tax) ] &divide; Share Price(q)</code>
+          <code>Yield on Cost (YoC)    = Annual Net Dividend Income &divide; Total Cash Contributed</code>
+          <p class="f-note">Note: Total return is driven by the sum of dividend yield plus capital appreciation—never yield alone. As Miller &amp; Modigliani (1961) established, in a frictionless market paying a dividend transfers value from share price to cash; real-world differences arise from taxes, underlying business earnings growth, and reinvestment discipline.</p>
+        </div>
+      </section>
+
+      <section id="four-profiles">
+        <h2>2. 25-Year Worked Comparison: Grower vs. High Yield vs. Yield Trap</h2>
+        <p>
+          Using the exact engine of our <a href="/dividend-drip/">Dividend Snowball (DRIP) Calculator</a>, suppose an investor starts with <strong>$25,000</strong> and contributes <strong>$500/month</strong> ($6,000/yr) for 25 years (<strong>$175,000 total cash contributed</strong>), reinvesting 100% of after-tax dividends quarterly across four realistic asset profiles:
+        </p>
+        <ul>
+          <li><strong>Dividend Grower (15% qualified tax):</strong> 3.0% starting yield, +8.0%/yr dividend growth, +5.0%/yr share price growth.</li>
+          <li><strong>Balanced Core (15% qualified tax — calculator default):</strong> 3.5% starting yield, +6.0%/yr dividend growth, +5.0%/yr share price growth.</li>
+          <li><strong>High-Yield Flat (15% qualified tax):</strong> 7.5% starting yield, +1.0%/yr dividend growth, +1.0%/yr share price growth.</li>
+          <li><strong>Eroding Yield Trap (15% qualified tax):</strong> 8.5% starting yield, &minus;2.0%/yr dividend cuts, &minus;1.5%/yr share price erosion.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Horizon (Cash In)</th>
+                <th class="num">3% Grower (Bal / Net Div)</th>
+                <th class="num">3.5% Balanced (Bal / Net Div)</th>
+                <th class="num">7.5% Flat (Bal / Net Div)</th>
+                <th class="num">8.5% Trap (Bal / Net Div)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Year 1 ($31k)</td>
+                <td class="num">$33,188 / $739</td>
+                <td class="num">$33,315 / $863</td>
+                <td class="num">$33,168 / $1,874</td>
+                <td class="num">$32,690 / $2,133</td>
+              </tr>
+              <tr>
+                <td>Year 5 ($55k)</td>
+                <td class="num">$73,136 / $1,893</td>
+                <td class="num">$74,018 / $2,072</td>
+                <td class="num">$72,495 / $4,262</td>
+                <td class="bad">$68,036 / $4,523</td>
+              </tr>
+              <tr>
+                <td>Year 10 ($85k)</td>
+                <td class="num">$145,663 / $4,399</td>
+                <td class="num">$147,377 / $4,390</td>
+                <td class="num">$140,848 / $8,410</td>
+                <td class="bad">$124,134 / $8,179</td>
+              </tr>
+              <tr>
+                <td>Year 15 ($115k)</td>
+                <td class="good">$258,653 / $9,029</td>
+                <td class="num">$258,341 / $8,117</td>
+                <td class="num">$239,216 / $14,381</td>
+                <td class="bad">$196,287 / $12,708</td>
+              </tr>
+              <tr>
+                <td>Year 20 ($145k)</td>
+                <td class="good">$440,967 / $17,726</td>
+                <td class="num">$427,898 / $14,133</td>
+                <td class="num">$380,782 / $22,974</td>
+                <td class="bad">$287,979 / $18,262</td>
+              </tr>
+              <tr>
+                <td>Year 25 ($175k)</td>
+                <td class="good">$746,336 / $34,479</td>
+                <td class="num">$689,569 / $23,906</td>
+                <td class="num">$584,514 / $35,341</td>
+                <td class="bad">$403,221 / $25,010</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cta-strip">
+          <div class="cta-text">
+            <strong>Model Your Own Dividend Yield, Growth &amp; Tax Rate</strong>
+            <span>Compare DRIP vs. No-DRIP compounding and track Yield on Cost year by year.</span>
+          </div>
+          <a class="cta-btn" href="/dividend-drip/">Open Dividend DRIP Calculator &rarr;</a>
+        </div>
+      </section>
+
+      <section id="two-crossovers">
+        <h2>3. Why Total-Wealth Crossover and Income Crossover Happen Decades Apart</h2>
+        <p>
+          Look carefully at the Year-20 and Year-25 rows above—they expose a misconception repeated on countless dividend blogs:
+        </p>
+        <ul>
+          <li><strong>Total Portfolio Value Crosses Immediately (Taxable) or in Year 13 (Tax-Free):</strong> At 15% tax, the 3% Grower's combined appreciation + rising dividends produce a larger total account value from Year 1 onward, building a <strong>+$161,822 wealth lead</strong> over the 7.5% Flat fund by Year 25 ($746,336 vs. $584,514) and a <strong>+$343,115 lead</strong> over the eroding 8.5% Yield Trap.</li>
+          <li><strong>Pure DRIP Cash Income Takes 21 to 26 Years to Cross:</strong> Because the 7.5% Flat fund starts with 2.5&times; the yield and reinvests dividends into flat-priced shares, its raw annual dividend stays ahead of the 3% Grower until <strong>Year 26</strong> (or <strong>Year 22</strong> if the high-yielder is taxed at 24% ordinary income, and <strong>Year 21</strong> against the eroding Yield Trap).</li>
+          <li><strong>The Total-Return Bridge:</strong> Why does total wealth still win even before Year 26? Because wealth is fungible. At Year 20, the 3% Grower investor holds <strong>$440,967</strong> vs. the Yield Trap investor's <strong>$287,979</strong>. If the Grower investor retires in Year 20 and rotates into a diversified 5% income portfolio, they immediately unlock <strong>$22,048/yr</strong> in sustainable income—beating the Yield Trap's $18,262/yr while keeping $152,988 more principal intact.</li>
+        </ul>
+        <p>
+          You can also check how dividend growth alone lifts your income relative to your original purchase price without new monthly contributions in our <a href="/yield-on-cost/">Dividend Yield on Cost (YoC) Calculator</a>—just remember to evaluate holdings on <em>today's</em> market value and forward total return, not nostalgic past cost basis.
+        </p>
+      </section>
+
+      <section id="tax-location">
+        <h2>4. Account Location: How 0% vs. 15% vs. 24% Tax Drag Reshapes DRIP</h2>
+        <p>
+          Under U.S. IRS rules, automatically reinvesting dividends via DRIP in a taxable brokerage account <strong>still creates a taxable event every single year</strong>. Worse, many popular high-yield vehicles—including REITs, BDCs, bond funds, and certain covered-call ETFs—distribute <strong>non-qualified (ordinary) income</strong> taxed at your marginal bracket (e.g., 22%–37%) rather than the 15% qualified dividend rate. Look at the 25-year impact on our exact $25,000 + $500/month scenario:
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Strategy &amp; Tax Treatment (25 Years, DRIP)</th>
+                <th class="num">Year-25 Net Div</th>
+                <th class="num">Year-25 Portfolio</th>
+                <th class="num">Tax Drag vs. 0% Account</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3.0% Grower — Tax-Free (0%, Roth/IRA)</td>
+                <td class="num">$45,678 / yr</td>
+                <td class="good">$844,530</td>
+                <td class="num">Baseline</td>
+              </tr>
+              <tr>
+                <td>3.0% Grower — Taxable Qualified (15%)</td>
+                <td class="num">$34,479 / yr</td>
+                <td class="num">$746,336</td>
+                <td class="warn">&minus;$98,194 (&minus;11.6%)</td>
+              </tr>
+              <tr>
+                <td>7.5% High-Yield Flat — Tax-Free (0%, Roth/IRA)</td>
+                <td class="num">$50,808 / yr</td>
+                <td class="good">$718,641</td>
+                <td class="num">Baseline</td>
+              </tr>
+              <tr>
+                <td>7.5% High-Yield Flat — Taxable Qualified (15%)</td>
+                <td class="num">$35,341 / yr</td>
+                <td class="num">$584,514</td>
+                <td class="warn">&minus;$134,127 (&minus;18.7%)</td>
+              </tr>
+              <tr>
+                <td>7.5% High-Yield Flat — Taxable Ordinary (24%)</td>
+                <td class="num">$28,085 / yr</td>
+                <td class="bad">$517,655</td>
+                <td class="bad">&minus;$200,986 (&minus;28.0%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Two practical asset-location takeaways jump straight off the table:
+        </p>
+        <ul>
+          <li><strong>Shelter high-yield, ordinary-income funds inside tax-advantaged accounts:</strong> Holding a 7.5% REIT or income ETF inside a taxable 24% bracket forfeits <strong>$200,986 (28%)</strong> of 25-year wealth to annual tax drag—and notice that in a <strong>0% tax-free account</strong>, the 7.5% Flat portfolio actually beats the 3% Grower in total value for the first <strong>12 years</strong> ($152,694 vs. $151,145 at Year 10) before the Grower pulls ahead in Year 13!</li>
+          <li><strong>Check fund fees alongside taxes:</strong> Many specialty high-yield and covered-call ETFs also charge 0.35%–0.75% expense ratios. Quantify how ongoing fund fees stack on top of tax drag in our <a href="/etf-fee-drag/">ETF Expense Ratio Fee Drag Calculator</a>.</li>
+        </ul>
+      </section>
+
+      <section id="when-each-wins">
+        <h2>5. When High Yield Makes Sense vs. When Dividend Growth Wins</h2>
+        <div class="two-col">
+          <div class="mini-card mc-good">
+            <h3>When Dividend Growth / Total Return Wins</h3>
+            <p><strong>15+ year horizon or taxable account:</strong> You do not need current cash flow today, want most of your compounding deferred as unrealized capital gains, and care about growing purchasing power faster than inflation over multi-decade horizons.</p>
+          </div>
+          <div class="mini-card mc-warn">
+            <h3>When Sustainable High Yield Can Fit</h3>
+            <p><strong>Short horizon (under 10 years) or tax-sheltered retirement income:</strong> You are already spending portfolio distributions inside a Roth/IRA, want higher Year-1 cash flow without selling shares during temporary market dips, and verify that payout ratios are covered by real cash flow (avoiding NAV-eroding yield traps).</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Model Transparency Note:</strong> Our DRIP simulator models constant annual price and dividend growth rates to isolate compounding mechanics cleanly. Real equities experience volatility, recessions, and occasional dividend cuts—high starting yields (&gt;7%–8%) often signal market skepticism about payout sustainability, so always verify free-cash-flow payout ratios alongside projected returns.
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Do reinvested DRIP dividends raise my cost basis for capital gains taxes later?</summary>
+            <p>Yes. In a taxable U.S. brokerage account, each quarterly reinvested dividend is taxed in the year paid, and that reinvested amount creates a new tax lot that increases your total cost basis—so you are not taxed a second time on those reinvested dollars when you eventually sell the shares.</p>
+          </details>
+          <details>
+            <summary>Why is No-DRIP ending wealth so much lower in high-yield funds?</summary>
+            <p>In the 7.5% Flat profile at 15% tax, holding dividends as uninvested cash instead of reinvesting cuts Year-25 wealth from <strong>$584,514</strong> down to <strong>$378,379</strong> (&minus;$206,135) and slashes Year-25 annual dividends from <strong>$35,341</strong> down to <strong>$12,644</strong>—because almost the entire return of a high-yield asset comes from distributions rather than share price growth.</p>
+          </details>
+          <details>
+            <summary>What makes a stock or ETF a "Yield Trap"?</summary>
+            <p>A yield trap occurs when a stock's dividend yield spikes simply because its share price collapsed due to deteriorating earnings or excessive debt. If free cash flow cannot cover the payout, management eventually cuts the dividend—hitting investors with both falling income and permanent capital loss.</p>
+          </details>
+          <details>
+            <summary>Is a 0% dividend growth stock better than a 3% dividend grower in a taxable account?</summary>
+            <p>From a pure tax-efficiency perspective, retaining earnings for share buybacks or high-ROI reinvestment avoids annual dividend tax drag altogether. However, total return depends on underlying business profitability and valuation, not dividend policy alone. Compare broad total-return compounding in our <a href="/compound-calculator/">Compound Growth Simulator</a>.</p>
+          </details>
+        </div>
+
+        <h3>Sources &amp; Primary Methodology</h3>
+        <ul>
+          <li>
+            <strong>Miller, M. H., &amp; Modigliani, F. (1961).</strong>
+            "Dividend Policy, Growth, and the Valuation of Shares." <em>The Journal of Business</em>, Vol. 34, No. 4, pp. 411–433.
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/taxtopics/tc404" target="_blank" rel="noopener noreferrer">"Topic No. 404: Dividends (Qualified vs. Ordinary Dividends &amp; DRIP Tax Treatment)."</a>
+          </li>
+          <li>
+            <strong>U.S. Securities and Exchange Commission (SEC) / Investor.gov.</strong>
+            <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dividend-reinvestment-plans-drips" target="_blank" rel="noopener noreferrer">"Dividend Reinvestment Plans (DRIPs) — Investor Education."</a>
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="related-box">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/dividend-drip/">
+          <strong>Dividend DRIP Calculator &rarr;</strong>
+          <span>Simulate quarterly dividend reinvestment, growth rates, and dividend tax drag.</span>
+        </a>
+        <a class="related-card" href="/yield-on-cost/">
+          <strong>Yield on Cost (YoC) Calculator &rarr;</strong>
+          <span>Project how dividend growth compounds against your original cost basis.</span>
+        </a>
+        <a class="related-card" href="/etf-fee-drag/">
+          <strong>ETF Expense Ratio Drag &rarr;</strong>
+          <span>Measure how annual fund fees compound alongside dividend taxes over 30 years.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

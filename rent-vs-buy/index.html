@@ -304,6 +304,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
 </head>
 <body>
@@ -476,6 +490,14 @@
         <p><strong>Cash-Flow Parity Net Worth Equations Used Above:</strong></p>
         <code>Buyer Net Worth_t = [Home Value_t × (1 − Sell Cost %)] − Remaining Mortgage_t + Buyer Side Investments_t</code>
         <p>Whenever buying costs more in a month, the renter invests the exact difference; once rising rent overtakes the homeowner's fixed mortgage + upkeep, the buyer invests the savings at the exact same return rate.</p>
+      </div>
+    
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>Rent vs. Buy Break-Even Math: Unrecoverable Costs &amp; Rate Sensitivity</strong>
+          Walk through the 5% rule, 4.5% to 7.5% mortgage rate sensitivity tables, and liquid net worth vs. home equity trade-offs.
+        </div>
+        <a class="guide-callout-link" href="/guides/rent-vs-buy-unrecoverable-costs-break-even-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 
