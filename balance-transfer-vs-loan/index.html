@@ -291,6 +291,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
 </head>
 <body>
@@ -467,6 +481,14 @@
         <p><strong>Zero-Interest Target Payment Formula:</strong></p>
         <code>Zero-Interest Monthly Payment = [Debt Balance × (1 + Transfer Fee %)] ÷ Promo Months</code>
         <p>If your realistic monthly budget falls well below this number, a fixed-rate personal loan protects you from the 24.9% post-promo cliff and locks in a single predictable end date.</p>
+      </div>
+
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>Debt Avalanche vs. Debt Snowball Math: Multi-Debt Payoff Strategy</strong>
+          Managing multiple balances after refinancing? See exact APR-vs-balance break-even math and the Clear-One Hybrid strategy.
+        </div>
+        <a class="guide-callout-link" href="/guides/debt-avalanche-vs-snowball-break-even-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 

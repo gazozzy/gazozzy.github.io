@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>Crypto &amp; Volatile Asset Position Sizing Math: Stop-Loss Distance, Fee Drag &amp; Implied Leverage | FinMath Tools</title>
+  <meta name="description" content="Exact position sizing math for crypto and volatile assets: how stop-loss distance drives implied leverage, why exchange fees can consume 28%+ of tight-stop risk budgets, and how slippage distorts R-multiples." />
+  <link rel="canonical" href="https://usefinmath.com/guides/crypto-position-sizing-stop-loss-fee-math/" />
+  <meta property="og:title" content="Crypto &amp; Volatile Asset Position Sizing Math: Stop-Loss Distance, Fee Drag &amp; Implied Leverage" />
+  <meta property="og:description" content="Hold dollar risk constant and vary stop-loss distance from 0.5% to 15%: see exact position sizes, implied leverage thresholds, exchange fee share of risk, and slippage math." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://usefinmath.com/guides/crypto-position-sizing-stop-loss-fee-math/" />
+  <link rel="stylesheet" href="/guides/guide.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Crypto & Volatile Asset Position Sizing Math: Stop-Loss Distance, Fee Drag, and Implied Leverage",
+    "description": "A transparent mathematical breakdown of fixed-fractional position sizing in crypto and high-volatility markets—covering stop-loss sensitivity, exchange fee drag, slippage R-multiples, leverage vs. risk, and correlated portfolio heat.",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "author": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://usefinmath.com/guides/crypto-position-sizing-stop-loss-fee-math/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://usefinmath.com/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Crypto & Volatile Asset Position Sizing Math",
+        "item": "https://usefinmath.com/guides/crypto-position-sizing-stop-loss-fee-math/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does stop-loss distance change position size if dollar risk stays fixed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Position size moves inversely with stop-loss distance. On a $10,000 account risking 1.5% ($150) with a 0.10% fee per side, an 8.0% stop produces an $1,831 position (18% of equity), whereas tightening the stop to 1.0% expands the required position to $12,510 (1.25x implied leverage) for the exact same $150 stop-out loss."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do exchange trading fees hurt tight stop-losses so much more than wide stops?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Exchange fees are charged as a percentage of total notional position size, not on your risk budget. Because a tighter stop requires a much larger notional position to risk the same $150, round-trip fees scale up dramatically: at 0.10% per side, fees consume 28.5% of your risk budget ($42.78 of $150) on a 0.5% stop, versus just 2.3% ($3.52) on an 8.0% stop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does higher leverage automatically mean higher dollar risk on a trade?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not by itself—dollar price risk is determined by notional position size times stop-loss distance, not by the leverage multiplier alone. However, higher leverage shrinks liquidation buffers, increases maintenance margin call risk during sudden wicks, and can add ongoing borrow or funding costs that break clean stop-loss math."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should a spot (non-leveraged) investor do when the position size formula exceeds 100% of account equity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Whenever your target Risk % exceeds your Stop-Loss % (adjusted for fees), the unconstrained formula implies leverage above 1.0x. On a cash or spot account without margin, cap position value at your available cash balance (at most 100% of account equity, or less when other positions or open orders are active), which lowers your actual dollar risk below your ceiling, or use a wider, volatility-appropriate stop-loss."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="article-container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link active">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep">/</span>
+      <span>Crypto &amp; Volatile Asset Position Sizing Math</span>
+    </nav>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="cat-pill cat-housing">Investing &amp; Portfolio</span>
+          <span>9 min read</span>
+          <span>&middot;</span>
+          <span>Updated December 19, 2026</span>
+        </div>
+        <h1>Crypto &amp; Volatile Asset Position Sizing Math: Stop-Loss Distance, Fee Drag, and Implied Leverage</h1>
+        <p class="article-lead">
+          Most discussions of risk management stop at the one-line textbook equation: <em>divide dollar risk by stop-loss distance</em>. In 24/7 crypto and high-volatility markets, that shortcut hides three nonlinear effects that silently wreck real accounts: <strong>tight stops force implied leverage above 1&times;</strong>, <strong>notional exchange fees can consume 17% to 44% of your entire risk budget</strong>, and <strong>modest stop-order slippage can turn a disciplined 1.0R loss into a 1.8R drawdown</strong>. This guide teaches the exact risk-sizing arithmetic—with zero coin picks or trading signals.
+        </p>
+      </header>
+
+      <div class="tldr-box">
+        <div class="tldr-title">Key Mathematical Takeaways</div>
+        <ul>
+          <li><strong>Tighter stops enlarge position size and trigger hidden leverage:</strong> Holding a <strong>$10,000</strong> account and <strong>1.5% ($150)</strong> risk budget constant at a 0.10%/side exchange fee, widening a stop-loss from <strong>0.5% to 15.0%</strong> shrinks required notional size from <strong>$21,444 (2.14&times; leverage)</strong> down to <strong>$988 (0.10&times; spot)</strong>—all for the exact same $150 planned loss.</li>
+          <li><strong>Exchange fees scale with notional value, not risk:</strong> On a 0.5% stop at 0.10% taker fees per side, round-trip commissions consume <strong>$42.78 (28.5% of your $150 risk budget)</strong> and crush a nominal 1:2 price setup down to <strong>1 : 1.14 net R:R</strong>. At an 8.0% stop, the same 0.10% fee takes just <strong>$3.52 (2.3% of risk)</strong>.</li>
+          <li><strong>Slippage multiplies fastest when stops are tight:</strong> On a 1.0% stop sized for $150 risk (125.10 units at $100 entry), just <strong>0.50% adverse slippage</strong> ($98.50 fill instead of $99.00) pushes realized loss to <strong>$212.49 (1.42R)</strong>; a <strong>1.00% gap</strong> ($98.00 fill) inflates it to <strong>$274.98 (1.83R)</strong>.</li>
+          <li><strong>Leverage does not define price risk, but it adds structural failure modes:</strong> A $10,000 spot position with a 2% stop and a $2,000 margin position at 5&times; leverage with a 2% stop carry the same $200 price risk—until liquidation distances, maintenance margin calls, and funding costs enter the equation.</li>
+        </ul>
+      </div>
+
+      <nav class="toc-box" aria-label="Table of contents">
+        <strong>In This Guide</strong>
+        <ol>
+          <li><a href="#stop-distance-matrix">Fixed Risk, Changing Stops: The 0.5% to 15% Position-Size Matrix</a></li>
+          <li><a href="#fee-drag-math">How Exchange Fees Silently Destroy Tight-Stop Risk-to-Reward</a></li>
+          <li><a href="#slippage-multiplier">Stop-Order Slippage: Why 1.0R Planned Risk Becomes 1.8R in Volatile Markets</a></li>
+          <li><a href="#leverage-vs-risk">Why Leverage Is Not the Same Thing as Position Risk (And Where It Breaks)</a></li>
+          <li><a href="#portfolio-heat">Correlated Portfolio Heat, Losing Streaks, and Spot Equity Caps</a></li>
+          <li><a href="#faq">Frequently Asked Questions &amp; Primary Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="stop-distance-matrix">
+        <h2>1. Fixed Risk, Changing Stops: The 0.5% to 15% Position-Size Matrix</h2>
+        <p>
+          In fixed-fractional sizing, you decide your maximum dollar loss <em>first</em> (<code>Account &times; Risk %</code>) and let the stop-loss distance determine how many units to buy. To keep realized losses honest when trading crypto or volatile equities, both the entry fee and the stop-loss exit fee must sit inside the per-unit risk denominator—the exact engine used in our <a href="/position-size-calculator/">Crypto &amp; Stock Position Size Calculator</a>:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">Exact Fee-Adjusted Position Size, Implied Leverage &amp; Net R:R Equations</div>
+          <pre>Max Dollar Risk      = Account Equity &times; Risk %
+Per-Unit Risk        = |Entry &minus; Stop| + (Entry &times; Fee) + (Stop &times; Fee)
+Units                = Max Dollar Risk &divide; Per-Unit Risk
+Notional Position    = Units &times; Entry Price
+Implied Leverage     = Notional Position &divide; Account Equity  &approx;  Risk % &divide; (Stop % + 2 &times; Fee %)
+Net Reward per Unit  = |Target &minus; Entry| &minus; (Entry &times; Fee) &minus; (Target &times; Fee)
+Net R:R              = (Units &times; Net Reward per Unit) &divide; Max Dollar Risk</pre>
+          <p><strong>Spot-Account Boundary:</strong> Whenever <code>Risk % &gt; Stop % + 2 &times; Fee %</code>, unconstrained sizing mathematically demands more than 100% of total account equity (<code>Implied Leverage &gt; 1.00&times;</code>). In real cash or spot accounts—where available balance may already be reduced by other open positions, reserve cash, or resting orders—position value is capped by usable cash rather than the unconstrained formula.</p>
+        </div>
+
+        <p>
+          Look at what happens when we hold everything else fixed—a <strong>$10,000 account</strong>, <strong>1.5% risk ($150)</strong>, <strong>$100.00 Long entry</strong>, <strong>0.10% exchange fee per side</strong>, and a <strong>nominal 1 : 2.00 price target</strong> (target distance = 2&times; stop distance)—while varying only the stop-loss distance from 0.50% to 15.00%:
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Stop Distance (Stop / Target)</th>
+                <th class="num">Units</th>
+                <th class="num">Position Size</th>
+                <th class="num">Implied Lev.</th>
+                <th class="num">Fees on Stop</th>
+                <th class="num">Fee Share of Risk</th>
+                <th class="num">Net R:R (Target)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0.50% ($99.50 / $101)</td>
+                <td class="num">214.4389</td>
+                <td class="bad">$21,444</td>
+                <td class="bad">2.14&times;</td>
+                <td class="bad">$42.78</td>
+                <td class="bad">28.5%</td>
+                <td class="bad">1 : 1.14 ($171)</td>
+              </tr>
+              <tr>
+                <td>1.00% ($99.00 / $102)</td>
+                <td class="num">125.1043</td>
+                <td class="warn">$12,510</td>
+                <td class="warn">1.25&times;</td>
+                <td class="warn">$24.90</td>
+                <td class="warn">16.6%</td>
+                <td class="warn">1 : 1.50 ($225)</td>
+              </tr>
+              <tr>
+                <td>2.00% ($98.00 / $104)</td>
+                <td class="num">68.2439</td>
+                <td class="num">$6,824</td>
+                <td class="good">0.68&times; (Spot)</td>
+                <td class="num">$13.51</td>
+                <td class="num">9.0%</td>
+                <td class="num">1 : 1.73 ($259)</td>
+              </tr>
+              <tr>
+                <td>5.00% ($95.00 / $110)</td>
+                <td class="num">28.8739</td>
+                <td class="num">$2,887</td>
+                <td class="good">0.29&times; (Spot)</td>
+                <td class="num">$5.63</td>
+                <td class="num">3.8%</td>
+                <td class="good">1 : 1.88 ($283)</td>
+              </tr>
+              <tr>
+                <td>8.00% ($92.00 / $116)</td>
+                <td class="num">18.3105</td>
+                <td class="num">$1,831</td>
+                <td class="good">0.18&times; (Spot)</td>
+                <td class="num">$3.52</td>
+                <td class="good">2.3%</td>
+                <td class="good">1 : 1.93 ($289)</td>
+              </tr>
+              <tr>
+                <td>12.00% ($88.00 / $124)</td>
+                <td class="num">12.3072</td>
+                <td class="num">$1,231</td>
+                <td class="good">0.12&times; (Spot)</td>
+                <td class="num">$2.31</td>
+                <td class="good">1.5%</td>
+                <td class="good">1 : 1.95 ($293)</td>
+              </tr>
+              <tr>
+                <td>15.00% ($85.00 / $130)</td>
+                <td class="num">9.8782</td>
+                <td class="num">$988</td>
+                <td class="good">0.10&times; (Spot)</td>
+                <td class="num">$1.83</td>
+                <td class="good">1.2%</td>
+                <td class="good">1 : 1.96 ($294)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Two counterintuitive truths jump out of this single table. First, <strong>every row loses the exact same $150.00 if stopped out</strong>, yet the notional exposure swings by more than <strong>21&times;</strong> ($988 vs. $21,444). Second, tightening a stop does not merely shrink price breathing room—it forces an explosion in notional size that hands nearly a third of your risk budget to exchange commissions before price even moves half a percent.
+        </p>
+
+        <div class="calc-cta">
+          <div class="calc-cta-text">
+            <strong>Inspect the 1.0% Tight-Stop Scenario Live (1.25&times; Implied Leverage)</strong>
+            <span>Pre-loaded with $10,000 equity, 1.5% risk ($150), 0.10% fee/side, $100 entry, $99 stop, and $103 target—adjust any field to test your own setup.</span>
+          </div>
+          <a href="/position-size-calculator/#s=zJYxBCoMwFAXvMnT5ldjShTlFrxBCLKGSL8m3YMW7l9blG2bezht_FUx1xrNoy5a1dC1_UhfDHNc5mFaECb8T11pTiRueC0KIUddieAbnnEOoub0e8U_6-69K6ZyuHxBSsbqdOkIzXfCMI4KF-kzn043j-AI" class="cta-btn">Load Scenario in Calculator &rarr;</a>
+        </div>
+      </section>
+
+      <section id="fee-drag-math">
+        <h2>2. How Exchange Fees Silently Destroy Tight-Stop Risk-to-Reward</h2>
+        <p>
+          Many retail crypto interfaces charge 0.10% to 0.60% per side (or embed a wider bid-ask spread inside "zero-fee" instant buy buttons), while high-volume order-book maker tiers can sit near 0.02%. Because commissions apply to <strong>both entry and exit on total notional size</strong>, the same fee schedule behaves completely differently on a tight stop versus a wider swing stop.
+        </p>
+        <p>
+          Compare a <strong>nominal 1 : 3.00 price setup</strong> ($10,000 equity, 1.5% = $150 max risk, $100 entry) across four realistic per-side fee tiers at a <strong>1.0% tight stop</strong> ($99 stop / $103 target) versus an <strong>8.0% wide stop</strong> ($92 stop / $124 target):
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Fee Tier (Per Side)</th>
+                <th class="num">1.0% Stop: Pos. Size</th>
+                <th class="num">1.0% Stop: Fee % of Risk</th>
+                <th class="num">1.0% Stop: Net R:R</th>
+                <th class="num">8.0% Stop: Fee % of Risk</th>
+                <th class="num">8.0% Stop: Net R:R</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0.00% (Zero-Commission Stock)</td>
+                <td class="num">$15,000</td>
+                <td class="num">0.0% ($0.00)</td>
+                <td class="good">1 : 3.00 ($450)</td>
+                <td class="num">0.0% ($0.00)</td>
+                <td class="good">1 : 3.00 ($450)</td>
+              </tr>
+              <tr>
+                <td>0.02% (Order-Book Maker)</td>
+                <td class="num">$14,426</td>
+                <td class="num">3.8% ($5.74)</td>
+                <td class="good">1 : 2.85 ($427)</td>
+                <td class="good">0.5% ($0.72)</td>
+                <td class="good">1 : 2.98 ($447)</td>
+              </tr>
+              <tr>
+                <td>0.10% (Standard Crypto Taker)</td>
+                <td class="num">$12,510</td>
+                <td class="warn">16.6% ($24.90)</td>
+                <td class="warn">1 : 2.33 ($350)</td>
+                <td class="good">2.3% ($3.52)</td>
+                <td class="good">1 : 2.90 ($435)</td>
+              </tr>
+              <tr>
+                <td>0.40% (Retail / Spread Cost)</td>
+                <td class="num">$8,352</td>
+                <td class="bad">44.3% ($66.48)</td>
+                <td class="bad">1 : 1.22 ($183)</td>
+                <td class="warn">8.8% ($13.14)</td>
+                <td class="num">1 : 2.64 ($395)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>The Breakeven Win-Rate Penalty:</strong> On paper, a 1 : 3.00 target only requires winning <strong>25.0%</strong> of trades to break even (<code>1 &divide; (1 + 3.00)</code>). Add a 0.40% per-side retail fee to a 1.0% stop, and net R:R collapses to <strong>1 : 1.22</strong>—forcing your breakeven win rate up to <strong>45.0%</strong> (<code>1 &divide; 2.22</code>) before accounting for a single tick of slippage.
+        </div>
+      </section>
+
+      <section id="slippage-multiplier">
+        <h2>3. Stop-Order Slippage: Why 1.0R Planned Risk Becomes 1.8R in Volatile Markets</h2>
+        <p>
+          Both the SEC's Investor.gov order-type guidance and FINRA's volatile-market stop-order bulletin emphasize a foundational market-mechanics fact: a standard <strong>stop order</strong> (stop-loss) converts into a <strong>market order</strong> once the trigger price is reached—it does <strong>not</strong> guarantee execution at your stop price. (Using a <em>stop-limit</em> order instead caps fill price, but introduces the opposite hazard: if price gaps past your limit during a rapid selloff, your exit never fills at all.)
+        </p>
+        <p>
+          In thin altcoin order books or during sudden macro news spikes, actual market-stop fills routinely clear 0.25% to 1.00%+ below the trigger. Watch what happens to our exact <strong>1.0% stop position</strong> from Section 1 (<strong>125.1043 units</strong> entered at $100.00, 0.10%/side fee, sized so an exact $99.00 exit loses $150.00 = 1.00R):
+        </p>
+
+        <div class="case-card">
+          <div class="case-tag">Worked Sensitivity · Fixed 125.1043-Unit Position ($12,510 Notional)</div>
+          <h3>Realized Loss Under Adverse Stop-Order Slippage</h3>
+          <div class="table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Adverse Slippage (% of Entry)</th>
+                  <th class="num">Actual Fill Price</th>
+                  <th class="num">Realized Loss ($)</th>
+                  <th class="num">% of $10k Account</th>
+                  <th class="num">Realized R-Multiple</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0.00% (Exact Trigger Fill)</td>
+                  <td class="num">$99.00</td>
+                  <td class="num">$150.00</td>
+                  <td class="num">1.50%</td>
+                  <td class="good">1.00R (Planned)</td>
+                </tr>
+                <tr>
+                  <td>0.25% Slippage</td>
+                  <td class="num">$98.75</td>
+                  <td class="warn">$181.24</td>
+                  <td class="warn">1.81%</td>
+                  <td class="warn">1.21R (+21%)</td>
+                </tr>
+                <tr>
+                  <td>0.50% Slippage</td>
+                  <td class="num">$98.50</td>
+                  <td class="warn">$212.49</td>
+                  <td class="warn">2.12%</td>
+                  <td class="warn">1.42R (+42%)</td>
+                </tr>
+                <tr>
+                  <td>1.00% Flash-Wick / Gap</td>
+                  <td class="num">$98.00</td>
+                  <td class="bad">$274.98</td>
+                  <td class="bad">2.75%</td>
+                  <td class="bad">1.83R (+83%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-bottom:8px; font-size:0.84rem; color:var(--muted);">
+            <em>Formula used: <code>Realized Loss = 125.1043 &times; [($100.00 &minus; Fill) + ($100.00 + Fill) &times; 0.10%]</code> (exact unrounded unit count <code>150 &divide; 1.199</code>), reflecting both the $100 entry fee and the actual slipped exit fee.</em>
+          </p>
+          <p style="margin-bottom:0;">
+            Notice why slippage is a <em>ratio</em> problem: a 0.50% slip adds half a stop-width onto a 1.0% stop (+42% overrun after fees), whereas the exact same 0.50% slip on an 8.0% stop adds only about 6% to planned risk. If you want your <strong>realized</strong> loss to stay inside 1.5% on volatile assets, build a realistic slippage buffer directly into your fee or stop-distance input before placing the order.
+          </p>
+        </div>
+      </section>
+
+      <section id="leverage-vs-risk">
+        <h2>4. Why Leverage Is Not the Same Thing as Position Risk (And Where It Breaks)</h2>
+        <p>
+          One of the most common points of confusion in crypto and margin trading is treating the exchange's leverage slider (e.g., 2&times;, 5&times;, 10&times;) as a direct measure of risk. Mathematically, <strong>price risk is driven by notional position value times stop-loss distance</strong>—not by how much collateral sits in the margin wallet.
+        </p>
+        <p>
+          Compare two ways of holding the exact same <strong>$10,000 notional exposure</strong> with a <strong>2.0% stop-loss</strong> (ignoring fees for clarity):
+        </p>
+        <ul>
+          <li><strong>Position A (1&times; Spot):</strong> Deposit $10,000 cash, buy $10,000 of the asset, place a stop 2.0% below entry. A 2% drop loses <strong>$200</strong> (2.0% of total $10,000 equity).</li>
+          <li><strong>Position B (5&times; Isolated Margin):</strong> Post $2,000 collateral at 5&times; leverage ($10,000 notional) while keeping the other $8,000 idle in reserve, and place the exact same 2.0% stop. A 2% drop still loses <strong>$200</strong> (2.0% of total $10,000 equity).</li>
+        </ul>
+        <p>
+          So if the textbook price loss is identical, why do leveraged accounts still suffer catastrophic wipeouts far more often than spot accounts? Because leverage introduces <strong>three structural failure modes</strong> that spot positions do not face:
+        </p>
+
+        <div class="two-col">
+          <div class="mini-card mc-warn">
+            <h3>1. Liquidation Distance vs. Stop Distance</h3>
+            <p>At high leverage (e.g., 20&times; isolated margin with 5% initial collateral), maintenance margin requirements can place forced liquidation roughly 4%–4.5% away from entry. If a volatile wick gaps past your stop-loss—or if you widen a stop—the exchange's liquidation engine closes the position automatically, often charging an extra liquidation fee.</p>
+          </div>
+          <div class="mini-card mc-warn">
+            <h3>2. Margin Calls &amp; Forced Liquidation Without Notice</h3>
+            <p>As FINRA and the SEC highlight for traditional margin accounts (Reg T 50% initial margin, 25% statutory maintenance margin, and 30%–40%+ broker house rules), falling collateral values can trigger margin calls or forced liquidation without prior notice—locking in permanent losses at the worst point of a drawdown.</p>
+          </div>
+          <div class="mini-card">
+            <h3>3. Ongoing Borrow Interest &amp; Funding Drag</h3>
+            <p>Spot positions carry zero financing rate. Leveraged margin loans accrue daily interest, and crypto perpetual futures charge periodic funding rates (commonly every 8 hours). Holding a leveraged position across weeks quietly erodes equity even if price moves sideways.</p>
+          </div>
+          <div class="mini-card mc-good">
+            <h3>4. Behavioral Over-Sizing</h3>
+            <p>In practice, leverage tempts participants to increase <em>notional</em> size beyond what their account equity can sustain—turning a 1.5% risk discipline into 5%–15% per-trade swings where a normal losing streak becomes mathematically unrecoverable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio-heat">
+        <h2>5. Correlated Portfolio Heat, Losing Streaks, and Spot Equity Caps</h2>
+        <p>
+          Sizing a single position cleanly is only half the math; survival depends on how risk compounds across <strong>multiple open positions</strong> and <strong>consecutive losing trades</strong>:
+        </p>
+        <ul>
+          <li><strong>Geometric Losing-Streak Decay:</strong> Under fixed-fractional sizing, remaining equity after <em>n</em> consecutive losses at risk fraction <em>r</em> equals <code>(1 &minus; r)<sup>n</sup></code>. Risking <strong>1.5% per trade</strong> leaves <strong>86.0%</strong> of your account intact after 10 consecutive losses (requiring <strong>46 straight losses</strong> to hit &minus;50%). Risking <strong>5.0% per trade</strong> drops equity to <strong>59.9%</strong> after 10 losses (&minus;50% in just <strong>14 losses</strong>). Risking <strong>10.0% per trade</strong> cuts equity to <strong>34.9%</strong> after 10 losses (&minus;50% in <strong>7 losses</strong>)—at which point recovering from &minus;65.1% requires a <strong>+186.8%</strong> gain just to get back to breakeven.</li>
+          <li><strong>Correlated Portfolio Heat:</strong> Major crypto assets exhibit strong downside correlation during market-wide liquidations. Opening five simultaneous positions at 1.5% risk each across five large-cap tokens does <em>not</em> behave like five independent coin flips—it behaves closer to a single <strong>7.5% macro bet</strong>. Measure total <em>open portfolio heat</em> (the sum of stop-loss risk across all correlated positions) rather than viewing each trade in isolation.</li>
+          <li><strong>Core vs. Satellite Sizing:</strong> Many long-term investors isolate speculative or high-volatility exposure to a small, pre-defined slice (e.g., 5%–10% of investable net worth) and maintain disciplined target weights across diversified holdings using a <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a> or evaluate staged entry risk with our <a href="/lump-sum-vs-dca/">Lump Sum vs. Dollar-Cost Averaging Simulator</a>.</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>How does stop-loss distance change position size if my dollar risk stays constant?</summary>
+            <p>Position size moves inversely with stop-loss distance. On a $10,000 account risking 1.5% ($150) at a 0.10%/side fee, a wide 12.0% stop sizes down to <strong>$1,231</strong> (12% of equity), whereas a tight 1.0% stop scales up to <strong>$12,510</strong> (1.25&times; implied leverage) so both trades lose the exact same $150 at their stop price.</p>
+          </details>
+          <details>
+            <summary>Why do fees eat such a big slice of risk on tight stop-losses?</summary>
+            <p>Exchanges charge fees on total <em>notional position value</em>, not on your $150 risk budget. A tighter stop forces a much larger notional trade to risk the same dollar amount, multiplying round-trip commissions: at 0.10%/side, fees eat <strong>28.5%</strong> ($42.78) of a $150 risk budget on a 0.5% stop, versus just <strong>2.3%</strong> ($3.52) on an 8.0% stop.</p>
+          </details>
+          <details>
+            <summary>If I only trade spot without leverage, what do I do when the calculator shows an Implied Leverage warning?</summary>
+            <p>The warning triggers whenever unconstrained sizing exceeds 100% of total account equity (roughly whenever <code>Risk % &gt; Stop % + 2 &times; Fee %</code>). On a cash/spot account, never borrow just to match a tight stop—cap your buy at your available cash balance (accounting for any other open positions or resting orders, which lowers actual dollar risk below your ceiling) or choose a wider stop-loss.</p>
+          </details>
+          <details>
+            <summary>Does this position sizing math apply to short trades and stocks too?</summary>
+            <p>Yes. The formula uses absolute price distance <code>|Entry &minus; Stop|</code> plus entry and exit fees, so it works identically for Long setups (stop below entry) and Short setups (stop above entry) across crypto, stocks, and ETFs. For $0-commission equity brokers, set the fee field to 0%—though adding 0.05%–0.15% is still smart to model bid-ask spread and slippage.</p>
+          </details>
+        </div>
+
+        <h3>Sources &amp; Primary Methodology</h3>
+        <ul>
+          <li>
+            <strong>Financial Industry Regulatory Authority (FINRA) (March 2025).</strong>
+            <a href="https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets" target="_blank" rel="noopener noreferrer">"Stop Orders: Factors to Consider During Volatile Markets."</a>
+            FINRA.org (how buy/sell stop orders convert to market orders upon trigger, execution-price uncertainty in volatile markets, and stop-limit trade-offs).
+          </li>
+          <li>
+            <strong>Financial Industry Regulatory Authority (FINRA) (June 2026).</strong>
+            <a href="https://www.finra.org/investors/insights/margin-calls" target="_blank" rel="noopener noreferrer">"Know What Triggers a Margin Call."</a>
+            FINRA.org (Federal Reserve Regulation T 50% initial margin, FINRA 25% maintenance margin baseline, and higher firm house requirements).
+          </li>
+          <li>
+            <strong>Financial Industry Regulatory Authority (FINRA).</strong>
+            <a href="https://www.finra.org/investors/investing/investment-products/crypto-assets" target="_blank" rel="noopener noreferrer">"Crypto Assets."</a>
+            FINRA.org (overview of digital-asset volatility, market structure, and regulatory protection differences compared with traditional securities).
+          </li>
+          <li>
+            <strong>U.S. Securities and Exchange Commission — Investor.gov.</strong>
+            <a href="https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders" target="_blank" rel="noopener noreferrer">"Types of Orders."</a>
+            Investor.gov (official definitions of market orders, limit orders, and buy/sell stop orders).
+          </li>
+          <li>
+            <strong>U.S. Securities and Exchange Commission (SEC).</strong>
+            <a href="https://www.sec.gov/investor/pubs/margin.htm" target="_blank" rel="noopener noreferrer">"Margin: Borrowing Money to Pay for Stocks."</a>
+            SEC.gov (leverage amplification of losses, maintenance margin mechanics, and forced collateral liquidation without prior notice).
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="related-box">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/position-size-calculator/">
+          <strong>Position Size &amp; Risk Calculator &rarr;</strong>
+          <span>Compute exact units, notional value, implied leverage, and fee-adjusted R:R for any stop-loss setup.</span>
+        </a>
+        <a class="related-card" href="/portfolio-rebalancing/">
+          <strong>Portfolio Rebalancing Calculator &rarr;</strong>
+          <span>Keep high-volatility holdings capped at your target allocation with buy, sell, or cash-only adjustments.</span>
+        </a>
+        <a class="related-card" href="/lump-sum-vs-dca/">
+          <strong>Lump Sum vs. DCA Simulator &rarr;</strong>
+          <span>Compare investing capital immediately versus phasing entries over time in volatile markets.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> This guide teaches general risk-sizing and fee-impact arithmetic for educational purposes only. It does not recommend any cryptocurrency, security, leverage level, exchange, or trading strategy, and does not constitute financial or investment advice. Crypto assets and leveraged products carry substantial risk of principal loss.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
