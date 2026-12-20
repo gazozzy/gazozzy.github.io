@@ -273,7 +273,13 @@
 
       const clearControl = (el) => {
         if (el.dataset && el.dataset.clearValue !== undefined) {
-          el.value = el.dataset.clearValue;
+          const cv = el.dataset.clearValue;
+          if (el.tagName === "SELECT") {
+            const valid = Array.from(el.options).some(o => o.value === cv);
+            if (valid) el.value = cv;
+          } else {
+            el.value = cv;
+          }
           return;
         }
         if (el.type === "checkbox" || el.type === "radio") el.checked = false;

@@ -444,47 +444,75 @@ details.ux-adv[open] .ux-adv-caret {
   }
   .debt-row.ux-has-clear,
   .goal-row.ux-has-clear {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 0.6fr) 28px;
+    grid-template-areas:
+      "name name name clear"
+      "col1 col2 col3 col3";
     background: rgba(11, 18, 32, 0.65);
     border: 1px solid var(--border, #334155);
     border-radius: 9px;
     padding: 9px;
-    gap: 7px;
+    gap: 6px;
   }
   .debt-row.ux-has-clear .d-name,
   .goal-row.ux-has-clear .g-name {
-    grid-column: 1 / 3;
+    grid-area: name;
   }
   .debt-row.ux-has-clear .ux-row-clear,
   .goal-row.ux-has-clear .ux-row-clear {
-    grid-column: 3 / 4;
+    grid-area: clear;
     justify-self: end;
   }
-  .asset-row.ux-has-clear,
-  .sub-row.ux-has-clear {
-    grid-template-columns: 1fr 1fr 28px;
+  .debt-row.ux-has-clear .ux-num-cell:nth-of-type(1),
+  .goal-row.ux-has-clear .ux-num-cell:nth-of-type(1) {
+    grid-area: col1;
+  }
+  .debt-row.ux-has-clear .ux-num-cell:nth-of-type(2),
+  .goal-row.ux-has-clear .ux-num-cell:nth-of-type(2) {
+    grid-area: col2;
+  }
+  .debt-row.ux-has-clear .ux-num-cell:nth-of-type(3),
+  .goal-row.ux-has-clear .ux-num-cell:nth-of-type(3) {
+    grid-area: col3;
+  }
+  .asset-row.ux-has-clear {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) 28px;
+    grid-template-areas:
+      "name name clear"
+      "col1 col2 col2";
     background: rgba(11, 18, 32, 0.65);
     border: 1px solid var(--border, #334155);
     border-radius: 9px;
     padding: 9px;
-    gap: 7px;
+    gap: 6px;
+  }
+  .sub-row.ux-has-clear {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) 28px;
+    grid-template-areas:
+      "name name clear"
+      "col1 col2 col2";
+    background: rgba(11, 18, 32, 0.65);
+    border: 1px solid var(--border, #334155);
+    border-radius: 9px;
+    padding: 9px;
+    gap: 6px;
   }
   .asset-row.ux-has-clear .a-name,
   .sub-row.ux-has-clear .s-name {
-    grid-column: 1 / 3;
+    grid-area: name;
   }
   .asset-row.ux-has-clear .ux-row-clear,
   .sub-row.ux-has-clear .ux-row-clear {
-    grid-column: 3 / 4;
+    grid-area: clear;
     justify-self: end;
   }
   .asset-row.ux-has-clear .ux-num-cell:nth-of-type(1),
   .sub-row.ux-has-clear .ux-num-cell:nth-of-type(1) {
-    grid-column: 1 / 2;
+    grid-area: col1;
   }
   .asset-row.ux-has-clear .ux-num-cell:nth-of-type(2),
   .sub-row.ux-has-clear .ux-num-cell:nth-of-type(2) {
-    grid-column: 2 / 4;
+    grid-area: col2;
   }
   .ux-mobile-label {
     display: block;
