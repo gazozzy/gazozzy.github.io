@@ -323,6 +323,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -341,8 +342,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Crash Stress-Test</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -353,50 +355,70 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"portfolio":1000000,"withdrawal":45000,"years":30,"inflation":2.5,"crash1":-30,"crash2":-15,"normalRet":9.5}'>2008-Style (-30/-15)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"portfolio":1000000,"withdrawal":38000,"years":30,"inflation":2.5,"crash1":-30,"crash2":-15,"normalRet":9.5}'>Crash-Proof (3.8%)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"portfolio":1000000,"withdrawal":45000,"years":30,"inflation":2.5,"crash1":-20,"crash2":-10,"normalRet":9.5}'>Mild Bear (-20/-10)</button>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="portfolio">Starting Portfolio</label>
             <input type="number" id="portfolio" value="1000000" min="1000" step="25000" />
           </div>
-        </div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="withdrawal">Year-1 Annual Withdrawal</label>
+            <label for="withdrawal">Year-1 Annual Withdrawal <button type="button" class="ux-tip-btn" aria-label="About Year-1 Annual Withdrawal" aria-expanded="false" data-tip="First-year withdrawal before annual inflation adjustments ($45k on $1M = 4.5% initial rate).">?</button></label>
             <input type="number" id="withdrawal" value="45000" min="0" step="1000" />
           </div>
-          <div class="form-group">
-            <label for="years">Retirement Horizon (Years)</label>
-            <input type="number" id="years" value="30" min="10" max="50" step="1" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="inflation">Annual Withdrawal Inflation (%)</label>
-          <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
         </div>
 
         <hr class="divider" />
-        <div class="section-tag">Crash Stress-Test Parameters</div>
+        <div class="section-tag">2-Year Market Crash Shock</div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="crash1">Crash Year 1 Return (%)</label>
+            <label for="crash1">Crash Year 1 Return (%) <button type="button" class="ux-tip-btn" aria-label="About Crash Year 1 Return" aria-expanded="false" data-tip="Severe Year 1 bear-market drop. Placed at Years 1–2 in Early Crash and reversed to the final years in Late Crash.">?</button></label>
             <input type="number" id="crash1" value="-30" min="-80" max="20" step="1" />
           </div>
           <div class="form-group">
-            <label for="crash2">Crash Year 2 Return (%)</label>
+            <label for="crash2">Crash Year 2 Return (%) <button type="button" class="ux-tip-btn" aria-label="About Crash Year 2 Return" aria-expanded="false" data-tip="Second consecutive bear-market year before normal returns resume.">?</button></label>
             <input type="number" id="crash2" value="-15" min="-80" max="20" step="1" />
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="normalRet">Normal Year Annual Return (%)</label>
-          <input type="number" id="normalRet" value="9.5" min="-10" max="25" step="0.5" />
-        </div>
+        <details class="ux-adv" data-summary-template="{years} yrs · {normalRet:pct1} normal · {inflation:pct1} inf">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Horizon &amp; Baseline <span class="ux-adv-count">(3)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="years">Retirement Horizon (Years)</label>
+                <input type="number" id="years" value="30" min="10" max="50" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="inflation">Annual Withdrawal Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Withdrawal Inflation" aria-expanded="false" data-tip="Annual inflation raise applied to withdrawals every year regardless of market returns.">?</button></label>
+                <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="normalRet">Normal Year Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About Normal Year Annual Return" aria-expanded="false" data-tip="Nominal annual return in all non-crash years. Both Early and Late Crash share the exact same geometric CAGR.">?</button></label>
+              <input type="number" id="normalRet" value="9.5" min="-10" max="25" step="0.5" />
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Early Crash">
           <div class="label">Early Crash Outcome (Same Average Return)</div>
           <div class="value" id="hero-val">$0</div>
           <div class="sub" id="hero-sub">Late Crash (Reversed Sequence) ends with: $0</div>
@@ -725,5 +747,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
