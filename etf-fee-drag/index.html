@@ -318,6 +318,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -336,8 +337,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Portfolio &amp; Horizon</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -348,45 +350,54 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="initial">Initial Investment</label>
             <input type="number" id="initial" value="50000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="monthly">Monthly Contribution</label>
+            <input type="number" id="monthly" value="1000" min="0" step="100" />
           </div>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="monthly">Monthly Contribution</label>
-            <input type="number" id="monthly" value="1000" min="0" step="100" />
-          </div>
-          <div class="form-group">
             <label for="years">Investment Horizon (Years)</label>
             <input type="number" id="years" value="30" min="1" max="50" step="1" />
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="grossRet">Expected Gross Annual Return (%)</label>
-          <input type="number" id="grossRet" value="8.0" min="-10" max="25" step="0.1" />
+          <div class="form-group">
+            <label for="grossRet">Expected Gross Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About Expected Gross Return" aria-expanded="false" data-tip="Pre-fee annual return before subtracting expense ratios. Historical US equity average: ~7–10% nominal.">?</button></label>
+            <input type="number" id="grossRet" value="8.0" min="-10" max="25" step="0.1" />
+          </div>
         </div>
 
         <hr class="divider" />
         <div class="section-tag">Expense Ratio Comparison</div>
 
+        <div class="ux-presets">
+          <span class="ux-presets-label">Fees only:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"feeA":0.03,"feeB":0.75}'>0.03% vs 0.75% (Active)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"feeA":0.03,"feeB":0.35}'>0.03% vs 0.35% (Niche)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"feeA":0.03,"feeB":1.03}'>0.03% vs 1.03% (Advisor)</button>
+        </div>
+
         <div class="row-2">
           <div class="form-group">
-            <label for="feeA">Fund A Expense Ratio (%)</label>
+            <label for="feeA">Fund A Expense Ratio (%) <button type="button" class="ux-tip-btn" aria-label="About Fund A Expense Ratio" aria-expanded="false" data-tip="Low-cost broad index ETF benchmark (e.g., VOO / VTI ≈ 0.03% per year).">?</button></label>
             <input type="number" id="feeA" value="0.03" min="0" max="5" step="0.01" />
           </div>
           <div class="form-group">
-            <label for="feeB">Fund B Expense Ratio (%)</label>
+            <label for="feeB">Fund B Expense Ratio (%) <button type="button" class="ux-tip-btn" aria-label="About Fund B Expense Ratio" aria-expanded="false" data-tip="Higher-cost active fund (typically 0.50–1.00%) or advisor wrap / mutual fund (1.00%+).">?</button></label>
             <input type="number" id="feeB" value="0.75" min="0" max="5" step="0.05" />
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Fee Drag">
           <div class="label" id="hero-label">Total Wealth Lost to Higher Fee (Fund B vs. A)</div>
           <div class="value" id="hero-drag">$0</div>
           <div class="sub" id="hero-sub">Calculating fee impact...</div>
@@ -704,5 +715,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

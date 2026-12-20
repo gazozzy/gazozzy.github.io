@@ -306,6 +306,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -324,8 +325,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Account &amp; Risk</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -336,21 +338,29 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="account">Account Balance</label>
-            <input type="number" id="account" value="10000" min="1" step="500" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"account":10000,"riskPct":1.5,"feePct":0.10,"entry":100,"stop":92,"target":124}'>1.5% Risk · 0.10% Fee</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"account":10000,"riskPct":1.0,"feePct":0.10,"entry":100,"stop":92,"target":124}'>1.0% Risk · 0.10% Fee</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"account":10000,"riskPct":1.5,"feePct":0.60,"entry":100,"stop":95,"target":115}'>Tight 5% Stop · 0.60% Fee</button>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="riskPct">Risk per Trade (%)</label>
-            <input type="number" id="riskPct" value="1.5" min="0.1" max="50" step="0.25" />
+            <label for="account">Account Balance <button type="button" class="ux-tip-btn" aria-label="About Account Balance" aria-expanded="false" data-tip="Total trading equity. For unleveraged spot accounts, use your available cash balance.">?</button></label>
+            <input type="number" id="account" value="10000" min="1" step="500" />
           </div>
           <div class="form-group">
-            <label for="feePct">Exchange Fee per Side (%)</label>
-            <input type="number" id="feePct" value="0.10" min="0" max="5" step="0.05" />
+            <label for="riskPct">Risk per Trade (%) <button type="button" class="ux-tip-btn" aria-label="About Risk per Trade" aria-expanded="false" data-tip="Maximum percentage of your account lost if the stop-loss hits. Common disciplined range: 0.5–2.0%.">?</button></label>
+            <input type="number" id="riskPct" value="1.5" min="0.1" max="50" step="0.25" />
           </div>
+        </div>
+
+        <div class="form-group">
+          <label for="feePct">Exchange Fee per Side (%) <button type="button" class="ux-tip-btn" aria-label="About Exchange Fee per Side" aria-expanded="false" data-tip="Charged separately on entry and exit. Typical spot: 0.05–0.10% (pro exchanges) vs. 0.40–0.60% (retail apps).">?</button></label>
+          <input type="number" id="feePct" value="0.10" min="0" max="5" step="0.05" />
         </div>
 
         <hr class="divider" />
@@ -362,7 +372,7 @@
             <input type="number" id="entry" value="100" min="0.000001" step="any" />
           </div>
           <div class="form-group">
-            <label for="stop">Stop-Loss Price</label>
+            <label for="stop">Stop-Loss Price <button type="button" class="ux-tip-btn" aria-label="About Stop-Loss Price" aria-expanded="false" data-tip="Below entry automatically models a Long trade; above entry automatically models a Short trade.">?</button></label>
             <input type="number" id="stop" value="92" min="0.000001" step="any" />
           </div>
         </div>
@@ -376,7 +386,7 @@
       <div class="card">
         <div class="warn-box hidden" id="warn-box"></div>
 
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Position Size">
           <div class="label" id="hero-label">Recommended Position Size (Long)</div>
           <div class="value" id="hero-pos">$0</div>
           <div class="sub" id="hero-sub">Quantity: 0 units · Max Risk: $0</div>
@@ -739,5 +749,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

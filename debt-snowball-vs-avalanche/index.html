@@ -310,6 +310,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -328,8 +329,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Monthly Budget &amp; Debts</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -340,58 +342,85 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="extraPay">Extra Monthly Budget</label>
-            <input type="number" id="extraPay" value="350" min="0" step="50" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":true,"fields":{"extraPay":"350"},"rows":[["Store Card","1800","19.9","60"],["Credit Card A","7500","24.9","210"],["Personal Loan","11000","11.5","280"],["Auto Loan","14500","6.9","320"],["Student Loan","0","5.5","0"]]}'>4-Debt Mix</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"extraPay":"300"},"rows":[["Rewards Card","4200","24.9","120"],["Travel Card","8500","19.9","220"],["","0","0","0"],["","0","0","0"],["","0","0","0"]]}'>2 Credit Cards</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"extraPay":"400"},"rows":[["Medical Plan","2000","9.0","65"],["High-APR Visa","12000","26.9","320"],["Auto Loan","9000","6.5","240"],["","0","0","0"],["","0","0","0"]]}'>High-APR Split Trap</button>
+        </div>
+
+        <div class="form-group">
+          <label for="extraPay">Extra Monthly Budget <button type="button" class="ux-tip-btn" aria-label="About Extra Monthly Budget" aria-expanded="false" data-tip="Additional cash paid each month on top of all required minimum payments.">?</button></label>
+          <input type="number" id="extraPay" value="350" min="0" step="50" />
         </div>
 
         <hr class="divider" />
-        <div class="section-tag">Your Debts (Leave Unused Rows at 0)</div>
+        <div class="ux-row-toolbar">
+          <div class="section-tag">Your Debts <button type="button" class="ux-tip-btn" aria-label="About Your Debts table" aria-expanded="false" data-tip="Enter Balance, APR %, and Minimum payment for each debt. Rows at 0 balance are ignored.">?</button></div>
+          <div class="ux-row-meta">
+            <span class="ux-active-count" data-ux-active-count>4 active of 5</span>
+            <button type="button" class="ux-clear-all-btn" data-ux-clear-all>Clear all</button>
+          </div>
+        </div>
 
-        <div class="debt-header">
+        <div class="ux-undo-bar hidden" data-ux-undo-bar role="status" aria-live="polite">
+          <span data-ux-undo-msg></span>
+          <button type="button" class="ux-undo-btn" data-ux-undo-btn>Undo</button>
+        </div>
+
+        <div class="debt-header ux-has-clear">
           <span>Debt Name</span>
           <span>Balance</span>
           <span>APR %</span>
           <span>Min / Mo</span>
+          <span></span>
         </div>
 
-        <div class="debt-row">
-          <input type="text" class="d-name" value="Store Card" />
-          <input type="number" class="d-bal" value="1800" min="0" step="100" />
-          <input type="number" class="d-apr" value="19.9" min="0" max="100" step="0.1" />
-          <input type="number" class="d-min" value="60" min="0" step="10" />
-        </div>
-        <div class="debt-row">
-          <input type="text" class="d-name" value="Credit Card A" />
-          <input type="number" class="d-bal" value="7500" min="0" step="100" />
-          <input type="number" class="d-apr" value="24.9" min="0" max="100" step="0.1" />
-          <input type="number" class="d-min" value="210" min="0" step="10" />
-        </div>
-        <div class="debt-row">
-          <input type="text" class="d-name" value="Personal Loan" />
-          <input type="number" class="d-bal" value="11000" min="0" step="500" />
-          <input type="number" class="d-apr" value="11.5" min="0" max="100" step="0.1" />
-          <input type="number" class="d-min" value="280" min="0" step="10" />
-        </div>
-        <div class="debt-row">
-          <input type="text" class="d-name" value="Auto Loan" />
-          <input type="number" class="d-bal" value="14500" min="0" step="500" />
-          <input type="number" class="d-apr" value="6.9" min="0" max="100" step="0.1" />
-          <input type="number" class="d-min" value="320" min="0" step="10" />
-        </div>
-        <div class="debt-row">
-          <input type="text" class="d-name" value="Student Loan" />
-          <input type="number" class="d-bal" value="0" min="0" step="500" />
-          <input type="number" class="d-apr" value="5.5" min="0" max="100" step="0.1" />
-          <input type="number" class="d-min" value="0" min="0" step="10" />
+        <div data-ux-rows data-row-selector=".debt-row" data-active-field=".d-bal" data-name-field=".d-name">
+          <div class="debt-row ux-has-clear">
+            <input type="text" class="d-name" value="Store Card" placeholder="Debt 1" aria-label="Debt 1 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Balance</span><input type="number" class="d-bal" value="1800" min="0" step="100" aria-label="Debt 1 balance" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">APR %</span><input type="number" class="d-apr" value="19.9" min="0" max="100" step="0.1" aria-label="Debt 1 APR" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Min / Mo</span><input type="number" class="d-min" value="60" min="0" step="10" aria-label="Debt 1 minimum payment" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear debt row 1" title="Clear row">×</button>
+          </div>
+          <div class="debt-row ux-has-clear">
+            <input type="text" class="d-name" value="Credit Card A" placeholder="Debt 2" aria-label="Debt 2 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Balance</span><input type="number" class="d-bal" value="7500" min="0" step="100" aria-label="Debt 2 balance" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">APR %</span><input type="number" class="d-apr" value="24.9" min="0" max="100" step="0.1" aria-label="Debt 2 APR" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Min / Mo</span><input type="number" class="d-min" value="210" min="0" step="10" aria-label="Debt 2 minimum payment" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear debt row 2" title="Clear row">×</button>
+          </div>
+          <div class="debt-row ux-has-clear">
+            <input type="text" class="d-name" value="Personal Loan" placeholder="Debt 3" aria-label="Debt 3 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Balance</span><input type="number" class="d-bal" value="11000" min="0" step="500" aria-label="Debt 3 balance" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">APR %</span><input type="number" class="d-apr" value="11.5" min="0" max="100" step="0.1" aria-label="Debt 3 APR" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Min / Mo</span><input type="number" class="d-min" value="280" min="0" step="10" aria-label="Debt 3 minimum payment" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear debt row 3" title="Clear row">×</button>
+          </div>
+          <div class="debt-row ux-has-clear">
+            <input type="text" class="d-name" value="Auto Loan" placeholder="Debt 4" aria-label="Debt 4 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Balance</span><input type="number" class="d-bal" value="14500" min="0" step="500" aria-label="Debt 4 balance" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">APR %</span><input type="number" class="d-apr" value="6.9" min="0" max="100" step="0.1" aria-label="Debt 4 APR" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Min / Mo</span><input type="number" class="d-min" value="320" min="0" step="10" aria-label="Debt 4 minimum payment" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear debt row 4" title="Clear row">×</button>
+          </div>
+          <div class="debt-row ux-has-clear">
+            <input type="text" class="d-name" value="Student Loan" placeholder="Debt 5" aria-label="Debt 5 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Balance</span><input type="number" class="d-bal" value="0" min="0" step="500" aria-label="Debt 5 balance" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">APR %</span><input type="number" class="d-apr" value="5.5" min="0" max="100" step="0.1" aria-label="Debt 5 APR" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Min / Mo</span><input type="number" class="d-min" value="0" min="0" step="10" aria-label="Debt 5 minimum payment" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear debt row 5" title="Clear row">×</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="warn-box hidden" id="warn-box"></div>
 
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Interest Saved">
           <div class="label">Interest Saved by Choosing Avalanche</div>
           <div class="value" id="hero-saved">$0</div>
           <div class="sub" id="hero-sub">Total Monthly Debt Payment: $0</div>
@@ -817,5 +846,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
