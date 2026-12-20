@@ -32,6 +32,157 @@
     const getSym = () => (currencyEl ? currencyEl.value : "$");
     const isCurrencyEl = (el) => el && (el === currencyEl || el.id === "currency");
 
+    // 1B. Calm Single-Tone Dark Custom Currency Dropdown (keeps native <select id="currency"> synced for share.js & math)
+    let syncCurrencyUi = () => {};
+    let closeCurMenu = () => {};
+    if (currencyEl) {
+      const curPill = currencyEl.closest(".ux-currency-pill");
+      if (curPill && !curPill.classList.contains("is-enhanced")) {
+        curPill.classList.add("is-enhanced");
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "ux-cur-trigger";
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.setAttribute("aria-label", "Currency");
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "ux-cur-label";
+        const caretSpan = document.createElement("span");
+        caretSpan.className = "ux-cur-caret";
+        caretSpan.setAttribute("aria-hidden", "true");
+        caretSpan.textContent = "▾";
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(caretSpan);
+
+        const menu = document.createElement("ul");
+        menu.className = "ux-cur-menu";
+        menu.setAttribute("role", "listbox");
+        menu.setAttribute("aria-label", "Currency");
+        menu.hidden = true;
+
+        const optButtons = Array.from(currencyEl.options).map(opt => {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "ux-cur-opt";
+          b.setAttribute("role", "option");
+          b.setAttribute("aria-selected", "false");
+          b.dataset.value = opt.value;
+          b.textContent = opt.textContent.trim();
+          li.appendChild(b);
+          menu.appendChild(li);
+          return b;
+        });
+
+        curPill.appendChild(trigger);
+        curPill.appendChild(menu);
+
+        syncCurrencyUi = () => {
+          const curVal = currencyEl.value;
+          let matchedText = curVal;
+          optButtons.forEach(b => {
+            const selected = b.dataset.value === curVal;
+            b.setAttribute("aria-selected", String(selected));
+            if (selected) matchedText = b.textContent;
+          });
+          labelSpan.textContent = matchedText;
+        };
+
+        closeCurMenu = (returnFocus = false) => {
+          if (menu.hidden) return;
+          menu.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+          if (returnFocus) trigger.focus();
+        };
+
+        const openCurMenu = (focusSelected = false) => {
+          if (typeof closePopover === "function") closePopover();
+          menu.hidden = false;
+          trigger.setAttribute("aria-expanded", "true");
+          if (focusSelected) {
+            const active = optButtons.find(b => b.getAttribute("aria-selected") === "true") || optButtons[0];
+            if (active) active.focus();
+          }
+        };
+
+        const toggleCurMenu = (focusSelected = false) => {
+          if (menu.hidden) openCurMenu(focusSelected);
+          else closeCurMenu(false);
+        };
+
+        trigger.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleCurMenu(false);
+        });
+
+        trigger.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            openCurMenu(true);
+          } else if (e.key === "Escape") {
+            closeCurMenu(false);
+          }
+        });
+
+        const pillLabel = curPill.querySelector("label");
+        if (pillLabel) {
+          pillLabel.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleCurMenu(false);
+          });
+        }
+
+        optButtons.forEach((b, idx) => {
+          b.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            currencyEl.value = b.dataset.value;
+            currencyEl.dispatchEvent(new Event("change", { bubbles: true }));
+            syncCurrencyUi();
+            closeCurMenu(true);
+          });
+          b.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              optButtons[(idx + 1) % optButtons.length].focus();
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              optButtons[(idx - 1 + optButtons.length) % optButtons.length].focus();
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              optButtons[0].focus();
+            } else if (e.key === "End") {
+              e.preventDefault();
+              optButtons[optButtons.length - 1].focus();
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              closeCurMenu(true);
+            } else if (e.key === "Tab") {
+              closeCurMenu(false);
+            }
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!menu.hidden && !curPill.contains(e.target)) {
+            closeCurMenu(false);
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !menu.hidden) {
+            closeCurMenu(true);
+          }
+        });
+
+        currencyEl.addEventListener("change", syncCurrencyUi);
+        syncCurrencyUi();
+      }
+    }
+
     // 2. Mount unified Example Scenario / Preset badge inside .fm-share-bar
     let stateBadge = null;
     function mountStateBadge() {
@@ -517,6 +668,7 @@
         rowsMeta.clearUndoStack();
         rowsMeta.updateActiveCount();
       }
+      syncCurrencyUi();
       clearPresetSelection();
       if (source === "reset") {
         setStateBadge("Example scenario", false);
