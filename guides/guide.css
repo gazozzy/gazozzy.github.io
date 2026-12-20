@@ -139,35 +139,120 @@ body {
   max-width: 680px;
 }
 
+/* Hub Controls: Search + Category Tabs */
+.hub-controls {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.hub-search-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.hub-search-input {
+  width: 100%;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 38px 10px 14px;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.hub-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.hub-search-input::placeholder {
+  color: var(--muted);
+}
+
+.hub-clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.hub-clear-btn:hover {
+  color: var(--text);
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 0;
 }
 
 .filter-btn {
-  background: var(--card);
+  background: var(--card-2);
   color: var(--muted);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 7px 13px;
   font-size: 0.83rem;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   transition: all 0.15s ease;
 }
 
 .filter-btn:hover {
   color: var(--text);
-  border-color: var(--muted);
+  border-color: var(--accent);
 }
 
 .filter-btn.active {
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--accent);
-  border-color: rgba(56, 189, 248, 0.5);
+  background: var(--accent);
+  color: #0f172a;
+  border-color: var(--accent);
+}
+
+.filter-btn .count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--text);
+}
+
+.filter-btn.active .count {
+  background: rgba(15, 23, 42, 0.18);
+  color: #0f172a;
+}
+
+.hub-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 /* Hub Cards Grid */
@@ -291,6 +376,164 @@ body {
   color: var(--accent);
   font-weight: 700;
   white-space: nowrap;
+}
+
+/* Hub Load More & Empty State */
+.load-more-wrap {
+  text-align: center;
+  margin: -10px 0 32px;
+}
+
+.load-more-status {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.load-more-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hub-empty {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hub-empty h3 {
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.hub-empty p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0f172a;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.hub-controls .filter-btn:focus-visible,
+.hub-clear-btn:focus-visible,
+.load-more-wrap .btn-primary:focus-visible,
+.load-more-wrap .btn-secondary:focus-visible,
+.hub-empty .btn-primary:focus-visible,
+.hub-empty .btn-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hub Mobile Density Polish */
+@media (max-width: 640px) {
+  .hub-header {
+    margin-bottom: 18px;
+  }
+  .hub-header h1 {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+  }
+  .hub-header p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .hub-controls {
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .hub-search-wrap {
+    margin-bottom: 10px;
+  }
+  .hub-search-input {
+    padding: 9px 36px 9px 12px;
+    font-size: 0.92rem;
+  }
+  .filter-bar {
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .hub-meta {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  .hub-grid {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .guide-card {
+    padding: 15px 16px;
+  }
+  .gc-top {
+    margin-bottom: 8px;
+  }
+  .guide-card h2 {
+    font-size: 1.03rem;
+    margin-bottom: 6px;
+  }
+  .guide-card p {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    margin-bottom: 12px;
+  }
+  .gc-footer {
+    padding-top: 10px;
+    font-size: 0.78rem;
+  }
+  .load-more-wrap {
+    margin: -4px 0 24px;
+  }
+  .load-more-actions .btn-primary,
+  .load-more-actions .btn-secondary {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
 }
 
 /* Standards / Principles Strip on Hub */

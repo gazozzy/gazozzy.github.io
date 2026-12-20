@@ -63,13 +63,30 @@
         </p>
       </header>
 
-      <div class="filter-bar" role="group" aria-label="Filter guides by category">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Guides (10)</button>
-        <button type="button" class="filter-btn" data-filter="fire" aria-pressed="false">FIRE &amp; Retirement</button>
-        <button type="button" class="filter-btn" data-filter="investing" aria-pressed="false">Investing &amp; Portfolio</button>
-        <button type="button" class="filter-btn" data-filter="debt" aria-pressed="false">Debt &amp; Real Estate</button>
-        <button type="button" class="filter-btn" data-filter="career" aria-pressed="false">Income &amp; Career</button>
-        <button type="button" class="filter-btn" data-filter="budget" aria-pressed="false">Budgeting &amp; Habits</button>
+      <section class="hub-controls" aria-label="Search and filter guides">
+        <div class="hub-search-wrap">
+          <input
+            type="search"
+            id="guide-search"
+            class="hub-search-input"
+            placeholder="Search guides (e.g., SWR, ETF fees, mortgage, 1099, DRIP, crypto)..."
+            aria-label="Search financial math guides"
+            autocomplete="off"
+          />
+          <button type="button" id="clear-guide-search" class="hub-clear-btn hidden" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter guides by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Guides <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="fire" aria-pressed="false">FIRE &amp; Retirement <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="investing" aria-pressed="false">Investing &amp; Portfolio <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="debt" aria-pressed="false">Debt &amp; Real Estate <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="career" aria-pressed="false">Income &amp; Career <span class="count"></span></button>
+          <button type="button" class="filter-btn" data-filter="budget" aria-pressed="false">Budgeting &amp; Habits <span class="count"></span></button>
+        </div>
+      </section>
+
+      <div class="hub-meta">
+        <span id="guides-results-count" aria-live="polite">Showing all guides</span>
       </div>
 
       <section class="hub-grid" aria-label="Published guides">
@@ -224,6 +241,24 @@
         </a>
       </section>
 
+      <div class="load-more-wrap hidden" id="guides-load-more-wrap" aria-live="polite">
+        <p class="load-more-status" id="guides-load-more-status"></p>
+        <div class="load-more-actions">
+          <button type="button" class="btn-primary" id="guides-load-more-btn">Load More Guides</button>
+          <button type="button" class="btn-secondary" id="guides-show-all-btn">Show All</button>
+          <button type="button" class="btn-secondary hidden" id="guides-show-less-btn">Show Fewer</button>
+        </div>
+      </div>
+
+      <section class="hub-empty hidden" id="guides-empty-state" aria-live="polite">
+        <h3>No matching guides found</h3>
+        <p id="guides-empty-msg">Try a different keyword or reset your active filters.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-secondary hidden" id="guides-show-all-cat">Search in All Guides</button>
+          <button type="button" class="btn-primary" id="guides-reset-filters">Reset filters</button>
+        </div>
+      </section>
+
       <section class="standards-box">
         <h2>Editorial &amp; Mathematical Standards</h2>
         <div class="standards-grid">
@@ -255,23 +290,176 @@
   </div>
 
   <script>
-    const buttons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".guide-card");
+    const controlsEl = document.querySelector(".hub-controls");
+    const searchInput = document.getElementById("guide-search");
+    const clearBtn = document.getElementById("clear-guide-search");
+    const buttons = Array.from(document.querySelectorAll(".filter-btn"));
+    const cards = Array.from(document.querySelectorAll(".guide-card"));
+    const resultsCount = document.getElementById("guides-results-count");
+    const loadMoreWrap = document.getElementById("guides-load-more-wrap");
+    const loadMoreStatus = document.getElementById("guides-load-more-status");
+    const loadMoreBtn = document.getElementById("guides-load-more-btn");
+    const showAllBtn = document.getElementById("guides-show-all-btn");
+    const showLessBtn = document.getElementById("guides-show-less-btn");
+    const emptyState = document.getElementById("guides-empty-state");
+    const emptyMsg = document.getElementById("guides-empty-msg");
+    const showAllCatBtn = document.getElementById("guides-show-all-cat");
+    const resetBtn = document.getElementById("guides-reset-filters");
+
+    const mobileQuery = window.matchMedia("(max-width: 640px)");
+    function getBatchSize() {
+      return mobileQuery.matches ? 5 : 6;
+    }
+
+    let activeFilter = "all";
+    let visibleLimit = getBatchSize();
+
+    // Auto-compute category counts and precompute searchable text from DOM cards
+    const counts = { all: cards.length };
+    cards.forEach(card => {
+      const cat = card.dataset.cat || "other";
+      counts[cat] = (counts[cat] || 0) + 1;
+      card._searchText = card.textContent.toLowerCase();
+    });
 
     buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle("active", isActive);
-          b.setAttribute("aria-pressed", String(isActive));
-        });
-        cards.forEach(card => {
-          const match = filter === "all" || card.dataset.cat === filter;
-          card.classList.toggle("hidden", !match);
-        });
-      });
+      const cat = btn.dataset.filter;
+      const c = counts[cat] || 0;
+      const badge = btn.querySelector(".count");
+      if (badge) badge.textContent = c;
+      if (cat !== "all" && c === 0) {
+        btn.classList.add("hidden");
+      }
     });
+
+    function setActiveFilter(filter) {
+      activeFilter = filter;
+      if (filter === "all") {
+        visibleLimit = getBatchSize();
+      }
+      buttons.forEach(b => {
+        const isActive = b.dataset.filter === filter;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", String(isActive));
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const rawQuery = searchInput.value.trim();
+      const tokens = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const shouldPaginate = activeFilter === "all" && tokens.length === 0;
+      const batch = getBatchSize();
+
+      clearBtn.classList.toggle("hidden", rawQuery.length === 0);
+
+      let visibleCount = 0;
+      let matchingCount = 0;
+      let globalSearchMatches = 0;
+
+      cards.forEach(card => {
+        const matchesText = tokens.length === 0 || tokens.every(t => card._searchText.includes(t));
+        if (matchesText) globalSearchMatches++;
+
+        const matchesCat = activeFilter === "all" || card.dataset.cat === activeFilter;
+        const matches = matchesText && matchesCat;
+
+        let show = false;
+        if (matches) {
+          matchingCount++;
+          show = !shouldPaginate || matchingCount <= visibleLimit;
+        }
+
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      const total = cards.length;
+      if (shouldPaginate) {
+        if (visibleCount === total) {
+          resultsCount.textContent = `Showing all ${total} guides`;
+        } else {
+          resultsCount.textContent = `Showing ${visibleCount} of ${total} guides`;
+        }
+
+        const remaining = total - visibleCount;
+        if (remaining > 0) {
+          loadMoreWrap.classList.remove("hidden");
+          loadMoreStatus.textContent = `Showing ${visibleCount} of ${total} guides`;
+          loadMoreBtn.textContent = `Load More Guides (+${Math.min(batch, remaining)})`;
+          loadMoreBtn.classList.remove("hidden");
+          showAllBtn.textContent = `Show All (${total})`;
+          showAllBtn.classList.remove("hidden");
+          showLessBtn.classList.add("hidden");
+        } else if (total > batch) {
+          loadMoreWrap.classList.remove("hidden");
+          loadMoreStatus.textContent = `Showing all ${total} guides`;
+          loadMoreBtn.classList.add("hidden");
+          showAllBtn.classList.add("hidden");
+          showLessBtn.classList.remove("hidden");
+        } else {
+          loadMoreWrap.classList.add("hidden");
+        }
+      } else {
+        resultsCount.textContent = `Showing ${visibleCount} of ${total} guides`;
+        loadMoreWrap.classList.add("hidden");
+      }
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove("hidden");
+        if (activeFilter !== "all" && globalSearchMatches > 0) {
+          emptyMsg.textContent = `No guides match "${rawQuery}" in this category, but ${globalSearchMatches} match${globalSearchMatches === 1 ? " exists" : "es exist"} across All Guides.`;
+          showAllCatBtn.classList.remove("hidden");
+        } else {
+          emptyMsg.textContent = rawQuery
+            ? `No guides match "${rawQuery}". Try another keyword or reset filters.`
+            : "No guides found in this category.";
+          showAllCatBtn.classList.add("hidden");
+        }
+      } else {
+        emptyState.classList.add("hidden");
+      }
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => setActiveFilter(btn.dataset.filter));
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleLimit += getBatchSize();
+      applyFilters();
+    });
+
+    showAllBtn.addEventListener("click", () => {
+      visibleLimit = cards.length;
+      applyFilters();
+    });
+
+    showLessBtn.addEventListener("click", () => {
+      visibleLimit = getBatchSize();
+      applyFilters();
+      if (controlsEl && controlsEl.getBoundingClientRect().top < 0) {
+        controlsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    showAllCatBtn.addEventListener("click", () => setActiveFilter("all"));
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      visibleLimit = getBatchSize();
+      setActiveFilter("all");
+    });
+
+    applyFilters();
   </script>
 </body>
 </html>

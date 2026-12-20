@@ -230,6 +230,30 @@
     .btn-secondary:hover { border-color: var(--accent); }
     .hidden { display: none !important; }
 
+    /* Load More Pagination */
+    .load-more-wrap {
+      text-align: center;
+      margin: -10px 0 34px;
+    }
+    .load-more-status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .load-more-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    .filter-btn:focus-visible,
+    .clear-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .about-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -252,6 +276,31 @@
       font-size: 0.82rem;
     }
     footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+
+    /* Mobile Density Polish */
+    @media (max-width: 640px) {
+      body { padding: 16px 14px 36px; }
+      .topnav { margin-bottom: 20px; padding-bottom: 12px; gap: 6px; }
+      .hero { margin-bottom: 18px; }
+      .hero h1 { font-size: 1.55rem; margin-bottom: 8px; }
+      .hero p { font-size: 0.9rem; line-height: 1.5; }
+      .controls { padding: 12px; margin-bottom: 14px; }
+      .search-wrap { margin-bottom: 10px; }
+      .search-input { padding: 10px 38px 10px 12px; font-size: 0.92rem; }
+      .filter-bar { gap: 6px; }
+      .filter-btn { padding: 6px 10px; font-size: 0.8rem; gap: 5px; }
+      .results-meta { font-size: 0.8rem; margin-bottom: 10px; }
+      .tools-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+      .tool-card { padding: 15px 16px; }
+      .tag { font-size: 0.68rem; margin-bottom: 5px; }
+      .tool-card h2 { font-size: 1.04rem; margin-bottom: 6px; }
+      .tool-card p { font-size: 0.84rem; line-height: 1.48; margin-bottom: 11px; }
+      .cta { font-size: 0.82rem; }
+      .load-more-wrap { margin: -4px 0 24px; }
+      .load-more-actions .btn-primary,
+      .load-more-actions .btn-secondary { flex: 1 1 auto; min-width: 140px; }
+      .about-box { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -292,12 +341,12 @@
     </section>
 
     <div class="results-meta">
-      <span id="results-count">Showing all calculators</span>
+      <span id="results-count" aria-live="polite">Showing all calculators</span>
     </div>
 
     <main class="tools-grid" id="tools-grid">
       <!-- FIRE & RETIREMENT -->
-      <a href="/fire-calculator/" class="tool-card" data-category="fire" data-keywords="4% rule trinity financial independence swr retire early">
+      <a href="/fire-calculator/" class="tool-card" data-category="fire" data-featured="true" data-keywords="4% rule trinity financial independence swr retire early">
         <span class="tag">Early Retirement</span>
         <h2>FIRE &amp; Safe Withdrawal Simulator</h2>
         <p>Find your exact Financial Independence number using the 4% rule (or any custom SWR) and simulate your retirement timeline in real, inflation-adjusted terms.</p>
@@ -332,7 +381,7 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/dynamic-swr/" class="tool-card" data-category="fire" data-keywords="variable withdrawal guyton klinger guardrails flexible spending">
+      <a href="/dynamic-swr/" class="tool-card" data-category="fire" data-featured="true" data-keywords="variable withdrawal guyton klinger guardrails flexible spending">
         <span class="tag">Withdrawal Strategy</span>
         <h2>Dynamic SWR (Guardrails)</h2>
         <p>Compare flexible Guyton-Klinger spending guardrails against the fixed 4% rule during bear markets and volatile cycles.</p>
@@ -347,7 +396,7 @@
       </a>
 
       <!-- INVESTING & PORTFOLIO -->
-      <a href="/compound-calculator/" class="tool-card" data-category="investing" data-keywords="interest savings inflation real purchasing power goal future value">
+      <a href="/compound-calculator/" class="tool-card" data-category="investing" data-featured="true" data-keywords="interest savings inflation real purchasing power goal future value">
         <span class="tag">Savings &amp; Investing</span>
         <h2>Compound Growth &amp; Goal Simulator</h2>
         <p>Project future portfolio value, calculate exact months to hit a savings target, or find required monthly deposits—with real purchasing power adjusted for inflation.</p>
@@ -368,7 +417,7 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/etf-fee-drag/" class="tool-card" data-category="investing" data-keywords="mutual fund expense ratio management aum advisor cost">
+      <a href="/etf-fee-drag/" class="tool-card" data-category="investing" data-featured="true" data-keywords="mutual fund expense ratio management aum advisor cost">
         <span class="tag">Investing Fees</span>
         <h2>ETF Expense Ratio Fee Drag</h2>
         <p>Compare low-cost index ETFs vs. high-fee mutual funds to see direct fees paid and decades of lost compounding.</p>
@@ -389,7 +438,7 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/position-size-calculator/" class="tool-card" data-category="investing" data-keywords="crypto bitcoin stocks stop loss leverage risk reward trade">
+      <a href="/position-size-calculator/" class="tool-card" data-category="investing" data-featured="true" data-keywords="crypto bitcoin stocks stop loss leverage risk reward trade">
         <span class="tag">Risk Management</span>
         <h2>Position Size &amp; Risk</h2>
         <p>Calculate exact trade size, unit quantity, and risk-to-reward ratio for crypto and volatile assets.</p>
@@ -404,14 +453,14 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/recast-vs-refinance/" class="tool-card" data-category="debt" data-keywords="mortgage recast refinance lump sum closing costs break even home loan">
+      <a href="/recast-vs-refinance/" class="tool-card" data-category="debt" data-featured="true" data-keywords="mortgage recast refinance lump sum closing costs break even home loan">
         <span class="tag">Mortgage Strategy</span>
         <h2>Mortgage Recast vs. Refinance</h2>
         <p>Compare applying a lump sum to recast your existing mortgage against refinancing into a lower rate and new term.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
       
-      <a href="/debt-snowball-vs-avalanche/" class="tool-card" data-category="debt" data-keywords="payoff order highest apr smallest balance rollover credit card loans">
+      <a href="/debt-snowball-vs-avalanche/" class="tool-card" data-category="debt" data-featured="true" data-keywords="payoff order highest apr smallest balance rollover credit card loans">
         <span class="tag">Debt Strategy</span>
         <h2>Debt Snowball vs. Avalanche</h2>
         <p>Compare exact interest savings, debt-free timelines, and quick-win speed across multiple debts with full payment rollover.</p>
@@ -425,7 +474,7 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
       
-      <a href="/rent-vs-buy/" class="tool-card" data-category="debt" data-keywords="home buying house real estate mortgage down payment opportunity cost equity">
+      <a href="/rent-vs-buy/" class="tool-card" data-category="debt" data-featured="true" data-keywords="home buying house real estate mortgage down payment opportunity cost equity">
         <span class="tag">Real Estate</span>
         <h2>Rent vs. Buy Break-Even</h2>
         <p>Compare true buyer net worth vs. renting and investing your down payment, closing costs, and monthly savings.</p>
@@ -468,7 +517,7 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
       
-      <a href="/job-offer-comparator/" class="tool-card" data-category="income" data-keywords="total compensation tc rsu bonus equity cost of living col relocation benefits">
+      <a href="/job-offer-comparator/" class="tool-card" data-category="income" data-featured="true" data-keywords="total compensation tc rsu bonus equity cost of living col relocation benefits">
         <span class="tag">Career Strategy</span>
         <h2>Job Offer &amp; Total Comp</h2>
         <p>Compare two job offers side by side across base pay, bonuses, RSUs, retirement match, taxes, and city Cost of Living.</p>
@@ -489,7 +538,7 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/freelance-rate-calculator/" class="tool-card" data-category="income" data-keywords="contractor 1099 w2 consulting day rate billable hours self employment tax">
+      <a href="/freelance-rate-calculator/" class="tool-card" data-category="income" data-featured="true" data-keywords="contractor 1099 w2 consulting day rate billable hours self employment tax">
         <span class="tag">Freelance &amp; Consulting</span>
         <h2>Freelance &amp; Contractor Rate</h2>
         <p>Convert a target full-time salary into your true billable hourly and day rate after benefits, overhead, and non-billable time.</p>
@@ -504,7 +553,7 @@
       </a>
       
       <!-- BUDGETING & HABITS -->
-      <a href="/net-worth-calculator/" class="tool-card" data-category="budget" data-keywords="assets liabilities balance sheet home equity liquid net worth debt to asset ratio">
+      <a href="/net-worth-calculator/" class="tool-card" data-category="budget" data-featured="true" data-keywords="assets liabilities balance sheet home equity liquid net worth debt to asset ratio">
         <span class="tag">Balance Sheet</span>
         <h2>Net Worth &amp; Allocation</h2>
         <p>Calculate your exact net worth, liquid investable assets, home equity, and debt-to-asset ratio privately in your browser.</p>
@@ -539,13 +588,22 @@
         <span class="cta">Open Calculator &rarr;</span>
       </a>
 
-      <a href="/emergency-fund-calculator/" class="tool-card" data-category="budget" data-keywords="cash runway safety net hysa savings account essential expenses survival months">
+      <a href="/emergency-fund-calculator/" class="tool-card" data-category="budget" data-featured="true" data-keywords="cash runway safety net hysa savings account essential expenses survival months">
         <span class="tag">Financial Safety</span>
         <h2>Emergency Fund &amp; Runway</h2>
         <p>Calculate your bare-bones monthly burn rate, current cash runway, and HYSA timeline to build a 3–12 month buffer.</p>
         <span class="cta">Open Calculator &rarr;</span>
       </a>
     </main>
+
+    <div class="load-more-wrap hidden" id="load-more-wrap" aria-live="polite">
+      <p class="load-more-status" id="load-more-status"></p>
+      <div class="load-more-actions">
+        <button type="button" class="btn-primary" id="load-more-btn">Load More Tools</button>
+        <button type="button" class="btn-secondary" id="show-all-btn">Show All</button>
+        <button type="button" class="btn-secondary hidden" id="show-less-btn">Show Fewer</button>
+      </div>
+    </div>
 
     <section class="empty-state hidden" id="empty-state" aria-live="polite">
       <h3 id="empty-title"></h3>
@@ -578,17 +636,65 @@
   </div>
 
   <script>
+    const toolsGrid = document.getElementById("tools-grid");
+    const controlsEl = document.querySelector(".controls");
     const searchInput = document.getElementById("tool-search");
     const clearBtn = document.getElementById("clear-search");
     const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
-    const cards = Array.from(document.querySelectorAll(".tool-card"));
+    const rawCards = Array.from(document.querySelectorAll(".tool-card"));
     const resultsCount = document.getElementById("results-count");
+    const loadMoreWrap = document.getElementById("load-more-wrap");
+    const loadMoreStatus = document.getElementById("load-more-status");
+    const loadMoreBtn = document.getElementById("load-more-btn");
+    const showAllBtn = document.getElementById("show-all-btn");
+    const showLessBtn = document.getElementById("show-less-btn");
     const emptyState = document.getElementById("empty-state");
     const emptyMsg = document.getElementById("empty-msg");
     const resetBtn = document.getElementById("reset-filters");
     const showAllCatBtn = document.getElementById("show-all-cat");
 
+    const mobileQuery = window.matchMedia("(max-width: 640px)");
+    function getBatchSize() {
+      return mobileQuery.matches ? 8 : 12;
+    }
+
+    // Interleave featured cards round-robin across categories so the first viewport
+    // (8 on mobile, 12 on desktop) represents every category, then append remaining cards.
+    const catOrder = ["fire", "investing", "debt", "income", "budget"];
+    const featuredByCat = new Map();
+    const otherCards = [];
+    rawCards.forEach(card => {
+      if (card.dataset.featured === "true") {
+        const cat = card.dataset.category || "other";
+        if (!featuredByCat.has(cat)) featuredByCat.set(cat, []);
+        featuredByCat.get(cat).push(card);
+      } else {
+        otherCards.push(card);
+      }
+    });
+    const orderedCats = [
+      ...catOrder.filter(c => featuredByCat.has(c)),
+      ...Array.from(featuredByCat.keys()).filter(c => !catOrder.includes(c))
+    ];
+    const interleavedFeatured = [];
+    let added = true;
+    let round = 0;
+    while (added) {
+      added = false;
+      orderedCats.forEach(cat => {
+        const bucket = featuredByCat.get(cat);
+        if (round < bucket.length) {
+          interleavedFeatured.push(bucket[round]);
+          added = true;
+        }
+      });
+      round++;
+    }
+    const cards = [...interleavedFeatured, ...otherCards];
+    cards.forEach(card => toolsGrid.appendChild(card));
+
     let activeCategory = "all";
+    let visibleLimit = getBatchSize();
 
     // Precompute searchable text per card & populate dynamic category counts
     const counts = { all: cards.length };
@@ -612,6 +718,9 @@
 
     function setActiveCategory(cat) {
       activeCategory = cat;
+      if (cat === "all") {
+        visibleLimit = getBatchSize();
+      }
       filterBtns.forEach(btn => {
         const isActive = btn.dataset.filter === cat;
         btn.classList.toggle("active", isActive);
@@ -623,10 +732,13 @@
     function applyFilters() {
       const rawQuery = searchInput.value.trim();
       const tokens = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const shouldPaginate = activeCategory === "all" && tokens.length === 0;
+      const batch = getBatchSize();
 
       clearBtn.classList.toggle("hidden", rawQuery.length === 0);
 
       let visibleCount = 0;
+      let matchingCount = 0;
       let globalSearchMatches = 0;
 
       cards.forEach(card => {
@@ -634,23 +746,53 @@
         if (matchesText) globalSearchMatches++;
 
         const matchesCat = activeCategory === "all" || card.dataset.category === activeCategory;
-        const show = matchesText && matchesCat;
+        const matches = matchesText && matchesCat;
+
+        let show = false;
+        if (matches) {
+          matchingCount++;
+          show = !shouldPaginate || matchingCount <= visibleLimit;
+        }
 
         card.classList.toggle("hidden", !show);
         if (show) visibleCount++;
       });
 
       const total = cards.length;
-      if (activeCategory === "all" && tokens.length === 0) {
-        resultsCount.textContent = `Showing all ${total} calculators`;
+      if (shouldPaginate) {
+        if (visibleCount === total) {
+          resultsCount.textContent = `Showing all ${total} calculators`;
+        } else {
+          resultsCount.textContent = `Showing ${visibleCount} of ${total} calculators`;
+        }
+
+        const remaining = total - visibleCount;
+        if (remaining > 0) {
+          loadMoreWrap.classList.remove("hidden");
+          loadMoreStatus.textContent = `Showing ${visibleCount} of ${total} calculators`;
+          loadMoreBtn.textContent = `Load More Tools (+${Math.min(batch, remaining)})`;
+          loadMoreBtn.classList.remove("hidden");
+          showAllBtn.textContent = `Show All (${total})`;
+          showAllBtn.classList.remove("hidden");
+          showLessBtn.classList.add("hidden");
+        } else if (total > batch) {
+          loadMoreWrap.classList.remove("hidden");
+          loadMoreStatus.textContent = `Showing all ${total} calculators`;
+          loadMoreBtn.classList.add("hidden");
+          showAllBtn.classList.add("hidden");
+          showLessBtn.classList.remove("hidden");
+        } else {
+          loadMoreWrap.classList.add("hidden");
+        }
       } else {
         resultsCount.textContent = `Showing ${visibleCount} of ${total} calculators`;
+        loadMoreWrap.classList.add("hidden");
       }
 
       if (visibleCount === 0) {
         emptyState.classList.remove("hidden");
         if (activeCategory !== "all" && globalSearchMatches > 0) {
-          emptyMsg.textContent = `No calculators match "${rawQuery}" in this category, but ${globalSearchMatches} match${globalSearchMatches > 1 ? "es" : ""} exist across All Tools.`;
+          emptyMsg.textContent = `No calculators match "${rawQuery}" in this category, but ${globalSearchMatches} match${globalSearchMatches === 1 ? " exists" : "es exist"} across All Tools.`;
           showAllCatBtn.classList.remove("hidden");
         } else {
           emptyMsg.textContent = rawQuery
@@ -675,10 +817,29 @@
       searchInput.focus();
     });
 
+    loadMoreBtn.addEventListener("click", () => {
+      visibleLimit += getBatchSize();
+      applyFilters();
+    });
+
+    showAllBtn.addEventListener("click", () => {
+      visibleLimit = cards.length;
+      applyFilters();
+    });
+
+    showLessBtn.addEventListener("click", () => {
+      visibleLimit = getBatchSize();
+      applyFilters();
+      if (controlsEl && controlsEl.getBoundingClientRect().top < 0) {
+        controlsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
     showAllCatBtn.addEventListener("click", () => setActiveCategory("all"));
 
     resetBtn.addEventListener("click", () => {
       searchInput.value = "";
+      visibleLimit = getBatchSize();
       setActiveCategory("all");
     });
 
