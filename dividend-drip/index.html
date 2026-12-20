@@ -321,6 +321,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -339,8 +340,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Portfolio &amp; Yield</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -351,51 +353,67 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"initial":25000,"monthly":500,"years":20,"yield":3.5,"divGrowth":6.0,"priceGrowth":5.0,"divTax":15}'>Default DRIP</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"initial":25000,"monthly":500,"years":20,"yield":5.5,"divGrowth":3.0,"priceGrowth":3.0,"divTax":15}'>High-Yield (5.5%)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"initial":25000,"monthly":500,"years":20,"yield":3.5,"divGrowth":6.0,"priceGrowth":5.0,"divTax":0}'>Tax-Sheltered IRA</button>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="initial">Initial Investment</label>
             <input type="number" id="initial" value="25000" min="0" step="1000" />
           </div>
-        </div>
-
-        <div class="row-2">
           <div class="form-group">
             <label for="monthly">Monthly Contribution</label>
             <input type="number" id="monthly" value="500" min="0" step="50" />
           </div>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
-            <label for="years">Investment Horizon (Years)</label>
+            <label for="years">Horizon (Years)</label>
             <input type="number" id="years" value="20" min="1" max="50" step="1" />
           </div>
-        </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Dividend &amp; Growth Rates</div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="yield">Starting Dividend Yield (%)</label>
+            <label for="yield">Starting Yield (%) <button type="button" class="ux-tip-btn" aria-label="About Starting Dividend Yield" aria-expanded="false" data-tip="Annual dividend payout divided by current share price (e.g., S&amp;P 500 ~1.3%, dividend ETFs like SCHD/VYM ~3%–4%).">?</button></label>
             <input type="number" id="yield" value="3.5" min="0" max="25" step="0.1" />
           </div>
-          <div class="form-group">
-            <label for="divGrowth">Annual Dividend Growth (%)</label>
-            <input type="number" id="divGrowth" value="6.0" min="-10" max="30" step="0.5" />
-          </div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="priceGrowth">Annual Share Price Growth (%)</label>
-            <input type="number" id="priceGrowth" value="5.0" min="-10" max="25" step="0.5" />
+        <details class="ux-adv" data-summary-template="{divGrowth:pct1} div gr · {priceGrowth:pct1} price · {divTax}% tax">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Growth &amp; Tax <span class="ux-adv-count">(3)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="divGrowth">Dividend Growth (%) <button type="button" class="ux-tip-btn" aria-label="About Dividend Growth" aria-expanded="false" data-tip="Expected annual percentage increase in the dividend paid per share.">?</button></label>
+                <input type="number" id="divGrowth" value="6.0" min="-10" max="30" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="priceGrowth">Share Price Growth (%) <button type="button" class="ux-tip-btn" aria-label="About Share Price Growth" aria-expanded="false" data-tip="Expected annual capital appreciation of the underlying shares (excluding reinvested dividends).">?</button></label>
+                <input type="number" id="priceGrowth" value="5.0" min="-10" max="25" step="0.5" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="divTax">Dividend Tax Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Dividend Tax Rate" aria-expanded="false" data-tip="Tax withheld on each dividend before reinvestment. Set to 0% for Roth/Traditional IRA or ISA accounts; qualified US dividends are typically 0%, 15%, or 20%.">?</button></label>
+              <input type="number" id="divTax" value="15" min="0" max="50" step="1" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="divTax">Dividend Tax Rate (%)</label>
-            <input type="number" id="divTax" value="15" min="0" max="50" step="1" />
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Final Div / Yr">
           <div class="label" id="hero-label">Final Annual Dividend Income (With DRIP)</div>
           <div class="value" id="hero-div">$0 / yr</div>
           <div class="sub" id="hero-sub">$0 / mo passive income</div>
@@ -726,5 +744,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

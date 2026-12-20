@@ -304,6 +304,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -322,8 +323,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Income &amp; Target Car</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -334,45 +336,62 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="annualIncome">Annual Income (Gross or Net)</label>
-            <input type="number" id="annualIncome" value="90000" min="1000" step="2000" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"annualIncome":90000,"runningCost":250,"apr":6.5,"downPct":20,"maxPct":10,"targetCar":32000}'>20/4/10 Default</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"annualIncome":90000,"runningCost":250,"apr":6.5,"downPct":20,"maxPct":8,"targetCar":26000}'>Strict 8% Cap</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"annualIncome":75000,"runningCost":250,"apr":9.0,"downPct":20,"maxPct":10,"targetCar":22000}'>High-Rate Used (9%)</button>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="runningCost">Monthly Insurance, Gas &amp; Maint.</label>
-            <input type="number" id="runningCost" value="250" min="0" step="25" />
+            <label for="annualIncome">Annual Income <button type="button" class="ux-tip-btn" aria-label="About Annual Income" aria-expanded="false" data-tip="Annual gross or net income used to compute your monthly transport budget ceiling (10% under the classic 20/4/10 rule).">?</button></label>
+            <input type="number" id="annualIncome" value="90000" min="1000" step="2000" />
           </div>
+          <div class="form-group">
+            <label for="targetCar">Target Car Price <button type="button" class="ux-tip-btn" aria-label="About Target Car Price" aria-expanded="false" data-tip="Out-the-door price including taxes, title, and dealer fees to test whether it passes the 20/4/10 rule.">?</button></label>
+            <input type="number" id="targetCar" value="32000" min="0" step="1000" />
+          </div>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="apr">Auto Loan APR (%)</label>
             <input type="number" id="apr" value="6.5" min="0" max="35" step="0.1" />
           </div>
-        </div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="downPct">Down Payment (%)</label>
-            <input type="number" id="downPct" value="20" min="0" max="95" step="5" />
-          </div>
-          <div class="form-group">
-            <label for="maxPct">Max Income Share (%)</label>
-            <input type="number" id="maxPct" value="10" min="5" max="30" step="1" />
+            <label for="runningCost">Insurance &amp; Gas / Mo <button type="button" class="ux-tip-btn" aria-label="About Monthly Running Costs" aria-expanded="false" data-tip="Estimated monthly insurance, fuel/charging, and maintenance—counted inside the 10% total auto budget.">?</button></label>
+            <input type="number" id="runningCost" value="250" min="0" step="25" />
           </div>
         </div>
 
-        <hr class="divider" />
-        <div class="section-tag">Test a Specific Car You're Eyeing</div>
-
-        <div class="form-group">
-          <label for="targetCar">Target Car Price (Out-the-Door)</label>
-          <input type="number" id="targetCar" value="32000" min="0" step="1000" />
-        </div>
+        <details class="ux-adv" data-summary-template="{downPct}% down · 4-yr loan · {maxPct}% max income">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: 20/4/10 Rule Bounds <span class="ux-adv-count">(2)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="downPct">Down Payment (%) <button type="button" class="ux-tip-btn" aria-label="About Down Payment" aria-expanded="false" data-tip="Minimum upfront down payment percentage (20% recommended to avoid negative equity).">?</button></label>
+                <input type="number" id="downPct" value="20" min="0" max="95" step="5" />
+              </div>
+              <div class="form-group">
+                <label for="maxPct">Max Income Share (%) <button type="button" class="ux-tip-btn" aria-label="About Max Income Share" aria-expanded="false" data-tip="Maximum share of monthly income spent on loan payment plus insurance, gas, and maintenance (classic cap: 10%).">?</button></label>
+                <input type="number" id="maxPct" value="10" min="5" max="30" step="1" />
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Max Safe Car">
           <div class="label">Maximum Safe Car Price (20/4/10 Rule)</div>
           <div class="value" id="hero-max">$0</div>
           <div class="sub" id="hero-sub">Required 20% Down: $0 · Max Loan Payment: $0/mo</div>
@@ -706,5 +725,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
