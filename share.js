@@ -100,6 +100,7 @@
       try {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
       } catch (_) {}
+      document.dispatchEvent(new CustomEvent("fm:state-applied", { detail: { source: "reset" } }));
       markDirty();
     });
 
@@ -115,6 +116,7 @@
         if (seq !== loadSeq || window.location.hash !== hash) return;
         if (applyState(decoded, toolId)) {
           ui.badge.classList.remove("fm-hidden");
+          document.dispatchEvent(new CustomEvent("fm:state-applied", { detail: { source: "hash" } }));
           markDirty();
         }
       } catch (_) {

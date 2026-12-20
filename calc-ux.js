@@ -1,0 +1,578 @@
+(() => {
+  "use strict";
+
+  const MAX_UNDO_DEPTH = 10;
+
+  function init() {
+    const grid = document.querySelector(".grid");
+    const hero = document.querySelector(".hero-result");
+    if (!grid || !hero) return;
+
+    let isProgrammatic = false;
+    let isInputFocused = false;
+    let isKeyboardOpen = false;
+    let undoStack = [];
+
+    // 1. Snapshot factory defaults for all controls inside .grid
+    const factoryDefaults = new Map();
+    grid.querySelectorAll("input, select, textarea").forEach(el => {
+      if (el.id) {
+        factoryDefaults.set(el.id, el.type === "checkbox" || el.type === "radio" ? el.checked : el.value);
+      }
+    });
+
+    const currencyEl = document.getElementById("currency");
+    const getSym = () => (currencyEl ? currencyEl.value : "$");
+    const isCurrencyEl = (el) => el && (el === currencyEl || el.id === "currency");
+
+    // 2. Mount unified Example Scenario / Preset badge inside .fm-share-bar
+    let stateBadge = null;
+    function mountStateBadge() {
+      const meta = document.querySelector(".fm-share-bar .fm-share-meta");
+      if (!meta || stateBadge) return;
+      stateBadge = document.createElement("span");
+      stateBadge.className = "ux-state-badge";
+      stateBadge.textContent = "Example scenario";
+      meta.insertBefore(stateBadge, meta.firstChild);
+      if (window.location.hash && window.location.hash.startsWith("#s=")) {
+        stateBadge.classList.add("hidden");
+      }
+    }
+
+    function setStateBadge(text, isPreset = false) {
+      if (!stateBadge) mountStateBadge();
+      if (!stateBadge) return;
+      if (!text) {
+        stateBadge.classList.add("hidden");
+        stateBadge.classList.remove("is-preset");
+        stateBadge.textContent = "";
+      } else {
+        stateBadge.textContent = text;
+        stateBadge.classList.remove("hidden");
+        stateBadge.classList.toggle("is-preset", Boolean(isPreset));
+      }
+    }
+
+    // Wait one microtask/tick for share.js (also deferred) to mount .fm-share-bar
+    mountStateBadge();
+    if (!stateBadge) {
+      setTimeout(mountStateBadge, 0);
+      setTimeout(mountStateBadge, 80);
+    }
+
+    // 3. Calm Upward Floating ? Tooltip Popover Engine
+    const popover = document.createElement("div");
+    popover.id = "ux-popover";
+    popover.className = "ux-popover";
+    popover.setAttribute("role", "tooltip");
+    popover.hidden = true;
+    document.body.appendChild(popover);
+
+    let activeTipBtn = null;
+    let tipPinned = false;
+
+    function closePopover() {
+      if (activeTipBtn) {
+        activeTipBtn.setAttribute("aria-expanded", "false");
+        activeTipBtn = null;
+      }
+      tipPinned = false;
+      popover.hidden = true;
+    }
+
+    function openPopover(btn, pinned = false) {
+      const text = btn.dataset.tip;
+      if (!text) return;
+      if (activeTipBtn && activeTipBtn !== btn) {
+        activeTipBtn.setAttribute("aria-expanded", "false");
+      }
+      activeTipBtn = btn;
+      tipPinned = pinned;
+      btn.setAttribute("aria-expanded", "true");
+      popover.textContent = text;
+      popover.hidden = false;
+
+      const margin = 12;
+      const availW = Math.max(180, Math.min(280, window.innerWidth - margin * 2));
+      popover.style.maxWidth = availW + "px";
+
+      const btnRect = btn.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+
+      let left = btnRect.left + btnRect.width / 2 - popRect.width / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+
+      // Default: open UPWARD so input below label is never covered; flip downward only if clipped at top
+      let top = btnRect.top - popRect.height - 8;
+      if (top < margin) {
+        top = Math.min(window.innerHeight - popRect.height - margin, btnRect.bottom + 8);
+      }
+
+      popover.style.left = Math.round(left) + "px";
+      popover.style.top = Math.round(top) + "px";
+    }
+
+    grid.querySelectorAll(".ux-tip-btn").forEach(btn => {
+      if (!btn.hasAttribute("aria-expanded")) btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("mouseenter", () => {
+        if (!tipPinned) openPopover(btn, false);
+      });
+      btn.addEventListener("mouseleave", () => {
+        if (!tipPinned && activeTipBtn === btn) closePopover();
+      });
+      btn.addEventListener("focus", () => {
+        if (!tipPinned) openPopover(btn, false);
+      });
+      btn.addEventListener("blur", () => {
+        setTimeout(() => {
+          if (!tipPinned && activeTipBtn === btn) closePopover();
+        }, 80);
+      });
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTipBtn === btn && tipPinned) closePopover();
+        else openPopover(btn, true);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!activeTipBtn) return;
+      if (e.target.closest(".ux-tip-btn") || e.target.closest("#ux-popover")) return;
+      closePopover();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeTipBtn) closePopover();
+    });
+
+    // 4. Advanced Assumptions Live Summary + Customized Counter
+    const advPanels = Array.from(grid.querySelectorAll("details.ux-adv"));
+
+    function formatTokenValue(raw, fmtKind, sym) {
+      if (fmtKind === "money") {
+        const n = parseFloat(raw);
+        if (!Number.isFinite(n)) return sym + "0";
+        return sym + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      }
+      if (fmtKind === "moneyK") {
+        const n = parseFloat(raw);
+        if (!Number.isFinite(n)) return sym + "0";
+        if (Math.abs(n) >= 1000) {
+          const k = n / 1000;
+          return sym + (Number.isInteger(k) ? k : k.toFixed(1)) + "k";
+        }
+        return sym + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      }
+      if (fmtKind === "pct1") {
+        const n = parseFloat(raw);
+        return (Number.isFinite(n) ? n : 0).toFixed(1) + "%";
+      }
+      if (fmtKind === "pct2") {
+        const n = parseFloat(raw);
+        return (Number.isFinite(n) ? n : 0).toFixed(2) + "%";
+      }
+      if (fmtKind === "pct0") {
+        const n = parseFloat(raw);
+        return (Number.isFinite(n) ? n : 0).toFixed(0) + "%";
+      }
+      return String(raw ?? "");
+    }
+
+    function updateAdvPanels(autoOpenIfCustomized = false) {
+      const sym = getSym();
+      advPanels.forEach(details => {
+        const sumEl = details.querySelector(".ux-adv-summary");
+        const modEl = details.querySelector(".ux-adv-mod");
+        const tpl = details.dataset.summaryTemplate || "";
+
+        if (sumEl && tpl) {
+          sumEl.textContent = tpl.replace(/\{([a-zA-Z0-9_-]+)(?::([a-zA-Z0-9]+))?\}/g, (_, id, fmtKind) => {
+            if (id === "sym") return sym;
+            const el = document.getElementById(id);
+            if (!el) return "";
+            return formatTokenValue(el.value, fmtKind || "", sym);
+          });
+        }
+
+        let changed = 0;
+        details.querySelectorAll("input, select, textarea").forEach(el => {
+          if (!el.id || !factoryDefaults.has(el.id)) return;
+          const defVal = factoryDefaults.get(el.id);
+          const curVal = el.type === "checkbox" || el.type === "radio" ? el.checked : el.value;
+          if (typeof defVal === "boolean") {
+            if (curVal !== defVal) changed++;
+          } else {
+            const dn = Number(defVal);
+            const cn = Number(curVal);
+            const same =
+              String(curVal) === String(defVal) ||
+              (String(curVal).trim() !== "" && String(defVal).trim() !== "" && Number.isFinite(dn) && Number.isFinite(cn) && Math.abs(dn - cn) < 1e-9);
+            if (!same) changed++;
+          }
+        });
+
+        if (modEl) {
+          modEl.textContent = changed + " customized";
+          modEl.classList.toggle("visible", changed > 0);
+        }
+        if (autoOpenIfCustomized && changed > 0) {
+          details.open = true;
+        }
+      });
+    }
+
+    // 5. Declarative Multi-Row Clear All + Per-Row (x) + LIFO Undo Stack
+    const rowsContainer = grid.querySelector("[data-ux-rows]");
+    let rowsMeta = null;
+
+    if (rowsContainer) {
+      const rowSel = rowsContainer.dataset.rowSelector || ".debt-row";
+      const clearAllBtn = grid.querySelector("[data-ux-clear-all]");
+      const undoBar = grid.querySelector("[data-ux-undo-bar]");
+      const undoMsgEl = undoBar ? undoBar.querySelector("[data-ux-undo-msg]") : null;
+      const undoBtn = undoBar ? undoBar.querySelector("[data-ux-undo-btn]") : null;
+      const activeCountEl = grid.querySelector("[data-ux-active-count]");
+      const activeFieldSel = rowsContainer.dataset.activeField || ".d-bal";
+      const nameFieldSel = rowsContainer.dataset.nameField || ".d-name";
+      const totalRows = rowsContainer.querySelectorAll(rowSel).length;
+
+      const getRows = () => Array.from(rowsContainer.querySelectorAll(rowSel));
+
+      const isInputNonEmpty = (el) => {
+        if (el.type === "checkbox" || el.type === "radio") return el.checked;
+        if (el.type === "number" || el.type === "range") return (parseFloat(el.value) || 0) !== 0;
+        return String(el.value).trim() !== "";
+      };
+
+      const clearControl = (el) => {
+        if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+        else if (el.type === "number" || el.type === "range") el.value = "0";
+        else if (el.tagName !== "SELECT") el.value = "";
+      };
+
+      const dispatchChange = (el) => {
+        const evName = el.tagName === "SELECT" || el.type === "checkbox" || el.type === "radio" ? "change" : "input";
+        el.dispatchEvent(new Event(evName, { bubbles: true }));
+      };
+
+      const captureRows = () =>
+        getRows().map(row =>
+          Array.from(row.querySelectorAll("input, select, textarea")).map(el =>
+            el.type === "checkbox" || el.type === "radio" ? el.checked : el.value
+          )
+        );
+
+      const applyRows = (snapshot) => {
+        const rows = getRows();
+        isProgrammatic = true;
+        try {
+          snapshot.forEach((vals, rIdx) => {
+            if (!rows[rIdx]) return;
+            const controls = Array.from(rows[rIdx].querySelectorAll("input, select, textarea"));
+            controls.forEach((el, cIdx) => {
+              if (vals[cIdx] === undefined) return;
+              if (el.type === "checkbox" || el.type === "radio") el.checked = Boolean(vals[cIdx]);
+              else el.value = String(vals[cIdx]);
+            });
+          });
+          const first = rows[0] && rows[0].querySelector("input, select, textarea");
+          if (first) dispatchChange(first);
+        } finally {
+          isProgrammatic = false;
+        }
+        updateActiveCount();
+      };
+
+      const updateActiveCount = () => {
+        if (!activeCountEl) return;
+        const active = getRows().filter(row => {
+          const el = row.querySelector(activeFieldSel);
+          return el && (parseFloat(el.value) || 0) > 0;
+        }).length;
+        activeCountEl.textContent = `${active} active of ${totalRows}`;
+      };
+
+      const renderUndoBar = () => {
+        if (!undoBar || !undoMsgEl) return;
+        if (undoStack.length === 0) {
+          undoBar.classList.add("hidden");
+          undoMsgEl.textContent = "";
+          return;
+        }
+        const top = undoStack[undoStack.length - 1];
+        undoMsgEl.textContent =
+          undoStack.length > 1 ? `${top.msg} (${undoStack.length} undo steps)` : top.msg;
+        undoBar.classList.remove("hidden");
+      };
+
+      const clearUndoStack = () => {
+        undoStack.length = 0;
+        renderUndoBar();
+      };
+
+      const pushUndo = (snap, msg) => {
+        undoStack.push({ rows: snap, msg });
+        if (undoStack.length > MAX_UNDO_DEPTH) undoStack.shift();
+        renderUndoBar();
+      };
+
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener("click", () => {
+          const rows = getRows();
+          const anyNonEmpty = rows.some(row =>
+            Array.from(row.querySelectorAll("input, textarea")).some(isInputNonEmpty)
+          );
+          if (!anyNonEmpty) return;
+
+          const snap = captureRows();
+          const activeCount = rows.filter(row => {
+            const el = row.querySelector(activeFieldSel);
+            return el && (parseFloat(el.value) || 0) > 0;
+          }).length;
+
+          isProgrammatic = true;
+          try {
+            rows.forEach(row => {
+              row.querySelectorAll("input, textarea").forEach(clearControl);
+            });
+            const first = rows[0] && rows[0].querySelector("input, select, textarea");
+            if (first) dispatchChange(first);
+          } finally {
+            isProgrammatic = false;
+          }
+
+          clearPresetSelection();
+          setStateBadge("");
+          updateActiveCount();
+          const msg =
+            activeCount > 0
+              ? `Cleared ${activeCount} active debt${activeCount > 1 ? "s" : ""}.`
+              : "Cleared all rows.";
+          pushUndo(snap, msg);
+        });
+      }
+
+      rowsContainer.querySelectorAll(".ux-row-clear").forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const row = btn.closest(rowSel);
+          if (!row) return;
+          const fields = Array.from(row.querySelectorAll("input, textarea"));
+          if (!fields.some(isInputNonEmpty)) return;
+
+          const snap = captureRows();
+          const nameEl = row.querySelector(nameFieldSel);
+          const rowName = nameEl ? nameEl.value.trim() : "";
+
+          isProgrammatic = true;
+          try {
+            fields.forEach(clearControl);
+            if (fields[0]) dispatchChange(fields[0]);
+          } finally {
+            isProgrammatic = false;
+          }
+
+          clearPresetSelection();
+          setStateBadge("");
+          updateActiveCount();
+          pushUndo(snap, `Cleared row ${idx + 1}${rowName ? " (" + rowName + ")" : ""}.`);
+        });
+      });
+
+      if (undoBtn) {
+        undoBtn.addEventListener("click", () => {
+          if (undoStack.length === 0) return;
+          const entry = undoStack.pop();
+          applyRows(entry.rows);
+          renderUndoBar();
+        });
+      }
+
+      rowsMeta = { updateActiveCount, clearUndoStack, getRows, rowSel };
+      updateActiveCount();
+    }
+
+    // 6. Quick Presets Engine (Preserves #currency always!)
+    const presetBtns = Array.from(grid.querySelectorAll(".ux-preset-btn"));
+
+    function clearPresetSelection() {
+      presetBtns.forEach(b => b.setAttribute("aria-pressed", "false"));
+    }
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        isProgrammatic = true;
+        let matchesDefault = false;
+        try {
+          if (btn.dataset.preset) {
+            const data = JSON.parse(btn.dataset.preset);
+            Object.entries(data).forEach(([id, val]) => {
+              const el = document.getElementById(id);
+              if (!el || isCurrencyEl(el)) return;
+              el.value = String(val);
+              const evName = el.tagName === "SELECT" ? "change" : "input";
+              el.dispatchEvent(new Event(evName, { bubbles: true }));
+            });
+            matchesDefault = Object.entries(data).every(([id, val]) => {
+              if (!factoryDefaults.has(id)) return false;
+              const dv = factoryDefaults.get(id);
+              return String(dv) === String(val) || (Number.isFinite(Number(dv)) && Number.isFinite(Number(val)) && Math.abs(Number(dv) - Number(val)) < 1e-9);
+            });
+          } else if (btn.dataset.presetRows && rowsMeta) {
+            const cfg = JSON.parse(btn.dataset.presetRows);
+            if (cfg.fields) {
+              Object.entries(cfg.fields).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (!el || isCurrencyEl(el)) return;
+                el.value = String(val);
+                el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+              });
+            }
+            if (Array.isArray(cfg.rows)) {
+              const rows = rowsMeta.getRows();
+              cfg.rows.forEach((vals, rIdx) => {
+                if (!rows[rIdx]) return;
+                const inputs = Array.from(rows[rIdx].querySelectorAll("input, select, textarea"));
+                vals.forEach((v, cIdx) => {
+                  if (inputs[cIdx]) inputs[cIdx].value = String(v);
+                });
+              });
+              const first = rows[0] && rows[0].querySelector("input, select, textarea");
+              if (first) first.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+            matchesDefault = Boolean(cfg.isDefault);
+            rowsMeta.updateActiveCount();
+            rowsMeta.clearUndoStack();
+          }
+        } finally {
+          isProgrammatic = false;
+        }
+
+        presetBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        if (matchesDefault) setStateBadge("Example scenario", false);
+        else setStateBadge("Preset: " + btn.textContent.trim(), true);
+        updateAdvPanels(false);
+        syncSticky();
+      });
+    });
+
+    // 7. Manual Input & Share.js Event Listeners
+    function handleUserChange(e) {
+      if (isProgrammatic) return;
+      const target = e.target;
+      if (!target || !target.matches("input, select, textarea")) return;
+      if (!isCurrencyEl(target)) {
+        clearPresetSelection();
+        setStateBadge("");
+        if (rowsMeta) rowsMeta.clearUndoStack();
+      }
+      if (rowsMeta) rowsMeta.updateActiveCount();
+      updateAdvPanels(false);
+      syncSticky();
+    }
+
+    grid.addEventListener("input", handleUserChange);
+    grid.addEventListener("change", handleUserChange);
+
+    document.addEventListener("fm:state-applied", (e) => {
+      const source = e && e.detail ? e.detail.source : "";
+      if (rowsMeta) {
+        rowsMeta.clearUndoStack();
+        rowsMeta.updateActiveCount();
+      }
+      clearPresetSelection();
+      if (source === "reset") {
+        setStateBadge("Example scenario", false);
+        updateAdvPanels(false);
+      } else if (source === "hash") {
+        setStateBadge("");
+        updateAdvPanels(true);
+      }
+      syncSticky();
+    });
+
+    // 8. Keyboard-Safe, Non-Truncating Mobile Sticky Result Bar
+    const stickyBar = document.createElement("div");
+    stickyBar.id = "ux-sticky-bar";
+    stickyBar.className = "ux-sticky-bar";
+    stickyBar.setAttribute("aria-live", "polite");
+    stickyBar.innerHTML = `
+      <div class="ux-sticky-info">
+        <span class="ux-sticky-lbl"></span>
+        <span class="ux-sticky-val">—</span>
+      </div>
+      <button type="button" class="ux-sticky-jump">Results ↓</button>
+    `;
+    document.body.appendChild(stickyBar);
+    document.body.classList.add("ux-has-sticky");
+
+    const stickyLbl = stickyBar.querySelector(".ux-sticky-lbl");
+    const stickyVal = stickyBar.querySelector(".ux-sticky-val");
+    const stickyJump = stickyBar.querySelector(".ux-sticky-jump");
+    const heroValEl = hero.querySelector(".value");
+
+    stickyLbl.textContent = hero.dataset.stickyLabel || "Result";
+    stickyJump.addEventListener("click", () => {
+      hero.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function isStackedMobileLayout() {
+      const cols = getComputedStyle(grid).gridTemplateColumns.trim();
+      if (!cols || cols === "none") return window.innerWidth <= 840;
+      return cols.split(/\s+/).length === 1;
+    }
+
+    function syncSticky() {
+      if (heroValEl) {
+        const txt = heroValEl.textContent.trim();
+        stickyVal.textContent = txt || "—";
+      }
+      const mobileStacked = isStackedMobileLayout();
+      if (!mobileStacked || isInputFocused || isKeyboardOpen) {
+        stickyBar.classList.remove("visible");
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      const heroVisible = rect.top < window.innerHeight - 36 && rect.bottom > 20;
+      stickyBar.classList.toggle("visible", !heroVisible);
+    }
+
+    if (heroValEl && typeof MutationObserver === "function") {
+      const obs = new MutationObserver(syncSticky);
+      obs.observe(heroValEl, { childList: true, characterData: true, subtree: true });
+    }
+
+    document.addEventListener("focusin", (e) => {
+      if (e.target && e.target.matches("input, select, textarea")) {
+        isInputFocused = true;
+        syncSticky();
+      }
+    });
+    document.addEventListener("focusout", (e) => {
+      if (e.target && e.target.matches("input, select, textarea")) {
+        setTimeout(() => {
+          const ae = document.activeElement;
+          isInputFocused = Boolean(ae && ae.matches("input, select, textarea"));
+          syncSticky();
+        }, 60);
+      }
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", () => {
+        isKeyboardOpen = window.visualViewport.height < window.innerHeight * 0.78;
+        syncSticky();
+      });
+    }
+    window.addEventListener("scroll", () => { closePopover(); syncSticky(); }, { passive: true });
+    window.addEventListener("resize", () => { closePopover(); syncSticky(); });
+
+    // Initial sync
+    updateAdvPanels(false);
+    syncSticky();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
