@@ -332,6 +332,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -350,8 +351,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Withdrawal Plan</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -362,15 +364,23 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="portfolio">Starting Portfolio</label>
-            <input type="number" id="portfolio" value="1000000" min="1000" step="25000" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"portfolio":1000000,"initSwr":5.0,"years":30,"inflation":2.5,"normalRet":8.5,"scenario":"early_bear","band":20,"adj":10}'>5% Guardrails</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"portfolio":1000000,"initSwr":4.0,"years":30,"inflation":2.5,"normalRet":8.5,"scenario":"early_bear","band":20,"adj":10}'>4% Classic</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"portfolio":1000000,"initSwr":5.0,"years":30,"inflation":2.5,"normalRet":8.5,"scenario":"flat_decade","band":20,"adj":10}'>Lost Decade</button>
+        </div>
+
+        <div class="form-group">
+          <label for="portfolio">Starting Portfolio</label>
+          <input type="number" id="portfolio" value="1000000" min="1000" step="25000" />
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="initSwr">Initial Withdrawal Rate (%)</label>
+            <label for="initSwr">Initial Withdrawal Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Initial Withdrawal Rate" aria-expanded="false" data-tip="Year-1 withdrawal percentage of starting portfolio (e.g., 5.0% on $1M = $50,000/yr). Guardrails often allow a higher start than a fixed 4% rule.">?</button></label>
             <input type="number" id="initSwr" value="5.0" min="1" max="12" step="0.1" />
           </div>
           <div class="form-group">
@@ -379,22 +389,8 @@
           </div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="inflation">Annual Inflation (%)</label>
-            <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
-          </div>
-          <div class="form-group">
-            <label for="normalRet">Normal Year Return (%)</label>
-            <input type="number" id="normalRet" value="8.5" min="-5" max="20" step="0.5" />
-          </div>
-        </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Guardrails &amp; Market Stress Scenario</div>
-
         <div class="form-group">
-          <label for="scenario">Market Return Scenario</label>
+          <label for="scenario">Market Return Scenario <button type="button" class="ux-tip-btn" aria-label="About Market Return Scenario" aria-expanded="false" data-tip="Stress-test return sequence applied identically to both Fixed SWR and Dynamic Guardrails.">?</button></label>
           <select id="scenario">
             <option value="early_bear">Early Bear Market (-28%, -14%, then normal)</option>
             <option value="volatile">Volatile Boom &amp; Bust Cycles</option>
@@ -403,20 +399,42 @@
           </select>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="band">Guardrail Band (±% of SWR)</label>
-            <input type="number" id="band" value="20" min="5" max="50" step="5" />
+        <details class="ux-adv" data-summary-template="±{band}% band · {adj}% adj · {normalRet:pct1} ret · {inflation:pct1} inf">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Guardrails &amp; Market <span class="ux-adv-count">(4)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="band">Guardrail Band (±% of SWR) <button type="button" class="ux-tip-btn" aria-label="About Guardrail Band" aria-expanded="false" data-tip="Trigger threshold around your initial SWR. At 5.0% SWR and ±20%, spending cuts trigger above 6.0% and raises trigger below 4.0%.">?</button></label>
+                <input type="number" id="band" value="20" min="5" max="50" step="5" />
+              </div>
+              <div class="form-group">
+                <label for="adj">Spending Cut / Raise (%) <button type="button" class="ux-tip-btn" aria-label="About Spending Adjustment" aria-expanded="false" data-tip="Percentage spending cut or raise applied in years when your current withdrawal rate crosses a guardrail.">?</button></label>
+                <input type="number" id="adj" value="10" min="2" max="30" step="1" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="normalRet">Normal Year Return (%) <button type="button" class="ux-tip-btn" aria-label="About Normal Year Return" aria-expanded="false" data-tip="Nominal annual portfolio return earned in non-crash years of the selected market scenario.">?</button></label>
+                <input type="number" id="normalRet" value="8.5" min="-5" max="20" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Annual cost-of-living raise applied to withdrawals (skipped in capital-preservation cut years).">?</button></label>
+                <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="adj">Spending Cut / Raise (%)</label>
-            <input type="number" id="adj" value="10" min="2" max="30" step="1" />
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Dynamic End">
           <div class="label">Dynamic Guardrails Ending Balance</div>
           <div class="value" id="hero-dyn">$0</div>
           <div class="sub" id="hero-sub">Fixed SWR Ending Balance: $0</div>
@@ -813,5 +831,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

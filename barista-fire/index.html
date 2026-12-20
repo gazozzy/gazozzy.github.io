@@ -405,6 +405,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -423,8 +424,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Barista FIRE Plan</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -435,25 +437,25 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="expenses">Annual Living Expenses</label>
-            <input type="number" id="expenses" value="48000" min="100" step="1000" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"expenses":48000,"baristaIncome":20000,"swr":4.0,"portfolio":80000,"monthly":2000,"returnRate":8.0,"inflation":2.5}'>Default ($20k PT)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"expenses":48000,"baristaIncome":24000,"swr":4.0,"portfolio":100000,"monthly":2000,"returnRate":8.0,"inflation":2.5}'>Half-Cost PT</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"expenses":52000,"baristaIncome":18000,"swr":3.5,"portfolio":120000,"monthly":2500,"returnRate":7.5,"inflation":2.5}'>Conservative 3.5%</button>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="baristaIncome">Net Part-Time Income / Year</label>
-            <input type="number" id="baristaIncome" value="20000" min="0" step="1000" />
+            <label for="expenses">Annual Living Expenses</label>
+            <input type="number" id="expenses" value="48000" min="100" step="1000" />
           </div>
           <div class="form-group">
-            <label for="swr">Safe Withdrawal Rate (%)</label>
-            <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
+            <label for="baristaIncome">Net Part-Time Income / Year <button type="button" class="ux-tip-btn" aria-label="About Net Part-Time Income" aria-expanded="false" data-tip="Expected after-tax annual income from part-time or freelance work. At 4% SWR, each $1,000/mo reduces your target portfolio by $300k.">?</button></label>
+            <input type="number" id="baristaIncome" value="20000" min="0" step="1000" />
           </div>
         </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Current Portfolio &amp; Savings</div>
 
         <div class="row-2">
           <div class="form-group">
@@ -466,20 +468,36 @@
           </div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="returnRate">Expected Annual Return (%)</label>
-            <input type="number" id="returnRate" value="8.0" min="-10" max="30" step="0.1" />
+        <details class="ux-adv" data-summary-template="{returnRate:pct1} ret · {inflation:pct1} inf · {swr:pct1} SWR">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Return &amp; SWR <span class="ux-adv-count">(3)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="returnRate">Expected Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About Expected Annual Return" aria-expanded="false" data-tip="Expected nominal annual return; converted to Fisher inflation-adjusted real return.">?</button></label>
+                <input type="number" id="returnRate" value="8.0" min="-10" max="30" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Long-run annual inflation keeping targets and monthly draws in today's purchasing power.">?</button></label>
+                <input type="number" id="inflation" value="2.5" min="0" max="30" step="0.1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="swr">Safe Withdrawal Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Safe Withdrawal Rate" aria-expanded="false" data-tip="Safe withdrawal rate applied to the spending gap not covered by part-time income: (Expenses − Part-Time) ÷ SWR.">?</button></label>
+              <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="inflation">Annual Inflation (%)</label>
-            <input type="number" id="inflation" value="2.5" min="0" max="30" step="0.1" />
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Time to Barista">
           <div class="label">Time to Barista FIRE</div>
           <div class="value" id="hero-time">0y 0m</div>
           <div class="sub" id="hero-sub">Barista FIRE Number: $0</div>
@@ -820,5 +838,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

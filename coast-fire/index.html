@@ -414,6 +414,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -432,8 +433,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Coast FIRE Inputs</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -444,10 +446,18 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="expenses">Annual Retirement Expenses</label>
-            <input type="number" id="expenses" value="50000" min="100" step="1000" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"expenses":50000,"currentAge":30,"retireAge":65,"portfolio":120000,"monthly":1200,"returnRate":8.0,"inflation":2.5,"swr":4.0}'>Age 30 Default</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"expenses":50000,"currentAge":32,"retireAge":65,"portfolio":260000,"monthly":1000,"returnRate":8.0,"inflation":2.5,"swr":4.0}'>Already Coasting</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"expenses":60000,"currentAge":35,"retireAge":55,"portfolio":250000,"monthly":2500,"returnRate":8.0,"inflation":2.5,"swr":4.0}'>Early Coast (55)</button>
+        </div>
+
+        <div class="form-group">
+          <label for="expenses">Annual Retirement Expenses <button type="button" class="ux-tip-btn" aria-label="About Annual Retirement Expenses" aria-expanded="false" data-tip="Target annual retirement spending in today's purchasing power (all projections stay inflation-adjusted).">?</button></label>
+          <input type="number" id="expenses" value="50000" min="100" step="1000" />
         </div>
 
         <div class="row-2">
@@ -467,33 +477,41 @@
             <input type="number" id="portfolio" value="120000" min="0" step="1000" />
           </div>
           <div class="form-group">
-            <label for="monthly">Current Monthly Investment</label>
+            <label for="monthly">Current Monthly Investment <button type="button" class="ux-tip-btn" aria-label="About Current Monthly Investment" aria-expanded="false" data-tip="Ongoing monthly investment until you hit your Coast FIRE number. Set to 0 to test coasting right now.">?</button></label>
             <input type="number" id="monthly" value="1200" min="0" step="100" />
           </div>
         </div>
 
-        <hr class="divider" />
-        <div class="section-tag">Return &amp; Withdrawal Assumptions</div>
+        <details class="ux-adv" data-summary-template="{returnRate:pct1} ret · {inflation:pct1} inf · {swr:pct1} SWR">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Return &amp; SWR <span class="ux-adv-count">(3)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="returnRate">Expected Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About Expected Annual Return" aria-expanded="false" data-tip="Expected nominal annual return before inflation; converted to real growth using the exact Fisher formula.">?</button></label>
+                <input type="number" id="returnRate" value="8.0" min="-10" max="30" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Long-run annual inflation used to keep all Coast FIRE targets in today's dollars.">?</button></label>
+                <input type="number" id="inflation" value="2.5" min="0" max="30" step="0.1" />
+              </div>
+            </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="returnRate">Expected Annual Return (%)</label>
-            <input type="number" id="returnRate" value="8.0" min="-10" max="30" step="0.1" />
+            <div class="form-group">
+              <label for="swr">Safe Withdrawal Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Safe Withdrawal Rate" aria-expanded="false" data-tip="Safe withdrawal rate setting your Full FIRE Target (Annual Expenses ÷ SWR; 4.0% = 25× expenses).">?</button></label>
+              <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="inflation">Annual Inflation (%)</label>
-            <input type="number" id="inflation" value="2.5" min="0" max="30" step="0.1" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="swr">Safe Withdrawal Rate (%)</label>
-          <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Coast Target">
           <div class="label" id="hero-label">Your Coast FIRE Number Today</div>
           <div class="value" id="hero-value">$0</div>
           <div class="sub" id="hero-sub">Status: Calculating...</div>
@@ -851,5 +869,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
