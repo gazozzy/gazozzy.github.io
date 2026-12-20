@@ -320,6 +320,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -338,8 +339,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Extra Hours &amp; Rate</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -350,55 +352,70 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="baseRate">Base Hourly Rate</label>
-            <input type="number" id="baseRate" value="35" min="0" step="1" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"baseRate":35,"mult":"1.5","extraHrs":6,"weeksYr":48,"expenses":50,"margTax":27,"payrollTax":7.65}'>1.5x Overtime</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"baseRate":35,"mult":"2.0","extraHrs":6,"weeksYr":48,"expenses":50,"margTax":27,"payrollTax":7.65}'>2.0x Double Time</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"baseRate":45,"mult":"1.0","extraHrs":8,"weeksYr":48,"expenses":120,"margTax":27,"payrollTax":15.3}'>1099 Side Hustle</button>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="mult">Pay Multiplier / Type</label>
+            <label for="baseRate">Base Hourly Rate</label>
+            <input type="number" id="baseRate" value="35" min="0" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="mult">Pay Multiplier / Type <button type="button" class="ux-tip-btn" aria-label="About Pay Multiplier" aria-expanded="false" data-tip="Choose 1.5x/2.0x for W-2 overtime, or 1.0x for a flat-rate side hustle or 1099 contract gig.">?</button></label>
             <select id="mult">
               <option value="1.5">1.5x Overtime (Time-and-a-Half)</option>
               <option value="2.0">2.0x Overtime (Double Time)</option>
               <option value="1.0">1.0x Side Hustle / Flat Rate</option>
             </select>
           </div>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="extraHrs">Extra Hours / Week</label>
             <input type="number" id="extraHrs" value="6" min="0.5" max="60" step="0.5" />
           </div>
-        </div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="weeksYr">Active Weeks / Year</label>
+            <label for="weeksYr">Active Weeks / Year <button type="button" class="ux-tip-btn" aria-label="About Active Weeks per Year" aria-expanded="false" data-tip="Number of weeks per year you actually work these extra hours (typical: 46–50 weeks).">?</button></label>
             <input type="number" id="weeksYr" value="48" min="1" max="52" step="1" />
           </div>
-          <div class="form-group">
-            <label for="expenses">Extra Work Expenses / Mo</label>
-            <input type="number" id="expenses" value="50" min="0" step="10" />
-          </div>
         </div>
 
-        <hr class="divider" />
-        <div class="section-tag">Marginal Tax Burden on Extra Income</div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="margTax">Marginal Income Tax (%)</label>
-            <input type="number" id="margTax" value="27" min="0" max="65" step="1" />
+        <details class="ux-adv" data-summary-template="{margTax}% marginal · {payrollTax:pct2} payroll/SE · {expenses:money}/mo costs">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Taxes &amp; Expenses <span class="ux-adv-count">(3)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="margTax">Marginal Income Tax (%) <button type="button" class="ux-tip-btn" aria-label="About Marginal Income Tax" aria-expanded="false" data-tip="Combined top federal + state marginal tax rate applied to your extra dollars (e.g., 22% fed + 5% state = 27%).">?</button></label>
+                <input type="number" id="margTax" value="27" min="0" max="65" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="payrollTax">Payroll / SE Tax (%) <button type="button" class="ux-tip-btn" aria-label="About Payroll or SE Tax" aria-expanded="false" data-tip="W-2 employee FICA share is 7.65% (up to Social Security cap); 1099 side-hustle self-employment tax is typically ~15.3%.">?</button></label>
+                <input type="number" id="payrollTax" value="7.65" min="0" max="30" step="0.25" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="expenses">Extra Work Expenses / Mo <button type="button" class="ux-tip-btn" aria-label="About Extra Work Expenses" aria-expanded="false" data-tip="Incremental monthly costs from extra hours (commute, software, supplies, meals, or platform fees).">?</button></label>
+              <input type="number" id="expenses" value="50" min="0" step="10" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="payrollTax">Payroll / SE Tax (%)</label>
-            <input type="number" id="payrollTax" value="7.65" min="0" max="30" step="0.25" />
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Net Extra / Hr">
           <div class="label">True Net Take-Home per Extra Hour</div>
           <div class="value" id="hero-net-hr">$0.00 / hr</div>
           <div class="sub" id="hero-sub">Net Extra Cash: $0/mo · $0/yr</div>
@@ -722,5 +739,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

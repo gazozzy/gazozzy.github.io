@@ -299,6 +299,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -317,8 +318,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Purchase &amp; Wage</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -329,50 +331,66 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="price">Purchase Price (After Sales Tax)</label>
-            <input type="number" id="price" value="1200" min="0" step="50" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"price":1200,"netWage":28,"taxRate":24,"dayHrs":8,"returnRate":8.0,"inflation":2.5,"years":20}'>Tech Upgrade ($1.2k)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"price":4500,"netWage":28,"taxRate":24,"dayHrs":8,"returnRate":8.0,"inflation":2.5,"years":20}'>Vacation ($4.5k)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"price":35000,"netWage":28,"taxRate":24,"dayHrs":8,"returnRate":8.0,"inflation":2.5,"years":20}'>Car Purchase ($35k)</button>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Purchase Price (After Sales Tax)</label>
+          <input type="number" id="price" value="1200" min="0" step="50" />
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="netWage">Your Net Hourly Wage</label>
+            <label for="netWage">Your Net Hourly Wage <button type="button" class="ux-tip-btn" aria-label="About Net Hourly Wage" aria-expanded="false" data-tip="Your actual after-tax take-home hourly wage (use our True Hourly Wage calculator if unsure).">?</button></label>
             <input type="number" id="netWage" value="28" min="0.5" step="1" />
           </div>
           <div class="form-group">
-            <label for="taxRate">Effective Income Tax (%)</label>
-            <input type="number" id="taxRate" value="24" min="0" max="75" step="1" />
+            <label for="dayHrs">Hours per Workday</label>
+            <input type="number" id="dayHrs" value="8" min="1" max="16" step="0.5" />
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="dayHrs">Hours per Workday</label>
-          <input type="number" id="dayHrs" value="8" min="1" max="16" step="0.5" />
-        </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Invested Opportunity Cost Assumptions</div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="returnRate">Expected Annual Return (%)</label>
-            <input type="number" id="returnRate" value="8.0" min="0" max="25" step="0.5" />
+        <details class="ux-adv" data-summary-template="{taxRate}% tax · {returnRate:pct1} return · {inflation:pct1} inflation · {years}y">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Tax &amp; Investing <span class="ux-adv-count">(4)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="taxRate">Effective Income Tax (%) <button type="button" class="ux-tip-btn" aria-label="About Effective Income Tax" aria-expanded="false" data-tip="Used to compute the pre-tax gross earnings required to afford this after-tax purchase.">?</button></label>
+                <input type="number" id="taxRate" value="24" min="0" max="75" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="years">Primary Horizon (Years) <button type="button" class="ux-tip-btn" aria-label="About Primary Horizon" aria-expanded="false" data-tip="Compounding period used to calculate invested opportunity cost if you skipped this purchase.">?</button></label>
+                <input type="number" id="years" value="20" min="1" max="50" step="1" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="returnRate">Expected Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About Expected Return" aria-expanded="false" data-tip="Expected nominal annual investment return (long-run US equity average: 7–10%).">?</button></label>
+                <input type="number" id="returnRate" value="8.0" min="0" max="25" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Expected inflation rate used to show real purchasing power of invested money (typical: 2.0–3.0%).">?</button></label>
+                <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.5" />
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="inflation">Annual Inflation (%)</label>
-            <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.5" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="years">Primary Horizon (Years)</label>
-          <input type="number" id="years" value="20" min="1" max="50" step="1" />
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Life Cost">
           <div class="label">True Life-Energy Cost</div>
           <div class="value" id="hero-hrs">0.0 Hours</div>
           <div class="sub" id="hero-sub">0.0 Workdays (0.0 Workweeks) of your time</div>
@@ -657,5 +675,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

@@ -314,6 +314,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -332,8 +333,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Pay &amp; Commute</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -344,40 +346,34 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"salary":75000,"taxRate":24,"weeksYr":50,"paidHrs":40,"unpaidHrs":5,"commuteMin":60,"officeDays":5,"commuteCost":280,"otherCost":180}'>5-Day Commuter</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"salary":75000,"taxRate":24,"weeksYr":50,"paidHrs":40,"unpaidHrs":3,"commuteMin":60,"officeDays":2,"commuteCost":120,"otherCost":80}'>Hybrid (2 Days)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"salary":75000,"taxRate":24,"weeksYr":50,"paidHrs":40,"unpaidHrs":2,"commuteMin":0,"officeDays":0,"commuteCost":0,"otherCost":40}'>100% Remote</button>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="salary">Annual Gross Salary</label>
             <input type="number" id="salary" value="75000" min="0" step="1000" />
           </div>
-        </div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="taxRate">Effective Tax Rate (%)</label>
+            <label for="taxRate">Effective Tax Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Effective Tax Rate" aria-expanded="false" data-tip="Average total tax rate across federal, state, and payroll taxes (not your top marginal tax bracket).">?</button></label>
             <input type="number" id="taxRate" value="24" min="0" max="70" step="1" />
           </div>
-          <div class="form-group">
-            <label for="weeksYr">Work Weeks / Year</label>
-            <input type="number" id="weeksYr" value="50" min="1" max="52" step="1" />
-          </div>
         </div>
 
-        <hr class="divider" />
-        <div class="section-tag">Hidden Time Commitment</div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="paidHrs">Paid Hours / Week</label>
-            <input type="number" id="paidHrs" value="40" min="1" max="100" step="1" />
-          </div>
-          <div class="form-group">
-            <label for="unpaidHrs">Unpaid Overtime &amp; Prep (Hrs/Wk)</label>
-            <input type="number" id="unpaidHrs" value="5" min="0" max="60" step="0.5" />
-          </div>
+        <div class="form-group">
+          <label for="paidHrs">Paid Hours / Week</label>
+          <input type="number" id="paidHrs" value="40" min="1" max="100" step="1" />
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="commuteMin">Round-Trip Commute (Min/Day)</label>
+            <label for="commuteMin">Round-Trip Commute (Min/Day) <button type="button" class="ux-tip-btn" aria-label="About Round-Trip Commute" aria-expanded="false" data-tip="Total door-to-door commute time per office day (to work plus back home).">?</button></label>
             <input type="number" id="commuteMin" value="60" min="0" max="360" step="5" />
           </div>
           <div class="form-group">
@@ -386,23 +382,41 @@
           </div>
         </div>
 
-        <hr class="divider" />
-        <div class="section-tag">Hidden Job Expenses (Monthly)</div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="commuteCost">Commute, Gas &amp; Parking / Mo</label>
-            <input type="number" id="commuteCost" value="280" min="0" step="20" />
+        <details class="ux-adv" data-summary-template="{weeksYr} wks · {unpaidHrs}h unpaid · {commuteCost:money}/mo commute · {otherCost:money}/mo misc">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Time &amp; Expenses <span class="ux-adv-count">(4)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="weeksYr">Work Weeks / Year <button type="button" class="ux-tip-btn" aria-label="About Work Weeks per Year" aria-expanded="false" data-tip="52 minus unpaid time off or typical working weeks (default: 50 weeks/yr).">?</button></label>
+                <input type="number" id="weeksYr" value="50" min="1" max="52" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="unpaidHrs">Unpaid Overtime &amp; Prep (Hrs/Wk) <button type="button" class="ux-tip-btn" aria-label="About Unpaid Hours" aria-expanded="false" data-tip="Unpaid late emails, extra hours, and getting ready specifically for work each week.">?</button></label>
+                <input type="number" id="unpaidHrs" value="5" min="0" max="60" step="0.5" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="commuteCost">Commute, Gas &amp; Parking / Mo <button type="button" class="ux-tip-btn" aria-label="About Commute Costs" aria-expanded="false" data-tip="Monthly fuel, transit passes, tolls, parking, and extra vehicle wear tied to commuting.">?</button></label>
+                <input type="number" id="commuteCost" value="280" min="0" step="20" />
+              </div>
+              <div class="form-group">
+                <label for="otherCost">Work Food, Attire &amp; Misc / Mo <button type="button" class="ux-tip-btn" aria-label="About Other Work Costs" aria-expanded="false" data-tip="Extra monthly spending on office lunches, coffee, work clothes, dry cleaning, or gear.">?</button></label>
+                <input type="number" id="otherCost" value="180" min="0" step="20" />
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="otherCost">Work Food, Attire &amp; Misc / Mo</label>
-            <input type="number" id="otherCost" value="180" min="0" step="20" />
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="True Hourly">
           <div class="label">Your True Net Hourly Wage</div>
           <div class="value" id="hero-wage">$0.00 / hr</div>
           <div class="sub" id="hero-sub">Down 0% from headline gross hourly pay</div>
@@ -718,5 +732,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
