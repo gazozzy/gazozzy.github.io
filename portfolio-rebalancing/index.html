@@ -328,6 +328,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -346,8 +347,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Portfolio &amp; Mode</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -358,14 +360,22 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="newCash">New Cash to Invest</label>
-            <input type="number" id="newCash" value="5000" min="0" step="500" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":true,"fields":{"newCash":"5000","mode":"standard"},"rows":[["US Equities","62000","55"],["International Stocks","18000","20"],["Bonds / Fixed Income","15000","20"],["Cash / Alternatives","5000","5"],["Other / Crypto","0","0"]]}'>4-Asset Sample</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"newCash":"5000","mode":"standard"},"rows":[["US Equities","68000","60"],["Bonds / Fixed Income","32000","40"],["","0","0"],["","0","0"],["","0","0"]]}'>60/40 Classic</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"newCash":"5000","mode":"cashonly"},"rows":[["US Equities","68000","60"],["International Stocks","17000","20"],["Bonds / Fixed Income","15000","20"],["","0","0"],["","0","0"]]}'>Three-Fund Cash-Only</button>
         </div>
 
         <div class="form-group">
-          <label for="mode">Rebalancing Mode</label>
+          <label for="newCash">New Cash to Invest <button type="button" class="ux-tip-btn" aria-label="About New Cash to Invest" aria-expanded="false" data-tip="Fresh contribution added to your portfolio before rebalancing. Set to 0 to rebalance existing holdings only.">?</button></label>
+          <input type="number" id="newCash" value="5000" min="0" step="500" />
+        </div>
+
+        <div class="form-group">
+          <label for="mode">Rebalancing Mode <button type="button" class="ux-tip-btn" aria-label="About Rebalancing Mode" aria-expanded="false" data-tip="Standard buys and sells to hit exact target weights. Cash-Only directs new cash into underweight assets with zero selling (tax-efficient for taxable accounts).">?</button></label>
           <select id="mode">
             <option value="standard">Standard Rebalance (Buy &amp; Sell to Exact Target)</option>
             <option value="cashonly">Cash-Only Rebalance (Buy Underweight Only — No Selling)</option>
@@ -373,45 +383,64 @@
         </div>
 
         <hr class="divider" />
-        <div class="section-tag">Holdings &amp; Target Weights (Must Sum to 100%)</div>
+        <div class="ux-row-toolbar">
+          <div class="section-tag">Holdings &amp; Target Weights <button type="button" class="ux-tip-btn" aria-label="About Holdings table" aria-expanded="false" data-tip="Target percentages must sum to 100%. Unused rows at 0 value and 0% weight are ignored.">?</button></div>
+          <div class="ux-row-meta">
+            <span class="ux-active-count" data-ux-active-count>4 active of 5</span>
+            <button type="button" class="ux-clear-all-btn" data-ux-clear-all>Clear all</button>
+          </div>
+        </div>
 
-        <div class="asset-header">
+        <div class="ux-undo-bar hidden" data-ux-undo-bar role="status" aria-live="polite">
+          <span data-ux-undo-msg></span>
+          <button type="button" class="ux-undo-btn" data-ux-undo-btn>Undo</button>
+        </div>
+
+        <div class="asset-header ux-has-clear">
           <span>Asset Class</span>
           <span>Current Value</span>
           <span>Target %</span>
+          <span></span>
         </div>
 
-        <div class="asset-row">
-          <input type="text" class="a-name" value="US Equities" />
-          <input type="number" class="a-val" value="62000" min="0" step="500" />
-          <input type="number" class="a-pct" value="55" min="0" max="100" step="1" />
-        </div>
-        <div class="asset-row">
-          <input type="text" class="a-name" value="International Stocks" />
-          <input type="number" class="a-val" value="18000" min="0" step="500" />
-          <input type="number" class="a-pct" value="20" min="0" max="100" step="1" />
-        </div>
-        <div class="asset-row">
-          <input type="text" class="a-name" value="Bonds / Fixed Income" />
-          <input type="number" class="a-val" value="15000" min="0" step="500" />
-          <input type="number" class="a-pct" value="20" min="0" max="100" step="1" />
-        </div>
-        <div class="asset-row">
-          <input type="text" class="a-name" value="Cash / Alternatives" />
-          <input type="number" class="a-val" value="5000" min="0" step="500" />
-          <input type="number" class="a-pct" value="5" min="0" max="100" step="1" />
-        </div>
-        <div class="asset-row">
-          <input type="text" class="a-name" value="Other / Crypto" />
-          <input type="number" class="a-val" value="0" min="0" step="500" />
-          <input type="number" class="a-pct" value="0" min="0" max="100" step="1" />
+        <div data-ux-rows data-row-selector=".asset-row" data-active-field=".a-val,.a-pct" data-name-field=".a-name" data-item-noun="holding|holdings">
+          <div class="asset-row ux-has-clear">
+            <input type="text" class="a-name" value="US Equities" placeholder="Asset 1" aria-label="Holding 1 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Current Value</span><input type="number" class="a-val" value="62000" min="0" step="500" aria-label="Holding 1 current value" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target %</span><input type="number" class="a-pct" value="55" min="0" max="100" step="1" aria-label="Holding 1 target percent" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear holding row 1" title="Clear row">×</button>
+          </div>
+          <div class="asset-row ux-has-clear">
+            <input type="text" class="a-name" value="International Stocks" placeholder="Asset 2" aria-label="Holding 2 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Current Value</span><input type="number" class="a-val" value="18000" min="0" step="500" aria-label="Holding 2 current value" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target %</span><input type="number" class="a-pct" value="20" min="0" max="100" step="1" aria-label="Holding 2 target percent" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear holding row 2" title="Clear row">×</button>
+          </div>
+          <div class="asset-row ux-has-clear">
+            <input type="text" class="a-name" value="Bonds / Fixed Income" placeholder="Asset 3" aria-label="Holding 3 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Current Value</span><input type="number" class="a-val" value="15000" min="0" step="500" aria-label="Holding 3 current value" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target %</span><input type="number" class="a-pct" value="20" min="0" max="100" step="1" aria-label="Holding 3 target percent" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear holding row 3" title="Clear row">×</button>
+          </div>
+          <div class="asset-row ux-has-clear">
+            <input type="text" class="a-name" value="Cash / Alternatives" placeholder="Asset 4" aria-label="Holding 4 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Current Value</span><input type="number" class="a-val" value="5000" min="0" step="500" aria-label="Holding 4 current value" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target %</span><input type="number" class="a-pct" value="5" min="0" max="100" step="1" aria-label="Holding 4 target percent" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear holding row 4" title="Clear row">×</button>
+          </div>
+          <div class="asset-row ux-has-clear">
+            <input type="text" class="a-name" value="Other / Crypto" placeholder="Asset 5" aria-label="Holding 5 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Current Value</span><input type="number" class="a-val" value="0" min="0" step="500" aria-label="Holding 5 current value" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target %</span><input type="number" class="a-pct" value="0" min="0" max="100" step="1" aria-label="Holding 5 target percent" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear holding row 5" title="Clear row">×</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="warn-box hidden" id="warn-box"></div>
 
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Total Portfolio">
           <div class="label">Total Portfolio After Rebalance</div>
           <div class="value" id="hero-total">$0</div>
           <div class="sub" id="hero-sub">Calculating rebalancing trades...</div>
@@ -739,5 +768,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

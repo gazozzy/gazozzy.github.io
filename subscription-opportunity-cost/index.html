@@ -316,6 +316,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -334,8 +335,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Horizon &amp; Recurring Costs</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -346,100 +348,139 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="years">Compounding Horizon (Years)</label>
-            <input type="number" id="years" value="20" min="1" max="50" step="1" />
-          </div>
         </div>
 
-        <div class="row-3">
-          <div class="form-group">
-            <label for="returnRate">Return (%/yr)</label>
-            <input type="number" id="returnRate" value="8.0" min="0" max="25" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="inflation">Inflation (%)</label>
-            <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="swr">FIRE SWR (%)</label>
-            <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
-          </div>
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":true,"fields":{"years":"20","returnRate":"8.0","inflation":"2.5","swr":"4.0"},"rows":[["Streaming & Music","45","monthly"],["Coffee / Takeout Habit","35","weekly"],["Unused Gym / Club","55","monthly"],["Apps, Cloud & AI Tools","40","monthly"],["Delivery & Prime Fees","240","yearly"],["Other Recurring Expense","0","monthly"]]}'>5-Habit Sample</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"years":"20","returnRate":"8.0","inflation":"2.5","swr":"4.0"},"rows":[["Daily Coffee","6","daily"],["Weekday Takeout","45","weekly"],["Streaming Bundle","30","monthly"],["","0","monthly"],["","0","monthly"],["","0","monthly"]]}'>Coffee + Takeout</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"years":"20","returnRate":"8.0","inflation":"2.5","swr":"4.0"},"rows":[["Streaming & Music","55","monthly"],["Cloud & AI Tools","45","monthly"],["Delivery Memberships","240","yearly"],["","0","monthly"],["","0","monthly"],["","0","monthly"]]}'>Digital Subscriptions</button>
         </div>
+
+        <div class="form-group">
+          <label for="years">Compounding Horizon (Years) <button type="button" class="ux-tip-btn" aria-label="About Compounding Horizon" aria-expanded="false" data-tip="How long the saved cash would stay invested and compound (minimum 1 year, up to 50 years).">?</button></label>
+          <input type="number" id="years" value="20" min="1" max="50" step="1" />
+        </div>
+
+        <details class="ux-adv" data-summary-template="{returnRate:pct1} return · {inflation:pct1} inflation · {swr:pct1} FIRE SWR">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Assumptions <span class="ux-adv-count">(3)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="returnRate">Return (%/yr) <button type="button" class="ux-tip-btn" aria-label="About Annual Return" aria-expanded="false" data-tip="Expected nominal annual investment return if redirected cash is invested (historical US equity average: 7–10%).">?</button></label>
+                <input type="number" id="returnRate" value="8.0" min="0" max="25" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="inflation">Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Used to discount the nominal future value back into today's purchasing power (long-run US average: ~2.5%).">?</button></label>
+                <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.5" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="swr">FIRE SWR (%) <button type="button" class="ux-tip-btn" aria-label="About FIRE Safe Withdrawal Rate" aria-expanded="false" data-tip="Safe withdrawal rate used to calculate how much extra retirement capital this recurring spend requires (Annual Spend ÷ SWR).">?</button></label>
+              <input type="number" id="swr" value="4.0" min="1" max="10" step="0.1" />
+            </div>
+          </div>
+        </details>
 
         <hr class="divider" />
-        <div class="section-tag">Recurring Subscriptions &amp; Habits (Set 0 to Ignore)</div>
+        <div class="ux-row-toolbar">
+          <div class="section-tag">Recurring Subscriptions &amp; Habits <button type="button" class="ux-tip-btn" aria-label="About Recurring Expenses table" aria-expanded="false" data-tip="Enter each recurring expense and its billing frequency. Set Cost to 0 to ignore unused rows.">?</button></div>
+          <div class="ux-row-meta">
+            <span class="ux-active-count" data-ux-active-count>5 active of 6</span>
+            <button type="button" class="ux-clear-all-btn" data-ux-clear-all>Clear all</button>
+          </div>
+        </div>
 
-        <div class="sub-header">
+        <div class="ux-undo-bar hidden" data-ux-undo-bar role="status" aria-live="polite">
+          <span data-ux-undo-msg></span>
+          <button type="button" class="ux-undo-btn" data-ux-undo-btn>Undo</button>
+        </div>
+
+        <div class="sub-header ux-has-clear">
           <span>Item / Habit</span>
           <span>Cost</span>
           <span>Frequency</span>
+          <span></span>
         </div>
 
-        <div class="sub-row">
-          <input type="text" class="s-name" value="Streaming &amp; Music" />
-          <input type="number" class="s-cost" value="45" min="0" step="5" />
-          <select class="s-freq">
-            <option value="monthly" selected>Monthly</option>
-            <option value="weekly">Weekly</option>
-            <option value="daily">Daily</option>
-            <option value="yearly">Yearly</option>
-          </select>
-        </div>
-        <div class="sub-row">
-          <input type="text" class="s-name" value="Coffee / Takeout Habit" />
-          <input type="number" class="s-cost" value="35" min="0" step="5" />
-          <select class="s-freq">
-            <option value="monthly">Monthly</option>
-            <option value="weekly" selected>Weekly</option>
-            <option value="daily">Daily</option>
-            <option value="yearly">Yearly</option>
-          </select>
-        </div>
-        <div class="sub-row">
-          <input type="text" class="s-name" value="Unused Gym / Club" />
-          <input type="number" class="s-cost" value="55" min="0" step="5" />
-          <select class="s-freq">
-            <option value="monthly" selected>Monthly</option>
-            <option value="weekly">Weekly</option>
-            <option value="daily">Daily</option>
-            <option value="yearly">Yearly</option>
-          </select>
-        </div>
-        <div class="sub-row">
-          <input type="text" class="s-name" value="Apps, Cloud &amp; AI Tools" />
-          <input type="number" class="s-cost" value="40" min="0" step="5" />
-          <select class="s-freq">
-            <option value="monthly" selected>Monthly</option>
-            <option value="weekly">Weekly</option>
-            <option value="daily">Daily</option>
-            <option value="yearly">Yearly</option>
-          </select>
-        </div>
-        <div class="sub-row">
-          <input type="text" class="s-name" value="Delivery &amp; Prime Fees" />
-          <input type="number" class="s-cost" value="240" min="0" step="10" />
-          <select class="s-freq">
-            <option value="monthly">Monthly</option>
-            <option value="weekly">Weekly</option>
-            <option value="daily">Daily</option>
-            <option value="yearly" selected>Yearly</option>
-          </select>
-        </div>
-        <div class="sub-row">
-          <input type="text" class="s-name" value="Other Recurring Expense" />
-          <input type="number" class="s-cost" value="0" min="0" step="5" />
-          <select class="s-freq">
-            <option value="monthly" selected>Monthly</option>
-            <option value="weekly">Weekly</option>
-            <option value="daily">Daily</option>
-            <option value="yearly">Yearly</option>
-          </select>
+        <div data-ux-rows data-row-selector=".sub-row" data-active-field=".s-cost" data-name-field=".s-name" data-item-noun="expense|expenses">
+          <div class="sub-row ux-has-clear">
+            <input type="text" class="s-name" value="Streaming &amp; Music" placeholder="Expense 1" aria-label="Expense 1 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Cost</span><input type="number" class="s-cost" value="45" min="0" step="5" aria-label="Expense 1 cost" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Frequency</span><select class="s-freq" data-clear-value="monthly" aria-label="Expense 1 frequency">
+              <option value="monthly" selected>Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly">Yearly</option>
+            </select></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear expense row 1" title="Clear row">×</button>
+          </div>
+          <div class="sub-row ux-has-clear">
+            <input type="text" class="s-name" value="Coffee / Takeout Habit" placeholder="Expense 2" aria-label="Expense 2 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Cost</span><input type="number" class="s-cost" value="35" min="0" step="5" aria-label="Expense 2 cost" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Frequency</span><select class="s-freq" data-clear-value="monthly" aria-label="Expense 2 frequency">
+              <option value="monthly">Monthly</option>
+              <option value="weekly" selected>Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly">Yearly</option>
+            </select></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear expense row 2" title="Clear row">×</button>
+          </div>
+          <div class="sub-row ux-has-clear">
+            <input type="text" class="s-name" value="Unused Gym / Club" placeholder="Expense 3" aria-label="Expense 3 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Cost</span><input type="number" class="s-cost" value="55" min="0" step="5" aria-label="Expense 3 cost" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Frequency</span><select class="s-freq" data-clear-value="monthly" aria-label="Expense 3 frequency">
+              <option value="monthly" selected>Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly">Yearly</option>
+            </select></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear expense row 3" title="Clear row">×</button>
+          </div>
+          <div class="sub-row ux-has-clear">
+            <input type="text" class="s-name" value="Apps, Cloud &amp; AI Tools" placeholder="Expense 4" aria-label="Expense 4 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Cost</span><input type="number" class="s-cost" value="40" min="0" step="5" aria-label="Expense 4 cost" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Frequency</span><select class="s-freq" data-clear-value="monthly" aria-label="Expense 4 frequency">
+              <option value="monthly" selected>Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly">Yearly</option>
+            </select></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear expense row 4" title="Clear row">×</button>
+          </div>
+          <div class="sub-row ux-has-clear">
+            <input type="text" class="s-name" value="Delivery &amp; Prime Fees" placeholder="Expense 5" aria-label="Expense 5 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Cost</span><input type="number" class="s-cost" value="240" min="0" step="10" aria-label="Expense 5 cost" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Frequency</span><select class="s-freq" data-clear-value="monthly" aria-label="Expense 5 frequency">
+              <option value="monthly">Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly" selected>Yearly</option>
+            </select></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear expense row 5" title="Clear row">×</button>
+          </div>
+          <div class="sub-row ux-has-clear">
+            <input type="text" class="s-name" value="Other Recurring Expense" placeholder="Expense 6" aria-label="Expense 6 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Cost</span><input type="number" class="s-cost" value="0" min="0" step="5" aria-label="Expense 6 cost" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Frequency</span><select class="s-freq" data-clear-value="monthly" aria-label="Expense 6 frequency">
+              <option value="monthly" selected>Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly">Yearly</option>
+            </select></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear expense row 6" title="Clear row">×</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Opportunity Cost">
           <div class="label" id="hero-label">20-Year Invested Opportunity Cost (Nominal)</div>
           <div class="value" id="hero-opp">$0</div>
           <div class="sub" id="hero-sub">Real Purchasing Power (Today's $): $0</div>
@@ -770,5 +811,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

@@ -331,6 +331,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -349,8 +350,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Yield &amp; Goals</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -361,56 +363,83 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="apy">Savings Account / HYSA (APY %)</label>
-            <input type="number" id="apy" value="4.0" min="0" max="25" step="0.25" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":true,"fields":{"apy":"4.0"},"rows":[["Summer Vacation","3600","600","10"],["Next Car / Repairs","10000","2000","36"],["Home Maintenance","4000","500","18"],["Holidays & Annual Bills","1800","300","12"],["Tech / Custom Goal","0","0","12"]]}'>4-Goal Sample</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"apy":"4.0"},"rows":[["Summer Vacation","3000","500","12"],["Car Replacement","12000","3000","36"],["","0","0","12"],["","0","0","12"],["","0","0","12"]]}'>Travel + Car</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset-rows='{"isDefault":false,"fields":{"apy":"4.5"},"rows":[["Property Tax","4800","1200","12"],["Home Repairs","5000","1000","24"],["Insurance & Holidays","2400","400","12"],["","0","0","12"],["","0","0","12"]]}'>Homeowner Annuals</button>
+        </div>
+
+        <div class="form-group">
+          <label for="apy">Savings Account / HYSA (APY %) <button type="button" class="ux-tip-btn" aria-label="About Savings Account APY" aria-expanded="false" data-tip="Annual yield earned on your sinking fund savings (typical HYSA: 3.5–5.0% APY).">?</button></label>
+          <input type="number" id="apy" value="4.0" min="0" max="25" step="0.25" />
         </div>
 
         <hr class="divider" />
-        <div class="section-tag">Your Sinking Fund Goals (Set Target to 0 to Ignore)</div>
+        <div class="ux-row-toolbar">
+          <div class="section-tag">Your Sinking Fund Goals <button type="button" class="ux-tip-btn" aria-label="About Sinking Fund Goals" aria-expanded="false" data-tip="Each goal is funded independently. Set Target to 0 to ignore unused rows.">?</button></div>
+          <div class="ux-row-meta">
+            <span class="ux-active-count" data-ux-active-count>4 active of 5</span>
+            <button type="button" class="ux-clear-all-btn" data-ux-clear-all>Clear all</button>
+          </div>
+        </div>
 
-        <div class="goal-header">
+        <div class="ux-undo-bar hidden" data-ux-undo-bar role="status" aria-live="polite">
+          <span data-ux-undo-msg></span>
+          <button type="button" class="ux-undo-btn" data-ux-undo-btn>Undo</button>
+        </div>
+
+        <div class="goal-header ux-has-clear">
           <span>Goal Name</span>
           <span>Target</span>
           <span>Saved</span>
           <span>Months</span>
+          <span></span>
         </div>
 
-        <div class="goal-row">
-          <input type="text" class="g-name" value="Summer Vacation" />
-          <input type="number" class="g-target" value="3600" min="0" step="100" />
-          <input type="number" class="g-saved" value="600" min="0" step="100" />
-          <input type="number" class="g-months" value="10" min="1" max="240" step="1" />
-        </div>
-        <div class="goal-row">
-          <input type="text" class="g-name" value="Next Car / Repairs" />
-          <input type="number" class="g-target" value="10000" min="0" step="500" />
-          <input type="number" class="g-saved" value="2000" min="0" step="250" />
-          <input type="number" class="g-months" value="36" min="1" max="240" step="1" />
-        </div>
-        <div class="goal-row">
-          <input type="text" class="g-name" value="Home Maintenance" />
-          <input type="number" class="g-target" value="4000" min="0" step="250" />
-          <input type="number" class="g-saved" value="500" min="0" step="100" />
-          <input type="number" class="g-months" value="18" min="1" max="240" step="1" />
-        </div>
-        <div class="goal-row">
-          <input type="text" class="g-name" value="Holidays &amp; Annual Bills" />
-          <input type="number" class="g-target" value="1800" min="0" step="100" />
-          <input type="number" class="g-saved" value="300" min="0" step="50" />
-          <input type="number" class="g-months" value="12" min="1" max="240" step="1" />
-        </div>
-        <div class="goal-row">
-          <input type="text" class="g-name" value="Tech / Custom Goal" />
-          <input type="number" class="g-target" value="0" min="0" step="100" />
-          <input type="number" class="g-saved" value="0" min="0" step="50" />
-          <input type="number" class="g-months" value="12" min="1" max="240" step="1" />
+        <div data-ux-rows data-row-selector=".goal-row" data-active-field=".g-target" data-name-field=".g-name" data-item-noun="goal|goals">
+          <div class="goal-row ux-has-clear">
+            <input type="text" class="g-name" value="Summer Vacation" placeholder="Goal 1" aria-label="Goal 1 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target</span><input type="number" class="g-target" value="3600" min="0" step="100" aria-label="Goal 1 target amount" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Saved</span><input type="number" class="g-saved" value="600" min="0" step="100" aria-label="Goal 1 already saved" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Months</span><input type="number" class="g-months" value="10" min="1" max="240" step="1" data-clear-value="12" aria-label="Goal 1 months remaining" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear goal row 1" title="Clear row">×</button>
+          </div>
+          <div class="goal-row ux-has-clear">
+            <input type="text" class="g-name" value="Next Car / Repairs" placeholder="Goal 2" aria-label="Goal 2 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target</span><input type="number" class="g-target" value="10000" min="0" step="500" aria-label="Goal 2 target amount" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Saved</span><input type="number" class="g-saved" value="2000" min="0" step="250" aria-label="Goal 2 already saved" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Months</span><input type="number" class="g-months" value="36" min="1" max="240" step="1" data-clear-value="12" aria-label="Goal 2 months remaining" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear goal row 2" title="Clear row">×</button>
+          </div>
+          <div class="goal-row ux-has-clear">
+            <input type="text" class="g-name" value="Home Maintenance" placeholder="Goal 3" aria-label="Goal 3 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target</span><input type="number" class="g-target" value="4000" min="0" step="250" aria-label="Goal 3 target amount" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Saved</span><input type="number" class="g-saved" value="500" min="0" step="100" aria-label="Goal 3 already saved" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Months</span><input type="number" class="g-months" value="18" min="1" max="240" step="1" data-clear-value="12" aria-label="Goal 3 months remaining" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear goal row 3" title="Clear row">×</button>
+          </div>
+          <div class="goal-row ux-has-clear">
+            <input type="text" class="g-name" value="Holidays &amp; Annual Bills" placeholder="Goal 4" aria-label="Goal 4 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target</span><input type="number" class="g-target" value="1800" min="0" step="100" aria-label="Goal 4 target amount" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Saved</span><input type="number" class="g-saved" value="300" min="0" step="50" aria-label="Goal 4 already saved" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Months</span><input type="number" class="g-months" value="12" min="1" max="240" step="1" data-clear-value="12" aria-label="Goal 4 months remaining" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear goal row 4" title="Clear row">×</button>
+          </div>
+          <div class="goal-row ux-has-clear">
+            <input type="text" class="g-name" value="Tech / Custom Goal" placeholder="Goal 5" aria-label="Goal 5 name" />
+            <div class="ux-num-cell"><span class="ux-mobile-label">Target</span><input type="number" class="g-target" value="0" min="0" step="100" aria-label="Goal 5 target amount" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Saved</span><input type="number" class="g-saved" value="0" min="0" step="50" aria-label="Goal 5 already saved" /></div>
+            <div class="ux-num-cell"><span class="ux-mobile-label">Months</span><input type="number" class="g-months" value="12" min="1" max="240" step="1" data-clear-value="12" aria-label="Goal 5 months remaining" /></div>
+            <button type="button" class="ux-row-clear" aria-label="Clear goal row 5" title="Clear row">×</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Monthly Transfer">
           <div class="label">Total Monthly Sinking Fund Transfer</div>
           <div class="value" id="hero-monthly">$0 / mo</div>
           <div class="sub" id="hero-sub">Weekly Equivalent: $0/wk across 0 active goals</div>
@@ -755,5 +784,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
