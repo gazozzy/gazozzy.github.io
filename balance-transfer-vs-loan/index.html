@@ -306,6 +306,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -324,8 +325,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Debt &amp; Core Terms</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -336,64 +338,81 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"balance":12000,"plannedPay":550,"currApr":24.9,"btFee":3.0,"promoMonths":18,"revertApr":24.9,"loanApr":11.5,"origFee":2.0,"loanTerm":36}'>18-Mo 0% Promo</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"balance":12000,"plannedPay":800,"currApr":24.9,"btFee":3.0,"promoMonths":18,"revertApr":24.9,"loanApr":11.5,"origFee":2.0,"loanTerm":36}'>Fast Payoff ($800/mo)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"balance":12000,"plannedPay":380,"currApr":24.9,"btFee":3.0,"promoMonths":18,"revertApr":24.9,"loanApr":10.5,"origFee":2.0,"loanTerm":36}'>Tight Budget ($380/mo)</button>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="balance">Total Credit Card Debt</label>
             <input type="number" id="balance" value="12000" min="100" step="500" />
           </div>
-        </div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="plannedPay">Planned Monthly Payment</label>
+            <label for="plannedPay">Planned Monthly Payment <button type="button" class="ux-tip-btn" aria-label="About Planned Monthly Payment" aria-expanded="false" data-tip="Fixed amount you commit to paying every month toward the current card or balance transfer card.">?</button></label>
             <input type="number" id="plannedPay" value="550" min="10" step="25" />
           </div>
-          <div class="form-group">
-            <label for="currApr">Current Card APR (%)</label>
-            <input type="number" id="currApr" value="24.9" min="0" max="60" step="0.1" />
-          </div>
         </div>
 
-        <hr class="divider" />
-        <div class="section-tag">Option A: 0% APR Balance Transfer Card</div>
+        <div class="form-group">
+          <label for="currApr">Current Card APR (%)</label>
+          <input type="number" id="currApr" value="24.9" min="0" max="60" step="0.1" />
+        </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="btFee">Transfer Fee (%)</label>
-            <input type="number" id="btFee" value="3.0" min="0" max="10" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="promoMonths">0% Promo Period (Months)</label>
+            <label for="promoMonths">0% Promo Period (Months) <button type="button" class="ux-tip-btn" aria-label="About 0% Promo Period" aria-expanded="false" data-tip="Option A: Number of months at 0% APR on the balance transfer card (typical offers: 12–21 months).">?</button></label>
             <input type="number" id="promoMonths" value="18" min="3" max="36" step="1" />
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="revertApr">Post-Promo Revert APR (%)</label>
-          <input type="number" id="revertApr" value="24.9" min="0" max="60" step="0.1" />
-        </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Option B: Debt Consolidation Personal Loan</div>
-
-        <div class="row-2">
           <div class="form-group">
-            <label for="loanApr">Personal Loan APR (%)</label>
+            <label for="loanApr">Personal Loan APR (%) <button type="button" class="ux-tip-btn" aria-label="About Personal Loan APR" aria-expanded="false" data-tip="Option B: Fixed annual interest rate quoted for a debt consolidation personal loan.">?</button></label>
             <input type="number" id="loanApr" value="11.5" min="0" max="45" step="0.25" />
           </div>
-          <div class="form-group">
-            <label for="origFee">Origination Fee (%)</label>
-            <input type="number" id="origFee" value="2.0" min="0" max="12" step="0.5" />
-          </div>
         </div>
 
-        <div class="form-group">
-          <label for="loanTerm">Loan Term (Months)</label>
-          <input type="number" id="loanTerm" value="36" min="6" max="84" step="6" />
-        </div>
+        <details class="ux-adv" data-summary-template="{btFee:pct1} BT fee · {revertApr:pct1} revert · {origFee:pct1} orig. · {loanTerm}m term">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Fees &amp; Terms <span class="ux-adv-count">(4)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="section-tag">Option A: Balance Transfer Details</div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="btFee">Transfer Fee (%) <button type="button" class="ux-tip-btn" aria-label="About Transfer Fee" aria-expanded="false" data-tip="One-time upfront fee added to the transferred balance (typically 3–5%).">?</button></label>
+                <input type="number" id="btFee" value="3.0" min="0" max="10" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="revertApr">Post-Promo Revert APR (%) <button type="button" class="ux-tip-btn" aria-label="About Post-Promo Revert APR" aria-expanded="false" data-tip="Standard variable APR charged on any remaining balance after the 0% promo period expires.">?</button></label>
+                <input type="number" id="revertApr" value="24.9" min="0" max="60" step="0.1" />
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <div class="section-tag">Option B: Personal Loan Details</div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="origFee">Origination Fee (%) <button type="button" class="ux-tip-btn" aria-label="About Origination Fee" aria-expanded="false" data-tip="Upfront personal loan processing fee (often 0–8% depending on credit score and lender).">?</button></label>
+                <input type="number" id="origFee" value="2.0" min="0" max="12" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="loanTerm">Loan Term (Months) <button type="button" class="ux-tip-btn" aria-label="About Loan Term" aria-expanded="false" data-tip="Fixed repayment length for the consolidation loan (typical terms: 24, 36, 48, or 60 months).">?</button></label>
+                <input type="number" id="loanTerm" value="36" min="6" max="84" step="6" />
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Lower Cost">
           <div class="label">Lower-Cost Refinancing Option</div>
           <div class="value" id="hero-winner">Calculating...</div>
           <div class="sub" id="hero-sub">Comparing total fees + interest...</div>
@@ -742,5 +761,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

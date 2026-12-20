@@ -311,6 +311,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -329,19 +330,28 @@
 
     <div class="grid">
       <div class="card">
-        <div class="form-group">
-          <label for="currency">Currency</label>
-          <select id="currency">
-            <option value="$">USD ($)</option>
-            <option value="€">EUR (€)</option>
-            <option value="£">GBP (£)</option>
-            <option value="C$">CAD (C$)</option>
-            <option value="A$">AUD (A$)</option>
-            <option value="₺">TRY (₺)</option>
-          </select>
+        <div class="ux-card-head">
+          <span class="ux-card-title">Offer Comparison</span>
+          <div class="ux-currency-pill">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
         </div>
 
-        <hr class="divider" />
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"aBase":95000,"aBonus":8000,"aMatch":4.0,"aBen":6000,"aTax":24,"aCol":100,"bBase":115000,"bBonus":15000,"bMatch":5.0,"bBen":4500,"bTax":28,"bCol":115}'>Default Relocation</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"aBase":95000,"aBonus":8000,"aMatch":4.0,"aBen":6000,"aTax":24,"aCol":100,"bBase":112000,"bBonus":10000,"bMatch":4.0,"bBen":6000,"bTax":26,"bCol":100}'>Same-City Raise</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"aBase":100000,"aBonus":10000,"aMatch":4.0,"aBen":6000,"aTax":22,"aCol":100,"bBase":145000,"bBonus":15000,"bMatch":4.0,"bBen":6000,"bTax":31,"bCol":145}'>High-COL Trap</button>
+        </div>
+
         <div class="section-tag">Offer A (Current Job or Offer 1)</div>
 
         <div class="row-2">
@@ -355,26 +365,9 @@
           </div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="aMatch">Retirement Match (%)</label>
-            <input type="number" id="aMatch" value="4.0" min="0" max="25" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="aBen">Tax-Free Benefits / Yr</label>
-            <input type="number" id="aBen" value="6000" min="0" step="500" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="aTax">Effective Tax Rate (%)</label>
-            <input type="number" id="aTax" value="24" min="0" max="70" step="1" />
-          </div>
-          <div class="form-group">
-            <label for="aCol">City COL Index (Base=100)</label>
-            <input type="number" id="aCol" value="100" min="20" max="300" step="5" />
-          </div>
+        <div class="form-group">
+          <label for="aCol">City COL Index (Base=100) <button type="button" class="ux-tip-btn" aria-label="About Offer A Cost of Living Index" aria-expanded="false" data-tip="Baseline cost-of-living index (set your current city to 100; e.g., 115 means 15% more expensive).">?</button></label>
+          <input type="number" id="aCol" value="100" min="20" max="300" step="5" />
         </div>
 
         <hr class="divider" />
@@ -391,31 +384,58 @@
           </div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="bMatch">Retirement Match (%)</label>
-            <input type="number" id="bMatch" value="5.0" min="0" max="25" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="bBen">Tax-Free Benefits / Yr</label>
-            <input type="number" id="bBen" value="4500" min="0" step="500" />
-          </div>
+        <div class="form-group">
+          <label for="bCol">City COL Index (vs. A) <button type="button" class="ux-tip-btn" aria-label="About Offer B Cost of Living Index" aria-expanded="false" data-tip="Relative cost-of-living index compared to Offer A (e.g., 115 = 15% higher living costs; 90 = 10% lower).">?</button></label>
+          <input type="number" id="bCol" value="115" min="20" max="300" step="5" />
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="bTax">Effective Tax Rate (%)</label>
-            <input type="number" id="bTax" value="28" min="0" max="70" step="1" />
+        <details class="ux-adv" data-summary-template="A: {aTax}% tax, {aMatch:pct1} match · B: {bTax}% tax, {bMatch:pct1} match">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced: Benefits, Match &amp; Taxes <span class="ux-adv-count">(6)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="section-tag">Offer A Details</div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="aMatch">Retirement Match (%) <button type="button" class="ux-tip-btn" aria-label="About Retirement Match" aria-expanded="false" data-tip="Employer 401(k)/pension match as a percent of base salary.">?</button></label>
+                <input type="number" id="aMatch" value="4.0" min="0" max="25" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="aBen">Tax-Free Benefits / Yr <button type="button" class="ux-tip-btn" aria-label="About Tax-Free Benefits" aria-expanded="false" data-tip="Employer-paid health insurance, HSA contributions, stipends, or transit benefits per year.">?</button></label>
+                <input type="number" id="aBen" value="6000" min="0" step="500" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="aTax">Effective Tax Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Effective Tax Rate" aria-expanded="false" data-tip="Total average tax rate (federal + state + payroll ÷ total taxable pay), NOT your top marginal tax bracket.">?</button></label>
+              <input type="number" id="aTax" value="24" min="0" max="70" step="1" />
+            </div>
+
+            <hr class="divider" />
+            <div class="section-tag b">Offer B Details</div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="bMatch">Retirement Match (%)</label>
+                <input type="number" id="bMatch" value="5.0" min="0" max="25" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="bBen">Tax-Free Benefits / Yr</label>
+                <input type="number" id="bBen" value="4500" min="0" step="500" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bTax">Effective Tax Rate (%)</label>
+              <input type="number" id="bTax" value="28" min="0" max="70" step="1" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="bCol">City COL Index (vs. A)</label>
-            <input type="number" id="bCol" value="115" min="20" max="300" step="5" />
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Winner">
           <div class="label">Real Purchasing Power Winner (COL &amp; Tax Adjusted)</div>
           <div class="value" id="hero-winner">Calculating...</div>
           <div class="sub" id="hero-sub">Comparing real net value...</div>
@@ -763,5 +783,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
