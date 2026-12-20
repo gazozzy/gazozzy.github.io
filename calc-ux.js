@@ -13,11 +13,18 @@
     let isKeyboardOpen = false;
     let undoStack = [];
 
-    // 1. Snapshot factory defaults for all controls inside .grid
+    // 1. Snapshot immutable HTML factory defaults for all controls inside .grid
+    // (Uses defaultValue/defaultSelected/defaultChecked so an early #s= restore by share.js never pollutes defaults!)
     const factoryDefaults = new Map();
     grid.querySelectorAll("input, select, textarea").forEach(el => {
-      if (el.id) {
-        factoryDefaults.set(el.id, el.type === "checkbox" || el.type === "radio" ? el.checked : el.value);
+      if (!el.id) return;
+      if (el.type === "checkbox" || el.type === "radio") {
+        factoryDefaults.set(el.id, el.defaultChecked);
+      } else if (el.tagName === "SELECT") {
+        const defOpt = Array.from(el.options).find(o => o.defaultSelected) || el.options[0];
+        factoryDefaults.set(el.id, defOpt ? defOpt.value : el.value);
+      } else {
+        factoryDefaults.set(el.id, el.defaultValue);
       }
     });
 
@@ -565,8 +572,8 @@
     window.addEventListener("scroll", () => { closePopover(); syncSticky(); }, { passive: true });
     window.addEventListener("resize", () => { closePopover(); syncSticky(); });
 
-    // Initial sync
-    updateAdvPanels(false);
+    // Initial sync (auto-open advanced panels if share.js already applied #s= before calc-ux.js init)
+    updateAdvPanels(Boolean(window.location.hash && window.location.hash.startsWith("#s=")));
     syncSticky();
   }
 
