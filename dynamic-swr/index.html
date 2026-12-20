@@ -380,7 +380,7 @@
 
         <div class="row-2">
           <div class="form-group">
-            <label for="initSwr">Initial Withdrawal Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Initial Withdrawal Rate" aria-expanded="false" data-tip="Year-1 withdrawal percentage of starting portfolio (e.g., 5.0% on $1M = $50,000/yr). Guardrails often allow a higher start than a fixed 4% rule.">?</button></label>
+            <label for="initSwr">Initial Draw Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Initial Withdrawal Rate" aria-expanded="false" data-tip="Year-1 withdrawal percentage of starting portfolio (e.g., 5.0% on $1M = $50,000/yr). Guardrails often allow a higher start than a fixed 4% rule.">?</button></label>
             <input type="number" id="initSwr" value="5.0" min="1" max="12" step="0.1" />
           </div>
           <div class="form-group">
@@ -421,11 +421,11 @@
 
             <div class="row-2">
               <div class="form-group">
-                <label for="normalRet">Normal Year Return (%) <button type="button" class="ux-tip-btn" aria-label="About Normal Year Return" aria-expanded="false" data-tip="Nominal annual portfolio return earned in non-crash years of the selected market scenario.">?</button></label>
+                <label for="normalRet">Normal Year Return (%) <button type="button" class="ux-tip-btn" aria-label="About Normal Year Return" aria-expanded="false" data-tip="Nominal annual portfolio return earned in non-crash years (the Volatile Boom &amp; Bust scenario uses a fixed 6-year return cycle and ignores this input).">?</button></label>
                 <input type="number" id="normalRet" value="8.5" min="-5" max="20" step="0.5" />
               </div>
               <div class="form-group">
-                <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Annual cost-of-living raise applied to withdrawals (skipped in capital-preservation cut years).">?</button></label>
+                <label for="inflation">Annual Inflation (%) <button type="button" class="ux-tip-btn" aria-label="About Annual Inflation" aria-expanded="false" data-tip="Annual cost-of-living raise applied to planned withdrawals before guardrail cut/raise adjustments.">?</button></label>
                 <input type="number" id="inflation" value="2.5" min="0" max="20" step="0.1" />
               </div>
             </div>
