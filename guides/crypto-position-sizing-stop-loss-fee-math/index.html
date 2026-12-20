@@ -345,7 +345,7 @@ Net R:R              = (Units &times; Net Reward per Unit) &divide; Max Dollar R
           Both the SEC's Investor.gov order-type guidance and FINRA's volatile-market stop-order bulletin emphasize a foundational market-mechanics fact: a standard <strong>stop order</strong> (stop-loss) converts into a <strong>market order</strong> once the trigger price is reached—it does <strong>not</strong> guarantee execution at your stop price. (Using a <em>stop-limit</em> order instead caps fill price, but introduces the opposite hazard: if price gaps past your limit during a rapid selloff, your exit never fills at all.)
         </p>
         <p>
-          In thin altcoin order books or during sudden macro news spikes, actual market-stop fills routinely clear 0.25% to 1.00%+ below the trigger. Watch what happens to our exact <strong>1.0% stop position</strong> from Section 1 (<strong>125.1043 units</strong> entered at $100.00, 0.10%/side fee, sized so an exact $99.00 exit loses $150.00 = 1.00R):
+          During periods of thin liquidity or sudden volatility (such as thinly traded altcoins or sharp macro news spikes), adverse stop-order slippage can be material. The following <strong>0.25% to 1.00%</strong> scenarios illustrate how execution shortfalls affect realized risk on our exact <strong>1.0% stop position</strong> from Section 1 (<strong>125.1043 units</strong> entered at $100.00, 0.10%/side fee, sized so an exact $99.00 exit loses $150.00 = 1.00R):
         </p>
 
         <div class="case-card">
@@ -413,16 +413,16 @@ Net R:R              = (Units &times; Net Reward per Unit) &divide; Max Dollar R
         </p>
         <ul>
           <li><strong>Position A (1&times; Spot):</strong> Deposit $10,000 cash, buy $10,000 of the asset, place a stop 2.0% below entry. A 2% drop loses <strong>$200</strong> (2.0% of total $10,000 equity).</li>
-          <li><strong>Position B (5&times; Isolated Margin):</strong> Post $2,000 collateral at 5&times; leverage ($10,000 notional) while keeping the other $8,000 idle in reserve, and place the exact same 2.0% stop. A 2% drop still loses <strong>$200</strong> (2.0% of total $10,000 equity).</li>
+          <li><strong>Position B (5&times; Isolated Margin):</strong> Post $2,000 collateral at 5&times; leverage ($10,000 notional) while keeping the other $8,000 idle in reserve, and place the exact same 2.0% stop. A 2% drop still loses <strong>$200</strong> (2.0% of total $10,000 equity)—though notice that $200 equals <strong>10.0% of the $2,000 isolated margin</strong> posted for the position, before any fees or liquidation effects.</li>
         </ul>
         <p>
-          So if the textbook price loss is identical, why do leveraged accounts still suffer catastrophic wipeouts far more often than spot accounts? Because leverage introduces <strong>three structural failure modes</strong> that spot positions do not face:
+          So if the textbook dollar price loss is identical, why do leveraged accounts still suffer catastrophic wipeouts far more often than spot accounts? Because leverage introduces <strong>three structural—and one behavioral—failure modes</strong> that spot positions do not face:
         </p>
 
         <div class="two-col">
           <div class="mini-card mc-warn">
             <h3>1. Liquidation Distance vs. Stop Distance</h3>
-            <p>At high leverage (e.g., 20&times; isolated margin with 5% initial collateral), maintenance margin requirements can place forced liquidation roughly 4%–4.5% away from entry. If a volatile wick gaps past your stop-loss—or if you widen a stop—the exchange's liquidation engine closes the position automatically, often charging an extra liquidation fee.</p>
+            <p>At high leverage (e.g., 20&times; isolated margin with 5% initial collateral), depending on the exchange's maintenance-margin schedule and asset tier, forced liquidation can sit roughly 4%–4.5% away from entry. If a volatile wick gaps past your stop-loss—or if you widen a stop—the exchange's liquidation engine closes the position automatically, often charging an extra liquidation fee.</p>
           </div>
           <div class="mini-card mc-warn">
             <h3>2. Margin Calls &amp; Forced Liquidation Without Notice</h3>
