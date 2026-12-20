@@ -239,19 +239,43 @@
       const undoMsgEl = undoBar ? undoBar.querySelector("[data-ux-undo-msg]") : null;
       const undoBtn = undoBar ? undoBar.querySelector("[data-ux-undo-btn]") : null;
       const activeCountEl = grid.querySelector("[data-ux-active-count]");
-      const activeFieldSel = rowsContainer.dataset.activeField || ".d-bal";
+      const activeFieldSels = (rowsContainer.dataset.activeField || ".d-bal")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
       const nameFieldSel = rowsContainer.dataset.nameField || ".d-name";
+      const nounParts = (rowsContainer.dataset.itemNoun || "debt|debts").split("|");
+      const nounSingular = (nounParts[0] || "item").trim();
+      const nounPlural = (nounParts[1] || nounSingular + "s").trim();
       const totalRows = rowsContainer.querySelectorAll(rowSel).length;
 
       const getRows = () => Array.from(rowsContainer.querySelectorAll(rowSel));
 
+      const isRowActive = (row) =>
+        activeFieldSels.some(sel => {
+          const el = row.querySelector(sel);
+          return el && (parseFloat(el.value) || 0) > 0;
+        });
+
       const isInputNonEmpty = (el) => {
+        if (el.dataset && el.dataset.clearValue !== undefined) {
+          const cv = el.dataset.clearValue;
+          if (el.type === "number" || el.type === "range") {
+            return String(el.value).trim() !== String(cv).trim() && ((parseFloat(el.value) || 0) !== (parseFloat(cv) || 0) || String(el.value).trim() === "");
+          }
+          return String(el.value) !== String(cv);
+        }
+        if (el.tagName === "SELECT") return false;
         if (el.type === "checkbox" || el.type === "radio") return el.checked;
         if (el.type === "number" || el.type === "range") return (parseFloat(el.value) || 0) !== 0;
         return String(el.value).trim() !== "";
       };
 
       const clearControl = (el) => {
+        if (el.dataset && el.dataset.clearValue !== undefined) {
+          el.value = el.dataset.clearValue;
+          return;
+        }
         if (el.type === "checkbox" || el.type === "radio") el.checked = false;
         else if (el.type === "number" || el.type === "range") el.value = "0";
         else if (el.tagName !== "SELECT") el.value = "";
@@ -260,6 +284,13 @@
       const dispatchChange = (el) => {
         const evName = el.tagName === "SELECT" || el.type === "checkbox" || el.type === "radio" ? "change" : "input";
         el.dispatchEvent(new Event(evName, { bubbles: true }));
+      };
+
+      const dispatchRowEvents = (rows) => {
+        const firstInput = rows[0] && rows[0].querySelector("input, textarea");
+        if (firstInput) dispatchChange(firstInput);
+        const firstSelect = rows[0] && rows[0].querySelector("select");
+        if (firstSelect) dispatchChange(firstSelect);
       };
 
       const captureRows = () =>
@@ -282,8 +313,7 @@
               else el.value = String(vals[cIdx]);
             });
           });
-          const first = rows[0] && rows[0].querySelector("input, select, textarea");
-          if (first) dispatchChange(first);
+          dispatchRowEvents(rows);
         } finally {
           isProgrammatic = false;
         }
@@ -292,10 +322,7 @@
 
       const updateActiveCount = () => {
         if (!activeCountEl) return;
-        const active = getRows().filter(row => {
-          const el = row.querySelector(activeFieldSel);
-          return el && (parseFloat(el.value) || 0) > 0;
-        }).length;
+        const active = getRows().filter(isRowActive).length;
         activeCountEl.textContent = `${active} active of ${totalRows}`;
       };
 
@@ -327,23 +354,19 @@
         clearAllBtn.addEventListener("click", () => {
           const rows = getRows();
           const anyNonEmpty = rows.some(row =>
-            Array.from(row.querySelectorAll("input, textarea")).some(isInputNonEmpty)
+            Array.from(row.querySelectorAll("input, select, textarea")).some(isInputNonEmpty)
           );
           if (!anyNonEmpty) return;
 
           const snap = captureRows();
-          const activeCount = rows.filter(row => {
-            const el = row.querySelector(activeFieldSel);
-            return el && (parseFloat(el.value) || 0) > 0;
-          }).length;
+          const activeCount = rows.filter(isRowActive).length;
 
           isProgrammatic = true;
           try {
             rows.forEach(row => {
-              row.querySelectorAll("input, textarea").forEach(clearControl);
+              row.querySelectorAll("input, select, textarea").forEach(clearControl);
             });
-            const first = rows[0] && rows[0].querySelector("input, select, textarea");
-            if (first) dispatchChange(first);
+            dispatchRowEvents(rows);
           } finally {
             isProgrammatic = false;
           }
@@ -353,7 +376,7 @@
           updateActiveCount();
           const msg =
             activeCount > 0
-              ? `Cleared ${activeCount} active debt${activeCount > 1 ? "s" : ""}.`
+              ? `Cleared ${activeCount} active ${activeCount > 1 ? nounPlural : nounSingular}.`
               : "Cleared all rows.";
           pushUndo(snap, msg);
         });
@@ -363,7 +386,7 @@
         btn.addEventListener("click", () => {
           const row = btn.closest(rowSel);
           if (!row) return;
-          const fields = Array.from(row.querySelectorAll("input, textarea"));
+          const fields = Array.from(row.querySelectorAll("input, select, textarea"));
           if (!fields.some(isInputNonEmpty)) return;
 
           const snap = captureRows();
@@ -373,7 +396,7 @@
           isProgrammatic = true;
           try {
             fields.forEach(clearControl);
-            if (fields[0]) dispatchChange(fields[0]);
+            dispatchRowEvents([row]);
           } finally {
             isProgrammatic = false;
           }
@@ -443,8 +466,10 @@
                   if (inputs[cIdx]) inputs[cIdx].value = String(v);
                 });
               });
-              const first = rows[0] && rows[0].querySelector("input, select, textarea");
-              if (first) first.dispatchEvent(new Event("input", { bubbles: true }));
+              const firstInput = rows[0] && rows[0].querySelector("input, textarea");
+              if (firstInput) firstInput.dispatchEvent(new Event("input", { bubbles: true }));
+              const firstSelect = rows[0] && rows[0].querySelector("select");
+              if (firstSelect) firstSelect.dispatchEvent(new Event("change", { bubbles: true }));
             }
             matchesDefault = Boolean(cfg.isDefault);
             rowsMeta.updateActiveCount();

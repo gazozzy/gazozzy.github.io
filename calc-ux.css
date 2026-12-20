@@ -379,7 +379,26 @@ details.ux-adv[open] .ux-adv-caret {
   grid-template-columns: 1.25fr 0.9fr 0.65fr 0.75fr 28px;
   gap: 6px;
 }
-.debt-row.ux-has-clear input {
+.asset-header.ux-has-clear,
+.asset-row.ux-has-clear {
+  grid-template-columns: 1.5fr 1fr 0.7fr 28px;
+  gap: 6px;
+}
+.goal-header.ux-has-clear,
+.goal-row.ux-has-clear {
+  grid-template-columns: 1.25fr 0.9fr 0.85fr 0.65fr 28px;
+  gap: 6px;
+}
+.sub-header.ux-has-clear,
+.sub-row.ux-has-clear {
+  grid-template-columns: 1.45fr 0.78fr 0.95fr 28px;
+  gap: 6px;
+}
+.debt-row.ux-has-clear input,
+.asset-row.ux-has-clear input,
+.goal-row.ux-has-clear input,
+.sub-row.ux-has-clear input,
+.sub-row.ux-has-clear select {
   padding: 8px 9px;
   font-size: 0.88rem;
 }
@@ -417,10 +436,14 @@ details.ux-adv[open] .ux-adv-caret {
 }
 
 @media (max-width: 440px) {
-  .debt-header.ux-has-clear {
+  .debt-header.ux-has-clear,
+  .asset-header.ux-has-clear,
+  .goal-header.ux-has-clear,
+  .sub-header.ux-has-clear {
     display: none;
   }
-  .debt-row.ux-has-clear {
+  .debt-row.ux-has-clear,
+  .goal-row.ux-has-clear {
     grid-template-columns: 1fr 1fr 1fr;
     background: rgba(11, 18, 32, 0.65);
     border: 1px solid var(--border, #334155);
@@ -428,12 +451,40 @@ details.ux-adv[open] .ux-adv-caret {
     padding: 9px;
     gap: 7px;
   }
-  .debt-row.ux-has-clear .d-name {
+  .debt-row.ux-has-clear .d-name,
+  .goal-row.ux-has-clear .g-name {
     grid-column: 1 / 3;
   }
-  .debt-row.ux-has-clear .ux-row-clear {
+  .debt-row.ux-has-clear .ux-row-clear,
+  .goal-row.ux-has-clear .ux-row-clear {
     grid-column: 3 / 4;
     justify-self: end;
+  }
+  .asset-row.ux-has-clear,
+  .sub-row.ux-has-clear {
+    grid-template-columns: 1fr 1fr 28px;
+    background: rgba(11, 18, 32, 0.65);
+    border: 1px solid var(--border, #334155);
+    border-radius: 9px;
+    padding: 9px;
+    gap: 7px;
+  }
+  .asset-row.ux-has-clear .a-name,
+  .sub-row.ux-has-clear .s-name {
+    grid-column: 1 / 3;
+  }
+  .asset-row.ux-has-clear .ux-row-clear,
+  .sub-row.ux-has-clear .ux-row-clear {
+    grid-column: 3 / 4;
+    justify-self: end;
+  }
+  .asset-row.ux-has-clear .ux-num-cell:nth-of-type(1),
+  .sub-row.ux-has-clear .ux-num-cell:nth-of-type(1) {
+    grid-column: 1 / 2;
+  }
+  .asset-row.ux-has-clear .ux-num-cell:nth-of-type(2),
+  .sub-row.ux-has-clear .ux-num-cell:nth-of-type(2) {
+    grid-column: 2 / 4;
   }
   .ux-mobile-label {
     display: block;
