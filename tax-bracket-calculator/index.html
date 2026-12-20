@@ -288,6 +288,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -306,9 +307,20 @@
 
     <div class="grid">
       <div class="card">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Filing &amp; Income</span>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2026","status":"single","grossIncome":95000,"preTax":6000,"dedMode":"standard","stateTax":0}'>2026 Single ($95k)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2026","status":"mfj","grossIncome":180000,"preTax":15000,"dedMode":"standard","stateTax":0}'>2026 MFJ ($180k)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2027","status":"single","grossIncome":95000,"preTax":6000,"dedMode":"standard","stateTax":0}'>2027 Single ($95k)</button>
+        </div>
+
         <div class="row-2">
           <div class="form-group">
-            <label for="taxYear">Tax Year (IRS Official)</label>
+            <label for="taxYear">Tax Year (IRS) <button type="button" class="ux-tip-btn" aria-label="About IRS Tax Year" aria-expanded="false" data-tip="2026 uses official IRS Rev. Proc. 2025-32 brackets and standard deductions ($16,100 Single / $32,200 MFJ / $24,150 HoH). 2027 uses IRS Rev. Proc. 2026-35 ($16,600 Single / $33,200 MFJ / $24,925 HoH).">?</button></label>
             <select id="taxYear">
               <option value="2026">2026 Tax Year</option>
               <option value="2027">2027 Tax Year</option>
@@ -334,32 +346,32 @@
         <div class="section-tag">Pre-Tax &amp; Deductions</div>
 
         <div class="form-group">
-          <label for="preTax">Pre-Tax 401(k) / HSA / Traditional IRA ($)</label>
+          <label for="preTax">Pre-Tax 401(k) / HSA / Traditional IRA ($) <button type="button" class="ux-tip-btn" aria-label="About Pre-Tax Contributions" aria-expanded="false" data-tip="Reduces taxable income from the top down—tax savings are computed as exact Tax Before − Tax After across all affected brackets.">?</button></label>
           <input type="number" id="preTax" value="6000" min="0" step="500" />
+        </div>
+
+        <div class="form-group">
+          <label for="dedMode">Deduction Type <button type="button" class="ux-tip-btn" aria-label="About Deduction Type" aria-expanded="false" data-tip="Standard Deduction auto-fills the official 2026 ($16,100 Single / $32,200 MFJ) or 2027 ($16,600 Single / $33,200 MFJ) IRS amount. Switch to Custom Itemized to enter your own deduction.">?</button></label>
+          <select id="dedMode">
+            <option value="standard">Standard Deduction (Auto)</option>
+            <option value="itemized">Custom Itemized Deduction</option>
+          </select>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="dedMode">Deduction Type</label>
-            <select id="dedMode">
-              <option value="standard">Standard Deduction (Auto)</option>
-              <option value="itemized">Custom Itemized Deduction</option>
-            </select>
-          </div>
-          <div class="form-group">
             <label for="customDed">Custom Deduction ($)</label>
             <input type="number" id="customDed" value="16100" min="0" step="500" disabled />
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="stateTax">Optional State Income Tax Rate (%)</label>
-          <input type="number" id="stateTax" value="0" min="0" max="15" step="0.5" />
+          <div class="form-group">
+            <label for="stateTax">State Tax Rate (%) <button type="button" class="ux-tip-btn" aria-label="About Optional State Tax Rate" aria-expanded="false" data-tip="Optional flat state income tax rate applied to taxable income (0% in states like TX, FL, WA, NV). Excludes 7.65% FICA payroll tax.">?</button></label>
+            <input type="number" id="stateTax" value="0" min="0" max="15" step="0.5" />
+          </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Fed Tax Rate">
           <div class="label">Effective Federal Rate vs. Marginal Bracket</div>
           <div class="value" id="hero-rates">0.00% Eff · 0% Marg</div>
           <div class="sub" id="hero-sub">Estimated Federal Tax: $0 · After-Tax Income: $0</div>
@@ -724,5 +736,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

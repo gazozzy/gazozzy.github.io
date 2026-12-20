@@ -299,6 +299,7 @@
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -317,19 +318,28 @@
 
     <div class="grid">
       <div class="card">
-        <div class="form-group">
-          <label for="currency">Currency</label>
-          <select id="currency">
-            <option value="$">USD ($)</option>
-            <option value="€">EUR (€)</option>
-            <option value="£">GBP (£)</option>
-            <option value="C$">CAD (C$)</option>
-            <option value="A$">AUD (A$)</option>
-            <option value="₺">TRY (₺)</option>
-          </select>
+        <div class="ux-card-head">
+          <span class="ux-card-title">Balance Sheet</span>
+          <div class="ux-currency-pill">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="C$">CAD (C$)</option>
+              <option value="A$">AUD (A$)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
         </div>
 
-        <hr class="divider" />
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"cash":22000,"investments":145000,"realEstate":380000,"otherAssets":18000,"mortgage":260000,"loans":14000,"creditCards":2500,"otherDebt":0}'>Homeowner Sample</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"cash":12000,"investments":45000,"realEstate":0,"otherAssets":10000,"mortgage":0,"loans":18000,"creditCards":1500,"otherDebt":0}'>Early-Career Renter</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"cash":35000,"investments":280000,"realEstate":0,"otherAssets":20000,"mortgage":0,"loans":0,"creditCards":0,"otherDebt":0}'>Debt-Free Saver</button>
+        </div>
+
         <div class="section-tag">Assets (What You Own)</div>
 
         <div class="row-2">
@@ -338,18 +348,18 @@
             <input type="number" id="cash" value="22000" min="0" step="1000" />
           </div>
           <div class="form-group">
-            <label for="investments">Investments &amp; Retirement</label>
+            <label for="investments">Investments &amp; Retire. <button type="button" class="ux-tip-btn" aria-label="About Investments and Retirement" aria-expanded="false" data-tip="401(k), IRA, brokerage accounts, index funds, bonds, and crypto at current market value.">?</button></label>
             <input type="number" id="investments" value="145000" min="0" step="2000" />
           </div>
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="realEstate">Real Estate Market Value</label>
+            <label for="realEstate">Real Estate Value <button type="button" class="ux-tip-btn" aria-label="About Real Estate Market Value" aria-expanded="false" data-tip="Current estimated market value of homes or rental properties (enter remaining mortgage under Liabilities below).">?</button></label>
             <input type="number" id="realEstate" value="380000" min="0" step="5000" />
           </div>
           <div class="form-group">
-            <label for="otherAssets">Vehicles, Business &amp; Other</label>
+            <label for="otherAssets">Vehicles &amp; Other</label>
             <input type="number" id="otherAssets" value="18000" min="0" step="1000" />
           </div>
         </div>
@@ -381,7 +391,7 @@
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Net Worth">
           <div class="label">Total Net Worth</div>
           <div class="value" id="hero-nw">$0</div>
           <div class="sub" id="hero-sub">Debt-to-Asset Ratio: 0.0% · Liquid Assets: $0</div>
@@ -709,5 +719,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
