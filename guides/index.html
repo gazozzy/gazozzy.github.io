@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="icon" href="/favicon.ico" />
   <title>Financial Math Guides — Methodology, Formulas &amp; Worked Analysis | FinMath Tools</title>
   <meta name="description" content="In-depth, assumption-transparent financial math guides covering crypto position sizing, debt avalanche vs. snowball math, rent vs. buy, relocation salary, dividend DRIP, SWR guardrails, ETF fee drag, mortgage recasting, 1099 rates, and emergency fund sizing." />
@@ -11,7 +12,7 @@
   <meta property="og:description" content="In-depth, assumption-transparent financial math guides with worked numerical examples and primary-source references." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://usefinmath.com/guides/" />
-  <link rel="stylesheet" href="/guides/guide.css" />
+  <link rel="stylesheet" href="/guides/guide.css?v=2" />
 
   <script type="application/ld+json">
   {
@@ -43,6 +44,8 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
 </head>
 <body>
   <div class="container">
@@ -69,7 +72,7 @@
             type="search"
             id="guide-search"
             class="hub-search-input"
-            placeholder="Search guides (e.g., SWR, ETF fees, mortgage, 1099, DRIP, crypto)..."
+            placeholder="Search guides (SWR, ETF, mortgage, DRIP)..."
             aria-label="Search financial math guides"
             autocomplete="off"
           />
@@ -410,11 +413,19 @@
         if (activeFilter !== "all" && globalSearchMatches > 0) {
           emptyMsg.textContent = `No guides match "${rawQuery}" in this category, but ${globalSearchMatches} match${globalSearchMatches === 1 ? " exists" : "es exist"} across All Guides.`;
           showAllCatBtn.classList.remove("hidden");
+          showAllCatBtn.classList.add("btn-primary");
+          showAllCatBtn.classList.remove("btn-secondary");
+          resetBtn.classList.add("btn-secondary");
+          resetBtn.classList.remove("btn-primary");
         } else {
           emptyMsg.textContent = rawQuery
             ? `No guides match "${rawQuery}". Try another keyword or reset filters.`
             : "No guides found in this category.";
           showAllCatBtn.classList.add("hidden");
+          showAllCatBtn.classList.remove("btn-primary");
+          showAllCatBtn.classList.add("btn-secondary");
+          resetBtn.classList.add("btn-primary");
+          resetBtn.classList.remove("btn-secondary");
         }
       } else {
         emptyState.classList.add("hidden");

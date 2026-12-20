@@ -4,6 +4,7 @@
   <meta name="google-site-verification" content="3sCGxQMsgKL8AfselrK3Y4nYBHWYjf7Af1e7hR-f0sU" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="icon" href="/favicon.ico" />
   <title>FinMath Tools — Free Financial &amp; Mathematical Calculators</title>
   <meta name="description" content="Fast, clutter-free financial calculators built on exact math. Simulate FIRE retirement, dividend snowball, ETF fees, loan payoff, and risk management directly in your browser." />
@@ -200,7 +201,7 @@
     }
     .tool-card h2 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); line-height: 1.3; }
     .tool-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
-    .cta { font-size: 0.86rem; font-weight: 600; color: var(--accent-2); }
+    .cta { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
 
     /* Empty State */
     .empty-state {
@@ -311,7 +312,13 @@
       .load-more-actions .btn-secondary { flex: 1 1 auto; min-width: 140px; }
       .about-box { padding: 18px 16px; }
     }
+    @media (max-width: 480px) {
+      .filter-btn { padding: 5px 9px; font-size: 0.77rem; gap: 4px; }
+      .filter-btn .count { font-size: 0.7rem; padding: 1px 5px; }
+    }
   </style>
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
 </head>
 <body>
   <div class="container">
@@ -334,7 +341,7 @@
           type="search"
           id="tool-search"
           class="search-input"
-          placeholder="Search calculators (e.g., FIRE, dividend, ETF fees, 401k, loan, crypto)..."
+          placeholder="Search calculators (FIRE, ETF, loan, tax)..."
           aria-label="Search financial calculators"
           autocomplete="off"
         />
@@ -804,11 +811,19 @@
         if (activeCategory !== "all" && globalSearchMatches > 0) {
           emptyMsg.textContent = `No calculators match "${rawQuery}" in this category, but ${globalSearchMatches} match${globalSearchMatches === 1 ? " exists" : "es exist"} across All Tools.`;
           showAllCatBtn.classList.remove("hidden");
+          showAllCatBtn.classList.add("btn-primary");
+          showAllCatBtn.classList.remove("btn-secondary");
+          resetBtn.classList.add("btn-secondary");
+          resetBtn.classList.remove("btn-primary");
         } else {
           emptyMsg.textContent = rawQuery
             ? `No calculators match "${rawQuery}". Try another keyword or reset filters.`
             : "No calculators found in this category.";
           showAllCatBtn.classList.add("hidden");
+          showAllCatBtn.classList.remove("btn-primary");
+          showAllCatBtn.classList.add("btn-secondary");
+          resetBtn.classList.add("btn-primary");
+          resetBtn.classList.remove("btn-secondary");
         }
       } else {
         emptyState.classList.add("hidden");

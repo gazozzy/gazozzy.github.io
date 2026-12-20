@@ -1,0 +1,342 @@
+/* UseFinMath.com — Centralized Light / Dark Theme Layer (V1)
+ * Default theme is Dark (preserving existing :root inline styles).
+ * Light theme activates via html[data-theme="light"] set early in <head>
+ * to avoid flash of wrong theme (FOUC).
+ */
+
+/* --- Topnav Theme Toggle Button (Works in Both Themes) --- */
+.fm-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border, #334155);
+  background: var(--card, #1e293b);
+  color: var(--muted, #94a3b8);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.fm-theme-toggle:hover {
+  color: var(--text, #f8fafc);
+  border-color: var(--accent, #38bdf8);
+}
+.fm-theme-toggle:focus-visible {
+  outline: 2px solid var(--accent, #38bdf8);
+  outline-offset: 2px;
+}
+.fm-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Light Mode Palette (WCAG AA High-Contrast Slate Light) --- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --card-2: #f8fafc;
+  --text: #0f172a;
+  --body-text: #334155;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --accent: #0369a1;
+  --accent-2: #15803d;
+  --danger: #be123c;
+  --warn: #b45309;
+  --purple: #7e22ce;
+}
+
+/* Subtle Card Elevation for Clean Separation on Light Slate Canvas */
+html[data-theme="light"] .card,
+html[data-theme="light"] .tool-card,
+html[data-theme="light"] .guide-card,
+html[data-theme="light"] .controls,
+html[data-theme="light"] .hub-controls,
+html[data-theme="light"] .about-box,
+html[data-theme="light"] .standards-box,
+html[data-theme="light"] .related-box {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* Unified Top Navigation Across Static Pages, Guides & All 5 Sibling Repos */
+html[data-theme="light"] .topnav a.nav-link:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(15, 23, 42, 0.04);
+}
+html[data-theme="light"] .topnav a.nav-link.active {
+  color: var(--accent);
+  background: rgba(3, 105, 161, 0.1);
+  border-color: rgba(3, 105, 161, 0.3);
+}
+
+/* High-Contrast White Text on Primary Accent Buttons, Pills & Tabs */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .filter-btn.active,
+html[data-theme="light"] .tab-btn.active {
+  color: #ffffff;
+}
+html[data-theme="light"] .cta-btn {
+  color: #ffffff !important;
+}
+html[data-theme="light"] .filter-btn .count {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text);
+}
+html[data-theme="light"] .filter-btn.active .count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Hardcoded #cbd5e1 Dark-Theme Body/Label Overrides */
+html[data-theme="light"] .grid .card .form-group label,
+html[data-theme="light"] .ux-cur-opt,
+html[data-theme="light"] .ux-preset-btn,
+html[data-theme="light"] .lead,
+html[data-theme="light"] .highlight-box p,
+html[data-theme="light"] .hybrid-box p,
+html[data-theme="light"] .callout-tip,
+html[data-theme="light"] .life-hours-box,
+html[data-theme="light"] .myth-box,
+html[data-theme="light"] .rule5-box,
+html[data-theme="light"] .rule72-box {
+  color: #334155;
+}
+
+/* Quiet Quick Presets */
+html[data-theme="light"] .ux-preset-btn {
+  border-color: var(--border);
+  background: #ffffff;
+}
+html[data-theme="light"] .ux-preset-btn:hover {
+  background: rgba(3, 105, 161, 0.07);
+  border-color: rgba(3, 105, 161, 0.55);
+  color: var(--text);
+}
+html[data-theme="light"] .ux-preset-btn[aria-pressed="true"] {
+  background: rgba(3, 105, 161, 0.12);
+  color: var(--accent);
+  border-color: rgba(3, 105, 161, 0.45);
+}
+
+/* Amber Warning Callouts, Disclaimer Boxes & Undo Bar (Including Inline #fef3c7 Links) */
+html[data-theme="light"] .callout-warn,
+html[data-theme="light"] .disclaimer-box,
+html[data-theme="light"] .ux-undo-bar {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #78350f;
+}
+html[data-theme="light"] .disclaimer-box p {
+  color: #78350f;
+}
+html[data-theme="light"] .callout-warn strong,
+html[data-theme="light"] .callout-warn a,
+html[data-theme="light"] .disclaimer-box strong {
+  color: #451a03 !important;
+}
+html[data-theme="light"] .ux-undo-btn {
+  background: #fef3c7;
+  color: #78350f;
+  border-color: #d97706;
+}
+html[data-theme="light"] .ux-undo-btn:hover {
+  background: #fde68a;
+}
+
+/* Share Bar & Scenario Badges (share.js + calc-ux.css) */
+html[data-theme="light"] .fm-share-bar {
+  background: #f8fafc;
+}
+html[data-theme="light"] .fm-share-btn {
+  background: rgba(3, 105, 161, 0.09);
+  border-color: rgba(3, 105, 161, 0.35);
+}
+html[data-theme="light"] .fm-share-btn:hover {
+  background: rgba(3, 105, 161, 0.16);
+}
+html[data-theme="light"] .fm-share-btn.fm-copied {
+  background: rgba(21, 128, 61, 0.12);
+  border-color: rgba(21, 128, 61, 0.45);
+}
+html[data-theme="light"] .fm-share-btn.fm-error {
+  background: rgba(190, 18, 60, 0.09);
+  border-color: rgba(190, 18, 60, 0.38);
+}
+html[data-theme="light"] .fm-shared-badge {
+  background: rgba(21, 128, 61, 0.1);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+html[data-theme="light"] .ux-state-badge {
+  color: #0369a1;
+  background: rgba(3, 105, 161, 0.1);
+  border-color: rgba(3, 105, 161, 0.3);
+}
+html[data-theme="light"] .ux-state-badge.is-preset {
+  color: #15803d;
+  background: rgba(21, 128, 61, 0.1);
+  border-color: rgba(21, 128, 61, 0.3);
+}
+
+/* Form Controls, Native Selects & Custom Currency Dropdown */
+html[data-theme="light"] .grid .card .form-group input,
+html[data-theme="light"] .grid .card .form-group select {
+  background: #ffffff;
+}
+html[data-theme="light"] .grid .card .form-group input:focus,
+html[data-theme="light"] .grid .card .form-group select:focus {
+  box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.18);
+}
+html[data-theme="light"] .grid .card select,
+html[data-theme="light"] .ux-currency-pill select {
+  color-scheme: light;
+}
+html[data-theme="light"] .grid .card select option,
+html[data-theme="light"] .ux-currency-pill select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+html[data-theme="light"] .ux-cur-trigger:focus-visible {
+  outline-color: rgba(3, 105, 161, 0.55);
+}
+html[data-theme="light"] .ux-cur-menu {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+html[data-theme="light"] .ux-cur-opt:hover,
+html[data-theme="light"] .ux-cur-opt:focus-visible {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+html[data-theme="light"] .ux-cur-opt[aria-selected="true"] {
+  background: rgba(3, 105, 161, 0.1);
+  color: var(--accent);
+}
+
+/* Advanced Assumptions Accordion, ? Tips & Popover */
+html[data-theme="light"] details.ux-adv {
+  background: #f8fafc;
+}
+html[data-theme="light"] details.ux-adv[open] {
+  border-color: rgba(3, 105, 161, 0.4);
+}
+html[data-theme="light"] .ux-adv-mod {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #f59e0b;
+}
+html[data-theme="light"] .ux-tip-btn {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #475569;
+}
+html[data-theme="light"] .ux-tip-btn:hover,
+html[data-theme="light"] .ux-tip-btn:focus-visible,
+html[data-theme="light"] .ux-tip-btn[aria-expanded="true"] {
+  background: #e2e8f0;
+  border-color: #64748b;
+  color: #0f172a;
+}
+html[data-theme="light"] .ux-popover {
+  background: #ffffff;
+  color: #334155;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+
+/* Multi-Row Controls & Mobile Sticky Result Bar */
+html[data-theme="light"] .ux-clear-all-btn {
+  background: rgba(190, 18, 60, 0.08);
+  color: #be123c;
+  border-color: rgba(190, 18, 60, 0.3);
+}
+html[data-theme="light"] .ux-clear-all-btn:hover {
+  background: rgba(190, 18, 60, 0.16);
+  color: #881337;
+}
+html[data-theme="light"] .ux-row-clear:hover,
+html[data-theme="light"] .ux-row-clear:focus-visible {
+  background: rgba(190, 18, 60, 0.09);
+}
+@media (max-width: 440px) {
+  html[data-theme="light"] .debt-row.ux-has-clear,
+  html[data-theme="light"] .goal-row.ux-has-clear,
+  html[data-theme="light"] .asset-row.ux-has-clear,
+  html[data-theme="light"] .sub-row.ux-has-clear {
+    background: #f8fafc;
+  }
+}
+html[data-theme="light"] .ux-sticky-bar {
+  background: rgba(255, 255, 255, 0.96);
+  border-top-color: rgba(3, 105, 161, 0.35);
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
+}
+html[data-theme="light"] .ux-sticky-jump {
+  background: rgba(3, 105, 161, 0.1);
+  border-color: rgba(3, 105, 161, 0.38);
+}
+
+/* Guides, Articles, Tables, Callouts & Category Pills */
+html[data-theme="light"] .disclaimer,
+html[data-theme="light"] .ref-table th {
+  background: #f8fafc;
+}
+html[data-theme="light"] .gc-footer {
+  border-top-color: var(--border);
+}
+html[data-theme="light"] .hub-kicker {
+  background: rgba(3, 105, 161, 0.08);
+  border-color: rgba(3, 105, 161, 0.28);
+}
+html[data-theme="light"] .cat-fire {
+  background: rgba(21, 128, 61, 0.09);
+  border-color: rgba(21, 128, 61, 0.28);
+}
+html[data-theme="light"] .cat-housing {
+  background: rgba(3, 105, 161, 0.09);
+  border-color: rgba(3, 105, 161, 0.28);
+}
+html[data-theme="light"] .cat-debt {
+  background: rgba(190, 18, 60, 0.09);
+  border-color: rgba(190, 18, 60, 0.28);
+}
+html[data-theme="light"] .cat-career {
+  background: rgba(180, 83, 9, 0.09);
+  border-color: rgba(180, 83, 9, 0.28);
+}
+html[data-theme="light"] .cat-budget {
+  color: #6d28d9;
+  background: rgba(109, 40, 217, 0.09);
+  border-color: rgba(109, 40, 217, 0.28);
+}
+html[data-theme="light"] .bucket-card.b2 {
+  border-top-color: #4f46e5;
+}
+html[data-theme="light"] .bucket-card.b2 .bk-rate {
+  color: #4f46e5;
+}
+html[data-theme="light"] .guide-callout {
+  background: rgba(3, 105, 161, 0.06);
+}
+html[data-theme="light"] .guide-callout-link {
+  background: rgba(3, 105, 161, 0.1);
+  border-color: rgba(3, 105, 161, 0.32);
+}
+html[data-theme="light"] .guide-callout-link:hover {
+  background: rgba(3, 105, 161, 0.18);
+}
+html[data-theme="light"] .cta-box {
+  background: linear-gradient(135deg, rgba(3, 105, 161, 0.08), rgba(21, 128, 61, 0.06));
+  border-color: rgba(3, 105, 161, 0.3);
+}
