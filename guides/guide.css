@@ -165,6 +165,13 @@ body {
   transition: border-color 0.15s ease;
 }
 
+.hub-search-input::-webkit-search-decoration,
+.hub-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .hub-search-input:focus {
   outline: none;
   border-color: var(--accent);
@@ -428,7 +435,7 @@ body {
 .btn-primary {
   background: var(--accent);
   color: #0f172a;
-  border: none;
+  border: 1px solid transparent;
   padding: 9px 18px;
   border-radius: 8px;
   font-weight: 700;
