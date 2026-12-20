@@ -319,6 +319,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -337,8 +338,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Core Inputs</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -349,27 +351,30 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"homePrice":400000,"downPct":20,"mortgageRate":6.5,"monthlyRent":2200,"horizon":15,"loanTerm":30,"propCost":2.2,"homeGrowth":3.5,"rentGrowth":3.0,"invReturn":7.5,"buyClose":3.0,"sellClose":6.0}'>US Baseline (15y)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"homePrice":850000,"downPct":20,"mortgageRate":6.5,"monthlyRent":3400,"horizon":7,"loanTerm":30,"propCost":2.2,"homeGrowth":3.5,"rentGrowth":3.0,"invReturn":7.5,"buyClose":3.0,"sellClose":6.0}'>High-Cost City (7y)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"homePrice":400000,"downPct":10,"mortgageRate":6.5,"monthlyRent":2200,"horizon":5,"loanTerm":30,"propCost":2.2,"homeGrowth":3.5,"rentGrowth":3.0,"invReturn":7.5,"buyClose":3.0,"sellClose":6.0}'>Short Stay (5y)</button>
+        </div>
+
+        <div class="row-2">
           <div class="form-group">
             <label for="homePrice">Home Purchase Price</label>
             <input type="number" id="homePrice" value="400000" min="1000" step="10000" />
           </div>
+          <div class="form-group">
+            <label for="downPct">Down Payment (%) <button type="button" class="ux-tip-btn" aria-label="About Down Payment" aria-expanded="false" data-tip="Typical: 10–20%. Putting less than 20% down may require private mortgage insurance (PMI), which increases monthly buying costs.">?</button></label>
+            <input type="number" id="downPct" value="20" min="0" max="100" step="1" />
+          </div>
         </div>
 
         <div class="row-2">
-          <div class="form-group">
-            <label for="downPct">Down Payment (%)</label>
-            <input type="number" id="downPct" value="20" min="0" max="100" step="1" />
-          </div>
           <div class="form-group">
             <label for="mortgageRate">Mortgage Rate (APR %)</label>
             <input type="number" id="mortgageRate" value="6.5" min="0" max="25" step="0.1" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="loanTerm">Loan Term (Years)</label>
-            <input type="number" id="loanTerm" value="30" min="5" max="40" step="5" />
           </div>
           <div class="form-group">
             <label for="monthlyRent">Starting Monthly Rent</label>
@@ -377,50 +382,63 @@
           </div>
         </div>
 
-        <div class="row-2">
-          <div class="form-group">
-            <label for="horizon">Holding Period (Years)</label>
-            <input type="number" id="horizon" value="15" min="1" max="30" step="1" />
-          </div>
-          <div class="form-group">
-            <label for="propCost">Tax, Ins. &amp; Maint. (%/yr)</label>
-            <input type="number" id="propCost" value="2.2" min="0" max="10" step="0.1" />
-          </div>
-        </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Growth, Opportunity Cost &amp; Closing Fees</div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="homeGrowth">Home Appreciation (%/yr)</label>
-            <input type="number" id="homeGrowth" value="3.5" min="-5" max="15" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="rentGrowth">Annual Rent Increase (%)</label>
-            <input type="number" id="rentGrowth" value="3.0" min="0" max="15" step="0.5" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="invReturn">Investment Return (%/yr)</label>
-            <input type="number" id="invReturn" value="7.5" min="0" max="20" step="0.5" />
-          </div>
-          <div class="form-group">
-            <label for="sellClose">Selling Cost (% of Price)</label>
-            <input type="number" id="sellClose" value="6.0" min="0" max="15" step="0.5" />
-          </div>
-        </div>
-
         <div class="form-group">
-          <label for="buyClose">Upfront Buying Closing Costs (% of Price)</label>
-          <input type="number" id="buyClose" value="3.0" min="0" max="15" step="0.5" />
+          <label for="horizon">Holding Period (Years) <button type="button" class="ux-tip-btn" aria-label="About Holding Period" aria-expanded="false" data-tip="How long you plan to stay before selling (1–30 years). Short stays rarely recover upfront buying and exit closing costs.">?</button></label>
+          <input type="number" id="horizon" value="15" min="1" max="30" step="1" />
         </div>
+
+        <details class="ux-adv" data-summary-template="{loanTerm}y loan · {propCost:pct1} upkeep · {invReturn:pct1} invest · {buyClose:pct1}/{sellClose:pct1} closing">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Assumptions <span class="ux-adv-count">(7)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="loanTerm">Loan Term (Years) <button type="button" class="ux-tip-btn" aria-label="About Loan Term" aria-expanded="false" data-tip="Standard US fixed mortgage is 30 years (or 15 years for faster payoff and lower interest rate).">?</button></label>
+                <input type="number" id="loanTerm" value="30" min="5" max="40" step="5" />
+              </div>
+              <div class="form-group">
+                <label for="propCost">Tax, Ins. &amp; Maint. (%/yr) <button type="button" class="ux-tip-btn" aria-label="About Property Costs" aria-expanded="false" data-tip="Typical US total: 2.0–3.0% of home value/year (1.0–1.5% property tax + 0.3–0.5% insurance + ~1.0% maintenance).">?</button></label>
+                <input type="number" id="propCost" value="2.2" min="0" max="10" step="0.1" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="homeGrowth">Home Appreciation (%/yr) <button type="button" class="ux-tip-btn" aria-label="About Home Appreciation" aria-expanded="false" data-tip="Long-run US nominal home price growth has averaged roughly 3–4% per year.">?</button></label>
+                <input type="number" id="homeGrowth" value="3.5" min="-5" max="15" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="rentGrowth">Annual Rent Increase (%) <button type="button" class="ux-tip-btn" aria-label="About Rent Increase" aria-expanded="false" data-tip="Expected yearly rent inflation. Long-run average is typically 2.5–3.5% per year.">?</button></label>
+                <input type="number" id="rentGrowth" value="3.0" min="0" max="15" step="0.5" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="invReturn">Investment Return (%/yr) <button type="button" class="ux-tip-btn" aria-label="About Investment Return" aria-expanded="false" data-tip="Expected annual return if the renter invests the down payment, closing costs, and monthly savings (e.g., diversified index ETFs).">?</button></label>
+                <input type="number" id="invReturn" value="7.5" min="0" max="20" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="buyClose">Upfront Buying Closing Costs (% of Price) <button type="button" class="ux-tip-btn" aria-label="About Buying Closing Costs" aria-expanded="false" data-tip="Upfront loan origination, appraisal, title, and inspection fees—typically 2–4% of the purchase price.">?</button></label>
+                <input type="number" id="buyClose" value="3.0" min="0" max="15" step="0.5" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sellClose">Selling Cost (% of Price) <button type="button" class="ux-tip-btn" aria-label="About Selling Cost" aria-expanded="false" data-tip="Agent commissions, transfer taxes, and seller closing fees at exit—typically 5–7% of the sale price.">?</button></label>
+              <input type="number" id="sellClose" value="6.0" min="0" max="15" step="0.5" />
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Outcome">
           <div class="label" id="hero-label">Net Worth Outcome After 15 Years</div>
           <div class="value" id="hero-verdict">Calculating...</div>
           <div class="sub" id="hero-sub">Break-Even Point: Calculating...</div>
@@ -780,5 +798,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>

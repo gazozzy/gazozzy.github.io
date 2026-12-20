@@ -312,6 +312,7 @@
     .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
     @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
 </head>
 <body>
   <div class="container">
@@ -330,8 +331,9 @@
 
     <div class="grid">
       <div class="card">
-        <div class="row-2">
-          <div class="form-group">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Core Inputs</span>
+          <div class="ux-currency-pill">
             <label for="currency">Currency</label>
             <select id="currency">
               <option value="$">USD ($)</option>
@@ -342,51 +344,67 @@
               <option value="₺">TRY (₺)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="targetSalary">Target Full-Time Salary</label>
-            <input type="number" id="targetSalary" value="90000" min="0" step="2000" />
-          </div>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"targetSalary":90000,"billableWk":28,"workWeeks":46,"benefits":8400,"overhead":3600,"seTax":7.65,"margin":15}'>Solo Consultant</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"targetSalary":60000,"billableWk":15,"workWeeks":48,"benefits":0,"overhead":1800,"seTax":7.65,"margin":15}'>Side Freelancer</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"targetSalary":120000,"billableWk":25,"workWeeks":44,"benefits":12000,"overhead":9600,"seTax":7.65,"margin":25}'>Studio / High Overhead</button>
+        </div>
+
+        <div class="form-group">
+          <label for="targetSalary">Target Full-Time Salary</label>
+          <input type="number" id="targetSalary" value="90000" min="0" step="2000" />
         </div>
 
         <div class="row-2">
           <div class="form-group">
-            <label for="benefits">Annual Benefits &amp; Health Ins.</label>
-            <input type="number" id="benefits" value="8400" min="0" step="500" />
-          </div>
-          <div class="form-group">
-            <label for="overhead">Annual Business Overhead</label>
-            <input type="number" id="overhead" value="3600" min="0" step="250" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="seTax">Extra Self-Emp. Tax (%)</label>
-            <input type="number" id="seTax" value="7.65" min="0" max="30" step="0.25" />
-          </div>
-          <div class="form-group">
-            <label for="margin">Profit / Risk Buffer (%)</label>
-            <input type="number" id="margin" value="15" min="0" max="100" step="5" />
-          </div>
-        </div>
-
-        <hr class="divider" />
-        <div class="section-tag">Billable Capacity (Utilization)</div>
-
-        <div class="row-2">
-          <div class="form-group">
-            <label for="billableWk">Billable Hours / Week</label>
+            <label for="billableWk">Billable Hours / Week <button type="button" class="ux-tip-btn" aria-label="About Billable Hours" aria-expanded="false" data-tip="Typical solo range: 25–30 hrs/week. Excludes non-billable sales, emails, invoicing, and admin work.">?</button></label>
             <input type="number" id="billableWk" value="28" min="5" max="60" step="1" />
           </div>
           <div class="form-group">
-            <label for="workWeeks">Working Weeks / Year</label>
+            <label for="workWeeks">Working Weeks / Year <button type="button" class="ux-tip-btn" aria-label="About Working Weeks" aria-expanded="false" data-tip="52 weeks minus vacation, holidays, and sick days. Typical range: 44–48 weeks per year.">?</button></label>
             <input type="number" id="workWeeks" value="46" min="10" max="52" step="1" />
           </div>
         </div>
+
+        <details class="ux-adv" data-summary-template="{benefits:moneyK} benefits · {overhead:moneyK} overhead · {seTax:pct2} SE tax · {margin:pct0} buffer">
+          <summary>
+            <div class="ux-adv-top">
+              <span class="ux-adv-title"><span class="ux-adv-caret">▸</span> Advanced Assumptions <span class="ux-adv-count">(4)</span></span>
+              <span class="ux-adv-mod">0 customized</span>
+            </div>
+            <div class="ux-adv-summary"></div>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="benefits">Annual Benefits &amp; Health Ins. <button type="button" class="ux-tip-btn" aria-label="About Annual Benefits" aria-expanded="false" data-tip="Health insurance, dental, disability, and retirement match that an employer would normally cover.">?</button></label>
+                <input type="number" id="benefits" value="8400" min="0" step="500" />
+              </div>
+              <div class="form-group">
+                <label for="overhead">Annual Business Overhead <button type="button" class="ux-tip-btn" aria-label="About Business Overhead" aria-expanded="false" data-tip="Software subscriptions, hardware, liability insurance, accounting, and home-office costs.">?</button></label>
+                <input type="number" id="overhead" value="3600" min="0" step="250" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="seTax">Extra Self-Emp. Tax (%) <button type="button" class="ux-tip-btn" aria-label="About Extra Self-Employment Tax" aria-expanded="false" data-tip="Employer-equivalent half of US FICA (7.65%), applied to Target Salary in this formula. W-2 employees already pay the other 7.65%, so only the extra contractor share is added here.">?</button></label>
+                <input type="number" id="seTax" value="7.65" min="0" max="30" step="0.25" />
+              </div>
+              <div class="form-group">
+                <label for="margin">Profit / Risk Buffer (%) <button type="button" class="ux-tip-btn" aria-label="About Profit Buffer" aria-expanded="false" data-tip="Margin added for dry spells, late invoices, and business profit. Typical range: 10–25%.">?</button></label>
+                <input type="number" id="margin" value="15" min="0" max="100" step="5" />
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="hero-result">
+        <div class="hero-result" data-sticky-label="Hourly Rate">
           <div class="label">Recommended Billable Hourly Rate</div>
           <div class="value" id="hero-rate">$0 / hr</div>
           <div class="sub" id="hero-sub">Day Rate (8h): $0 · Break-Even Floor: $0/hr</div>
@@ -692,5 +710,6 @@
     calculate();
   </script>
 <script src="/share.js" defer></script>
+<script src="/calc-ux.js" defer></script>
 </body>
 </html>
