@@ -11,10 +11,22 @@
 .grid .card .form-group:last-child {
   margin-bottom: 0;
 }
+.grid .card .row-2 {
+  margin-bottom: 16px;
+}
+.grid .card .row-2:last-child {
+  margin-bottom: 0;
+}
 .grid .card .row-2 > .form-group {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  margin-bottom: 0;
+}
+@media (max-width: 480px) {
+  .grid .card .row-2 {
+    row-gap: 16px;
+  }
 }
 .grid .card .form-group label {
   display: block;
