@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" href="/favicon.ico" />
+  <title>UK Pension vs. Stocks &amp; Shares ISA Math: Tax Relief, LSA &amp; Age 57 Bridge | FinMath Tools</title>
+  <meta name="description" content="Exact 2026/27 UK Pension (Salary Sacrifice / SIPP) vs. Stocks &amp; Shares ISA comparison using Same Net Cost math, personalized retirement drawdown tax, the £268,275 Lump Sum Allowance, LISA break-even analysis, and Age 57 FIRE bridge planning." />
+  <link rel="canonical" href="https://usefinmath.com/guides/uk-pension-vs-isa-math/" />
+  <meta property="og:title" content="UK Pension vs. Stocks &amp; Shares ISA Math: Tax Relief, LSA &amp; Age 57 Bridge" />
+  <meta property="og:description" content="Why equal £10,000 comparisons mislead, exact 20–30 year sensitivity tables across Basic/Higher/£100k Trap/Scotland bands, LISA penalties, and early-retirement ISA bridges." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://usefinmath.com/guides/uk-pension-vs-isa-math/" />
+  <link rel="stylesheet" href="/guides/guide.css?v=3" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "UK Pension vs. Stocks & Shares ISA Math: Tax Relief, LSA & Age 57 Bridge",
+    "description": "A rigorous mathematical guide comparing UK Pensions (Salary Sacrifice, Relief at Source SIPP, Net Pay) against Stocks & Shares ISAs and Lifetime ISAs using Same Net Cost compounding, personalized drawdown tax, £268,275 LSA ceiling effects, and Age 57 FIRE bridge math.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://usefinmath.com/guides/uk-pension-vs-isa-math/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://usefinmath.com/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "UK Pension vs. Stocks & Shares ISA Math",
+        "item": "https://usefinmath.com/guides/uk-pension-vs-isa-math/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why doesn't £10,000 net pay buy £26,316 gross pension at a £120,000 salary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because the 62% England/Wales/NI taper band ends at £100,000. On a £120,000 salary, the first £20,000 gross sacrificed gets 62% relief and uses up £7,600 of net pay. The remaining £2,400 of net pay sits inside the 42% band (40% IT + 2% NI), buying £2,400 ÷ 0.58 = £4,138 gross. Combined total: £24,138 gross (58.6% blended relief), not £26,316."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When does a Stocks & Shares ISA beat a Pension purely on after-tax value?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An ISA wins mathematically whenever your effective withdrawal tax rate exceeds your upfront effective tax relief rate. For example, a Basic Rate taxpayer (£40,000 salary) using Salary Sacrifice (28% upfront relief) who later withdraws at Higher Rate (30% effective tax with 25% tax-free cash intact) finishes with £99,233 in an ISA versus £96,476 in a Pension over 20 years—an ISA win of £2,756 plus anytime liquidity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the £268,275 Lump Sum Allowance (LSA) change the 15% withdrawal tax rule of thumb?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Once your cumulative tax-free lump sums across all pensions hit £268,275, every extra pound withdrawn is 100% taxable as ordinary income rather than 75% taxable. In our worked example with a £750,000 existing pot exhausting the entire LSA, effective drawdown tax jumps from 15.00% to 22.79% even before entering Higher Rate tax."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the April 2027 savings tax increase change Stocks & Shares ISA taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Starting 6 April 2027, UK tax rates on taxable (non-ISA) savings interest and property income are legislated to rise to 24%, 44%, and 49% (+4pp vs. 2026/27 standard 20%/40%/45% rates, following Budget 2025's initial +2pp and Budget 2026's further +2pp). Investments held inside Stocks & Shares ISAs remain completely tax-free on growth, dividends, and withdrawals—making tax-free wrappers relatively more valuable compared to taxable accounts."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQE95L0BQ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQE95L0BQ5');
+  </script>
+</head>
+<body>
+  <div class="article-container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link active">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep">/</span>
+      <span>UK Pension vs. Stocks &amp; Shares ISA Math</span>
+    </nav>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="cat-pill cat-fire">UK · 2026/27 · FIRE &amp; Retirement</span>
+          <span>11 min read</span>
+          <span>Updated Dec 2026</span>
+        </div>
+        <h1>UK Pension vs. Stocks &amp; Shares ISA Math: Tax Relief, LSA &amp; Age 57 Bridge</h1>
+        <p class="article-lead">
+          Should your next £10,000 of net take-home pay go into a UK Pension (Salary Sacrifice or SIPP) or a tax-free Stocks &amp; Shares ISA? Comparing £10k inside each wrapper ignores upfront tax relief—while assuming "Pension always wins" overlooks retirement tax bands, the £268,275 Lump Sum Allowance, Lifetime ISAs, and the Age 57 FIRE bridge.
+        </p>
+      </header>
+
+      <div class="tldr-box">
+        <div class="tldr-title">Bottom Line (2026/27 Rates · 7% Nominal Return · 0.35% Fee · 2.5% Inflation)</div>
+        <ul>
+          <li><strong>Higher (40%) → Basic (20%), £10k net / 20 yrs:</strong> Salary Sacrifice funds <strong>£17,241/yr</strong> gross and finishes at <strong>£363,568</strong> real after-tax vs. <strong>£248,082</strong> in an S&amp;S ISA (+<strong>£115,486</strong> Pension win).</li>
+          <li><strong>£100k Trap (£120k) → Basic (20%), £10k net / 20 yrs:</strong> Blended relief funds <strong>£24,138/yr</strong> gross → <strong>£508,995</strong> real after-tax vs. <strong>£248,082</strong> ISA (+<strong>£260,914</strong>; Scotland: <strong>£577,047</strong>).</li>
+          <li><strong>Basic (20%) → Basic (20%), £4k net / 20 yrs:</strong> Qualifying <strong>LISA</strong> (<strong>£124,041</strong>) beats both Salary Sacrifice Pension without Employer NI sharing (<strong>£117,150</strong>) and S&amp;S ISA (<strong>£99,233</strong>)—but carries a 25% penalty on early access.</li>
+          <li><strong>When ISA Wins:</strong> Basic Rate (£40k) Sal Sac (28% relief) retiring at Higher Rate (30% eff. tax) leaves ISA ahead by <strong>+£2,756</strong> (<strong>£99,233</strong> vs. <strong>£96,476</strong>)—plus complete pre-57 liquidity.</li>
+        </ul>
+      </div>
+
+      <nav class="toc-box" aria-label="Table of contents">
+        <strong>In This Guide</strong>
+        <ol>
+          <li><a href="#sec-samenet">The Same Net Cost Algebra (and Bracket-Crossing Math)</a></li>
+          <li><a href="#sec-drawdown">Personalized Drawdown Tax vs. 15% / 30% Rules of Thumb</a></li>
+          <li><a href="#sec-matrix">20–30 Year Sensitivity Matrix (rUK &amp; Scotland)</a></li>
+          <li><a href="#sec-lisa">Lifetime ISA (LISA) vs. Pension &amp; the 25% Exit Penalty</a></li>
+          <li><a href="#sec-bridge">UK FIRE Age 57 Bridge &amp; Future Tax Changes (2027 &amp; 2029)</a></li>
+          <li><a href="#faq">Frequently Asked Questions &amp; Primary Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="sec-samenet">
+        <h2>1. The Same Net Cost Algebra (and Bracket-Crossing Math)</h2>
+        <p>
+          If investment returns and fees are identical inside both wrappers, taxation acts purely multiplicatively on compounding:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">Same Net Cost Comparison Formula</div>
+          <pre>Net_ISA     = Net_Cash × (1 + r_net)^n
+Net_Pension = [Net_Cash ÷ (1 − t_in_blended)] × (1 + r_net)^n × (1 − t_out_effective)</pre>
+          <p>Winner Ratio (Pension ÷ ISA) = (1 − t_out_effective) ÷ (1 − t_in_blended). Pension wins mathematically whenever t_in_blended &gt; t_out_effective—assuming identical net returns, identical fees, and no early-access constraint.</p>
+        </div>
+
+        <p>
+          That denominator—<code>1 − t_in_blended</code>—is why naive flat-rate shortcuts break near tax thresholds. Consider an England earner at <strong>£120,000</strong> committing <strong>£10,000 of net take-home cash</strong> via Salary Sacrifice:
+        </p>
+        <ul>
+          <li><strong>Slice 1 (£120,000 → £100,000):</strong> £20,000 gross sacrificed captures <strong>62.0%</strong> relief (40% + 20% PA taper + 2% NI) and uses <strong>£7,600</strong> of net pay.</li>
+          <li><strong>Slice 2 (Below £100,000):</strong> The remaining <strong>£2,400</strong> of net pay sits in the <strong>42.0%</strong> band (40% IT + 2% NI), buying <code>£2,400 ÷ 0.58 =</code> <strong>£4,138</strong> gross.</li>
+          <li><strong>Exact Blended Gross Total:</strong> <strong>£24,138/yr</strong> (<strong>58.6%</strong> blended relief)—<em>not</em> £10,000 ÷ 0.38 = £26,316.</li>
+        </ul>
+      </section>
+
+      <section id="sec-drawdown">
+        <h2>2. Personalized Drawdown Tax vs. 15% / 30% Rules of Thumb</h2>
+        <p>
+          Most guides assume a Basic Rate retiree pays <strong>15%</strong> effective withdrawal tax (<code>25% × 0% + 75% × 20%</code>) and a Higher Rate retiree pays <strong>30%</strong> (<code>25% × 0% + 75% × 40%</code>). In practice, those shortcuts fail in <em>both</em> directions—depending on other income (like the State Pension) and the statutory <strong><a href="https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates" target="_blank" rel="noopener noreferrer">£268,275 Lump Sum Allowance (LSA)</a></strong>:
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>£70k England Sal Sac (£10k Net, 20 yrs)</th>
+                <th class="num">Other Ret. Income</th>
+                <th class="num">Tax-Free Lump Sum</th>
+                <th class="num">Eff. Tax Rate</th>
+                <th class="num">Net Real Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No Other Income (Early Bridge Phase)</td>
+                <td class="num">£0 / yr</td>
+                <td class="num">£106,932</td>
+                <td class="num good"><strong>0.31%</strong></td>
+                <td class="num good"><strong>£426,418</strong></td>
+              </tr>
+              <tr>
+                <td>State Pension Uses Full PA (Textbook)</td>
+                <td class="num">£12,570 / yr</td>
+                <td class="num">£106,932</td>
+                <td class="num">15.00%</td>
+                <td class="num">£363,568</td>
+              </tr>
+              <tr>
+                <td>Higher Rate Retiree (DB + Rental)</td>
+                <td class="num">£55,000 / yr</td>
+                <td class="num">£106,932</td>
+                <td class="num warn">30.00%</td>
+                <td class="num">£299,409</td>
+              </tr>
+              <tr>
+                <td>LSA Exhausted (£750k Existing Pot)*</td>
+                <td class="num">£12,570 / yr</td>
+                <td class="num bad">£0 left</td>
+                <td class="num bad"><strong>22.79%</strong></td>
+                <td class="num">£845,511*</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:-10px;">
+          *LSA Exhausted row uses £120k salary, £15k net/yr, 25 yrs, and £750k existing pot (grows to £2,022,955 real, consuming the full £268,275 LSA). Effective drawdown jumps from 15.00% to 22.79% even without £55k other income (vs. £501,403 in an ISA).
+        </p>
+      </section>
+
+      <section id="sec-matrix">
+        <h2>3. 20–30 Year Sensitivity Matrix (rUK &amp; Scotland)</h2>
+        <p>
+          Every row below uses identical market assumptions: <strong>7.0% nominal return</strong>, <strong>0.35% annual fee</strong>, <strong>2.5% inflation</strong>, monthly end-of-period compounding, and 25-year even real drawdown against 2026/27 HMRC / <a href="https://www.mygov.scot/scottish-income-tax/current-income-tax-rates" target="_blank" rel="noopener noreferrer">mygov.scot</a> bands (all values in <strong>today's real £</strong>):
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Scenario (£10k Net / yr unless noted)</th>
+                <th class="num">Gross / yr</th>
+                <th class="num">Relief</th>
+                <th class="num">Eff. Out</th>
+                <th class="num">Pension Net</th>
+                <th class="num">S&amp;S ISA</th>
+                <th class="num">Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>rUK £70k · 20y · Sal Sac (0% Emp NI)</td>
+                <td class="num">£17,241</td>
+                <td class="num">42.0%</td>
+                <td class="num">15.00%</td>
+                <td class="num">£363,568</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£115,486</td>
+              </tr>
+              <tr>
+                <td>rUK £70k · 20y · Sal Sac (+100% Emp NI)</td>
+                <td class="num">£19,828</td>
+                <td class="num">49.6%</td>
+                <td class="num">15.00%</td>
+                <td class="num">£418,103</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£170,022</td>
+              </tr>
+              <tr>
+                <td>rUK £70k · 20y · SIPP (RAS)</td>
+                <td class="num">£16,667</td>
+                <td class="num">40.0%</td>
+                <td class="num">15.00%</td>
+                <td class="num">£351,449</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£103,367</td>
+              </tr>
+              <tr>
+                <td>rUK £70k · 30y · Sal Sac (0% Emp NI)</td>
+                <td class="num">£17,241</td>
+                <td class="num">42.0%</td>
+                <td class="num">15.00%</td>
+                <td class="num">£638,510</td>
+                <td class="num">£435,689</td>
+                <td class="num good">+£202,821</td>
+              </tr>
+              <tr>
+                <td>rUK £120k · 20y · Sal Sac (0% Emp NI)</td>
+                <td class="num">£24,138</td>
+                <td class="num">58.6%</td>
+                <td class="num">15.00%</td>
+                <td class="num">£508,995</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£260,914</td>
+              </tr>
+              <tr>
+                <td>rUK £120k · 20y · SIPP (RAS)</td>
+                <td class="num">£23,333</td>
+                <td class="num">57.1%</td>
+                <td class="num">15.00%</td>
+                <td class="num">£492,029</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£243,947</td>
+              </tr>
+              <tr>
+                <td>rUK £120k · 20y · Ret £55k (Higher Out)</td>
+                <td class="num">£24,138</td>
+                <td class="num">58.6%</td>
+                <td class="num">30.00%</td>
+                <td class="num">£419,173</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£171,091</td>
+              </tr>
+              <tr>
+                <td>Scot £70k · 20y · Sal Sac (0% Emp NI)</td>
+                <td class="num">£17,857</td>
+                <td class="num">44.0%</td>
+                <td class="num">14.78%</td>
+                <td class="num">£377,544</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£129,463</td>
+              </tr>
+              <tr>
+                <td>Scot £120k · 20y · Sal Sac (0% Emp NI)</td>
+                <td class="num">£27,358</td>
+                <td class="num">63.4%</td>
+                <td class="num">14.98%</td>
+                <td class="num">£577,047</td>
+                <td class="num">£248,082</td>
+                <td class="num good">+£328,966</td>
+              </tr>
+              <tr style="background:var(--card-2);font-weight:700;">
+                <td>rUK £40k · £4k Net · 20y · Ret £55k</td>
+                <td class="num">£5,556</td>
+                <td class="num">28.0%</td>
+                <td class="num">30.00%</td>
+                <td class="num">£96,476</td>
+                <td class="num"><strong>£99,233</strong></td>
+                <td class="num bad">−£2,756 (ISA)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:-10px;">
+          Other retirement income is £12,570/yr unless marked Ret £55k. Net differences reflect unrounded live JS engine values (±£1 rounding across displayed columns).
+        </p>
+
+        <div class="calc-cta">
+          <div class="calc-cta-text">
+            <strong>Open the £120k England + LISA Comparison</strong>
+            <span>Pre-loads £120,000 salary, £10,000 net annual budget, 20-year horizon, and Lifetime ISA side-by-side comparison.</span>
+          </div>
+          <a class="cta-btn" href="/uk/pension-vs-isa/#s=zVZBBb8IwDIX_yzsH1hUhpty2A9IkxhCcdpqi1rQRxUGOA6sQ_31KYWM72n7P_vzOOMKWBhpCB4u0ezgQRx94dIwjHx0MtrBnCDU-MCwk7WBQJRFi3bjOSQ-Lx7IoigIGjjm5bkn6kuqGNI9uk9veN9I21LCIg_czukr81lcEA9ofutCTLP2mdUKwyMaenERYlPf9a9IkmWYGg1rcqQ4n_vjRTWEgpF5oT6zv2pK8chX2NIBOZ39o5jRcGU-yx0f3v-Zt5_T6djnOHfryUT03q6t7FfTGGDXVxLoILos5MA3-qks1LXKMFj3Fe3DPTb4zyfjqpCFdD7zX9nT2--jcC20OxDmwyVMO8nL5Bg">Open Comparison &rarr;</a>
+        </div>
+      </section>
+
+      <section id="sec-lisa">
+        <h2>4. Lifetime ISA (LISA) vs. Pension &amp; the 25% Exit Penalty</h2>
+        <p>
+          Under <a href="https://www.gov.uk/lifetime-isa" target="_blank" rel="noopener noreferrer">GOV.UK Lifetime ISA rules</a>, savers aged 18–39 can open a LISA, contribute up to <strong>£4,000/yr</strong> (counting inside the £20,000 total ISA limit) until age 50, and receive a <strong>25% government bonus (+£1,000/yr)</strong>. Growth and withdrawals are 100% tax-free at <strong>age 60+</strong> or for a qualifying UK first home up to £450,000.
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Basic Rate £40k (rUK, Sal Sac, £12,570 Ret.)</th>
+                <th class="num">Pension Net</th>
+                <th class="num">S&amp;S ISA</th>
+                <th class="num">LISA + ISA (60+)</th>
+                <th class="num">LISA Early Exit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>£4,000 Net / yr · 20 Years (All in LISA)</td>
+                <td class="num">£117,150</td>
+                <td class="num">£99,233</td>
+                <td class="num good"><strong>£124,041</strong></td>
+                <td class="num bad">£93,031</td>
+              </tr>
+              <tr>
+                <td>£4,000 Net / yr · 20 Years (SIPP vs. LISA)</td>
+                <td class="num">£105,435</td>
+                <td class="num">£99,233</td>
+                <td class="num good"><strong>£124,041</strong></td>
+                <td class="num bad">£93,031</td>
+              </tr>
+              <tr>
+                <td>£10,000 Net / yr · 30 Years (£4k LISA + £6k ISA)</td>
+                <td class="num good"><strong>£514,356</strong></td>
+                <td class="num">£435,689</td>
+                <td class="num">£479,258</td>
+                <td class="num bad">£424,797</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          For a Basic Rate earner <em>without</em> employer match or Employer NI sharing, the first £4,000/yr into a LISA beats a Salary Sacrifice pension by <strong>+£6,891</strong> over 20 years—and beats a personal SIPP by <strong>+£18,606</strong>! Once you exceed the £4,000 cap (row 3), overflow enters a standard S&amp;S ISA with zero upfront boost, letting Salary Sacrifice Pension reclaim the lead. Remember the asymmetry: withdrawing from a LISA before age 60 for non-qualifying reasons charges <strong>25% of the balance</strong>—<code>1.25 × 0.75 = 0.9375</code>—losing <strong>6.25%</strong> of your original cash.
+        </p>
+      </section>
+
+      <section id="sec-bridge">
+        <h2>5. UK FIRE Age 57 Bridge &amp; Future Tax Changes (2027 &amp; 2029)</h2>
+        <p>
+          Maximising a pension solely on final-value math can trap early retirees with <em>illiquid net worth</em>. The UK Normal Minimum Pension Age (NMPA) is legislated to rise from <strong>55 to 57 on 6 April 2028</strong> (subject to protected pension age exemptions). Retiring earlier requires an accessible <strong>Stocks &amp; Shares ISA bridge</strong>:
+        </p>
+
+        <div class="two-col">
+          <div class="mini-card mc-good">
+            <h3>Retire at 48 → Bridge to 57 (9 Years)</h3>
+            <p>Spending £38,000/yr today requires £342,000 in simple cash or <strong>£281,916</strong> present value assuming 4.05% real return (7% − 0.35% fee vs. 2.5% inflation). Saving £15,000/yr from age 35 to 48 builds <strong>£220,703</strong>—leaving a <strong>£61,213 shortfall</strong> to cover with extra ISA funding or part-time work.</p>
+          </div>
+          <div class="mini-card mc-warn">
+            <h3>Retire at 45 → Bridge to 57 (12 Years)</h3>
+            <p>Spending £36,000/yr today requires £432,000 simple or <strong>£336,908</strong> PV at 4.05% real return. Saving £18,000/yr from age 35 to 45 builds <strong>£196,856</strong>—leaving a <strong>£140,053 shortfall</strong> despite having strong locked pension wealth.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Two Announced Reforms (Context Only — Not Applied to 2026/27 Math)</strong>
+          <ul>
+            <li><strong>6 April 2027 — Taxable Savings &amp; Property Rates (24% / 44% / 49%):</strong> Under <a href="https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-and-dividend-income" target="_blank" rel="noopener noreferrer">HMRC's published tax rate changes</a>, rates on <em>taxable</em> (non-ISA) savings interest and property income rise to 24%, 44%, and 49% (+4pp vs. 2026/27 standard 20%/40%/45% rates—Budget 2025's initial +2pp followed by Budget 2026's further +2pp). This does <strong>not</strong> tax Stocks &amp; Shares ISAs—it simply makes preserving your £20,000/yr ISA shelter more valuable than leaving cash or investments outside wrappers.</li>
+            <li><strong>6 April 2029 — Salary Sacrifice NI Cap (£2,000/yr):</strong> Under HMRC's <a href="https://www.gov.uk/government/publications/changes-to-salary-sacrifice-for-pensions-from-april-2029/changes-to-salary-sacrifice-for-pensions-from-april-2029" target="_blank" rel="noopener noreferrer">April 2029 pension salary sacrifice reform</a>, employee contributions above £2,000/yr lose Class 1 NI exemption (narrowing the gap between Salary Sacrifice and SIPPs/Net Pay), while Income Tax relief stays intact.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Why doesn't £10,000 net pay buy £26,316 gross pension at a £120,000 salary?</summary>
+            <p>Because the 62% England/Wales/NI taper band ends at £100,000. On a £120,000 salary, the first £20,000 gross sacrificed gets 62% relief and uses up £7,600 of net pay. The remaining £2,400 of net pay sits inside the 42% band (40% IT + 2% NI), buying £2,400 ÷ 0.58 = <strong>£4,138</strong> gross. Combined total: <strong>£24,138</strong> gross (58.6% blended relief), not £26,316.</p>
+          </details>
+          <details>
+            <summary>When does a Stocks &amp; Shares ISA beat a Pension purely on after-tax value?</summary>
+            <p>An ISA wins mathematically whenever your effective withdrawal tax rate exceeds your upfront effective tax relief rate. For example, a Basic Rate taxpayer (£40,000 salary) using Salary Sacrifice (28% upfront relief) who later withdraws at Higher Rate (30% effective tax with 25% tax-free cash intact) finishes with <strong>£99,233</strong> in an ISA versus <strong>£96,476</strong> in a Pension over 20 years—an ISA win of £2,756 plus anytime liquidity.</p>
+          </details>
+          <details>
+            <summary>How does the £268,275 Lump Sum Allowance (LSA) change the 15% withdrawal tax rule of thumb?</summary>
+            <p>Once your cumulative tax-free lump sums across all pensions hit £268,275, every extra pound withdrawn is 100% taxable as ordinary income rather than 75% taxable. In our worked example with a £750,000 existing pot exhausting the entire LSA, effective drawdown tax jumps from 15.00% to <strong>22.79%</strong> even before entering Higher Rate tax.</p>
+          </details>
+          <details>
+            <summary>Does the April 2027 savings tax increase change Stocks &amp; Shares ISA taxes?</summary>
+            <p>No. Starting 6 April 2027, UK tax rates on taxable (non-ISA) savings interest and property income are legislated to rise to 24%, 44%, and 49% (+4pp vs. 2026/27 standard 20%/40%/45% rates, following Budget 2025's initial +2pp and Budget 2026's further +2pp). Investments held inside Stocks &amp; Shares ISAs remain completely tax-free on growth, dividends, and withdrawals—making tax-free wrappers relatively more valuable compared to taxable accounts.</p>
+          </details>
+        </div>
+
+        <h3>Sources &amp; Official References</h3>
+        <ul>
+          <li><strong>GOV.UK / HMRC.</strong> <a href="https://www.gov.uk/income-tax-rates" target="_blank" rel="noopener noreferrer">"Income Tax rates and Personal Allowances: Current rates and allowances."</a> 2026/27 UK bands and Personal Allowance taper.</li>
+          <li><strong>mygov.scot.</strong> <a href="https://www.mygov.scot/scottish-income-tax/current-income-tax-rates" target="_blank" rel="noopener noreferrer">"Current rates - 6 April 2026 to 5 April 2027."</a> Official Scottish Income Tax rates and thresholds.</li>
+          <li><strong>GOV.UK / HMRC.</strong> <a href="https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates" target="_blank" rel="noopener noreferrer">"Pension schemes rates."</a> £60,000 Annual Allowance and £268,275 Lump Sum Allowance.</li>
+          <li><strong>GOV.UK / HMRC.</strong> <a href="https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief" target="_blank" rel="noopener noreferrer">"Tax on your private pension contributions: Tax relief."</a> Relief at Source vs. Net Pay mechanics.</li>
+          <li><strong>GOV.UK.</strong> <a href="https://www.gov.uk/individual-savings-accounts" target="_blank" rel="noopener noreferrer">"Individual Savings Accounts (ISAs): Overview."</a> £20,000 annual ISA allowance and tax-free wrapper rules.</li>
+          <li><strong>GOV.UK.</strong> <a href="https://www.gov.uk/lifetime-isa" target="_blank" rel="noopener noreferrer">"Lifetime ISA: Overview."</a> £4,000 cap, 25% bonus, £450,000 first-home limit, age 60 access, and 25% withdrawal charge.</li>
+          <li><strong>GOV.UK / HMRC.</strong> <a href="https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-and-dividend-income" target="_blank" rel="noopener noreferrer">"Changes to tax rates for property, savings and dividend income."</a> April 2027 savings and property rate increases (to 24%/44%/49%).</li>
+          <li><strong>GOV.UK / HMRC.</strong> <a href="https://www.gov.uk/government/publications/changes-to-salary-sacrifice-for-pensions-from-april-2029/changes-to-salary-sacrifice-for-pensions-from-april-2029" target="_blank" rel="noopener noreferrer">"Changes to salary sacrifice for pensions from April 2029."</a> £2,000/yr NI exemption cap policy note.</li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="related-box">
+      <h2>Related Tools &amp; Guides</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/uk/pension-vs-isa/">
+          <strong>UK Pension vs. ISA <span style="white-space:nowrap;">Calculator &rarr;</span></strong>
+          <span>Test your salary, horizon, LISA mix, LSA cap, and Age 57 bridge in real time.</span>
+        </a>
+        <a class="related-card" href="/guides/uk-100k-tax-trap-math/">
+          <strong>UK £100k Tax Trap <span style="white-space:nowrap;">Guide &rarr;</span></strong>
+          <span>Full algebraic proof of the 62% vs. 69.5% taper band, Student Loans, and childcare cliff.</span>
+        </a>
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE Retirement <span style="white-space:nowrap;">Simulator &rarr;</span></strong>
+          <span>Switch currency to GBP (£) to model total FI portfolio targets and early-retirement timelines.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> Modeling assumes constant investment returns, unchanged real 2026/27 HMRC/Scottish tax bands, and even real drawdown across your retirement horizon. Actual results depend on market returns, future tax legislation, protected pension ages, and estate/inheritance tax rules. Not regulated UK financial or tax advice.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/uk/">UK Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

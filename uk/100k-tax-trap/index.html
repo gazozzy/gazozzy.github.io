@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" href="/favicon.ico" />
+  <title>UK £100k Tax Trap &amp; Pension Salary Sacrifice Calculator (2026/27)</title>
+  <meta name="description" content="Calculate the UK 2026/27 £100k tax trap marginal rate (62% England/Wales/NI, 69.5% Scotland), compare Salary Sacrifice vs. SIPP Relief at Source vs. Net Pay, and model Student Loans, HICBC, and the childcare cliff edge." />
+  <link rel="canonical" href="https://usefinmath.com/uk/100k-tax-trap/" />
+  <meta property="og:title" content="UK £100k Tax Trap &amp; Pension Salary Sacrifice Calculator (2026/27) — FinMath Tools" />
+  <meta property="og:description" content="Exact 2026/27 HMRC and Scottish Income Tax engine showing Personal Allowance taper, 62% vs 69.5% traps, Salary Sacrifice vs SIPP vs Net Pay, Student Loans, HICBC, and England childcare cliff math." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://usefinmath.com/uk/100k-tax-trap/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "UK £100k Tax Trap & Pension Salary Sacrifice Calculator (2026/27)",
+    "url": "https://usefinmath.com/uk/100k-tax-trap/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Compute exact 2026/27 UK and Scottish Income Tax, Personal Allowance taper between £100,000 and £125,140, Class 1 National Insurance, Student Loans, HICBC, childcare cliff edge, and pension Salary Sacrifice vs. Relief at Source vs. Net Pay outcomes."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is the effective marginal tax rate 62% in England but 69.5% in Scotland between £100,000 and £125,140?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Once Adjusted Net Income exceeds £100,000, your £12,570 Personal Allowance shrinks by £1 for every £2 earned until it reaches £0 at £125,140. In England, Wales, and Northern Ireland, each lost £1 of allowance pushes £1 into the 40% Higher Rate band (adding 20% effective tax per extra £1 earned): 40% + 20% + 2% Employee NI = 62%. In Scotland, the £100,000–£125,140 slice sits in the 45% Advanced Rate band, so losing £1 of allowance costs 45p (22.5% per extra £1 earned): 45% + 22.5% + 2% Employee NI = 69.5%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Salary Sacrifice, Relief at Source (SIPP), and Workplace Net Pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All three methods can lower Adjusted Net Income to restore your Personal Allowance, HICBC, and childcare eligibility. Salary Sacrifice contractually reduces gross pay before Income Tax, Class 1 National Insurance (2% above £50,270 / 8% below), and PAYE Student Loan deductions, and may allow your employer to pass on part of its 15% Employer NI saving. Relief at Source (personal SIPPs) deducts contributions after tax, adds 20% basic-rate tax relief automatically (even for non-taxpayers), and requires claiming extra Higher/Advanced/Top relief via HMRC or Self Assessment. Workplace Net Pay deducts before Income Tax (so higher-rate relief is automatic) but does not reduce NI or Student Loans; low earners below £12,570 receive HMRC's post-year-end Low Earner's Pension Payment top-up from 2024/25 onwards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the £100,000 childcare cliff edge work across the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If either parent's individual Adjusted Net Income exceeds £100,000 in a tax year (not combined household income), the household loses eligibility for UK-wide Tax-Free Childcare (up to £2,000 per child per year, or £4,000 disabled) and England's 30 hours funded childcare for working parents (children aged 9 months to school age). Devolved funded-hours schemes in Scotland, Wales, and Northern Ireland follow separate rules. Dropping Adjusted Net Income back to £100,000 via pension contributions or Gift Aid restores eligibility."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When does the Tapered Annual Allowance reduce the £60,000 pension limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In 2026/27, the standard £60,000 Annual Allowance only tapers if BOTH conditions are met: Threshold Income exceeds £200,000 AND Adjusted Income exceeds £260,000. Once both apply, the allowance drops by £1 for every £2 of Adjusted Income above £260,000, down to a minimum of £10,000 at £360,000. Post-July 2015 salary sacrifice contributions are added back into Threshold Income."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the April 2029 Salary Sacrifice NI cap changes included in this 2026/27 calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This calculator models current 2026/27 statutory HMRC and Scottish Income Tax law (6 April 2026 – 5 April 2027). Under the National Insurance Contributions (Employer Pensions Contributions) Act 2026, starting 6 April 2029 the Class 1 NI exemption for employee pension salary sacrifice is capped at £2,000 per tax year; amounts sacrificed above £2,000 will incur both Employee and Employer NI, though full Income Tax relief and Adjusted Net Income reduction remain intact."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    header { margin-bottom: 22px; }
+    .uk-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 28px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    input:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 15px 0; }
+    .section-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .inline-action-row { display: flex; gap: 8px; align-items: center; }
+    .inline-action-row input { flex: 1 1 auto; }
+    .btn-ghost {
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); }
+    .fixed-cur-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .hero-result .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.9rem; font-weight: 800; color: var(--accent); margin-top: 4px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .hero-result .sub { font-size: 0.87rem; color: var(--accent-2); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 440px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; }
+    .stat-box .s-label { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .warn-box strong { color: var(--warn); }
+    .warn-box ul { margin: 4px 0 0 18px; }
+    .warn-box li { margin-bottom: 4px; }
+    .warn-box li:last-child { margin-bottom: 0; }
+    .table-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin: 14px 0 6px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .row-highlight { background: rgba(56, 189, 248, 0.09); font-weight: 700; }
+    .row-total { background: var(--card-2); font-weight: 700; }
+    .good { color: var(--accent-2); }
+    .warn-txt { color: var(--warn); }
+    .bad { color: var(--danger); }
+
+    /* Educational & Editorial Sections */
+    .content-section { margin-top: 24px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1rem; margin-top: 16px; margin-bottom: 8px; color: var(--accent); }
+    .content-section p { color: var(--muted); font-size: 0.93rem; margin-bottom: 11px; }
+    .content-section ul { color: var(--muted); font-size: 0.91rem; margin: 0 0 12px 20px; }
+    .content-section li { margin-bottom: 6px; }
+    .content-section strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .formula-bar p { font-size: 0.83rem; margin-bottom: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+    .mini-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .mini-card h3 { margin-top: 0; font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
+    .mini-card p { font-size: 0.86rem; margin-bottom: 0; }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block; background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; text-decoration: none !important; transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details.faq-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    details.faq-item summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--text); }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.89rem; }
+    .disclaimer {
+      margin-top: 22px; padding: 13px 16px; background: var(--card-2);
+      border: 1px solid var(--border); border-radius: 10px; font-size: 0.82rem; color: var(--muted);
+    }
+    .disclaimer strong { color: var(--text); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+    /* Mobile overflow guard */
+    .grid > *, .card, .form-group, .row-2 > *, .inline-action-row > * { min-width: 0; }
+    input, select { min-width: 0; max-width: 100%; }
+    .table-wrap, .formula-bar { max-width: 100%; }
+    @media (max-width: 480px) {
+      .card { padding: 15px; }
+      .row-2 { grid-template-columns: 1fr; }
+      .inline-action-row { flex-direction: column; align-items: stretch; }
+      header h1 { font-size: 1.42rem; }
+      .hero-result .value { font-size: 1.6rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQE95L0BQ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQE95L0BQ5');
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/uk/">UK Tools</a>
+      <span>/</span>
+      <span>£100k Tax Trap Calculator</span>
+    </nav>
+
+    <header>
+      <span class="uk-kicker">UK · 2026/27 Tax Year · Fixed GBP (£)</span>
+      <h1>UK £100k Tax Trap &amp; Pension Salary Sacrifice Calculator</h1>
+      <p>Model the exact 2026/27 Personal Allowance taper (62% England/Wales/NI vs. 69.5% Scotland), compare Salary Sacrifice against SIPP Relief at Source and Workplace Net Pay, and include Student Loans, HICBC, and the childcare cliff edge.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Income &amp; Pension Inputs</span>
+          <span class="fixed-cur-badge">GBP (£) · HMRC</span>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2026-27","region":"ruk","grossSalary":120000,"otherTaxable":0,"contribMethod":"salary_sacrifice","pensionContrib":20000,"employerNiShare":0,"studentLoan":"none","postgradLoan":"no","childBenefitChildren":0,"childcareActive":"no","childcareValue":7500,"employerBasePension":0,"giftAidNet":0}'>England £120k (62%)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2026-27","region":"ruk","grossSalary":115000,"otherTaxable":0,"contribMethod":"salary_sacrifice","pensionContrib":15000,"employerNiShare":0,"studentLoan":"none","postgradLoan":"no","childBenefitChildren":0,"childcareActive":"yes","childcareValue":7500,"employerBasePension":0,"giftAidNet":0}'>£115k + Childcare</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2026-27","region":"scotland","grossSalary":120000,"otherTaxable":0,"contribMethod":"salary_sacrifice","pensionContrib":20000,"employerNiShare":0,"studentLoan":"none","postgradLoan":"no","childBenefitChildren":0,"childcareActive":"no","childcareValue":7500,"employerBasePension":0,"giftAidNet":0}'>Scotland £120k (69.5%)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"taxYear":"2026-27","region":"ruk","grossSalary":75000,"otherTaxable":0,"contribMethod":"salary_sacrifice","pensionContrib":15000,"employerNiShare":0,"studentLoan":"none","postgradLoan":"no","childBenefitChildren":2,"childcareActive":"no","childcareValue":7500,"employerBasePension":0,"giftAidNet":0}'>£75k + 2 Kids (HICBC)</button>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="taxYear">Tax Year (HMRC)</label>
+            <select id="taxYear">
+              <option value="2026-27">2026/27 (6 Apr 2026 – 5 Apr 2027)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="region">Tax Regime <button type="button" class="ux-tip-btn" aria-label="About UK tax regimes" aria-expanded="false" data-tip="England, Wales, and Northern Ireland share HMRC Income Tax bands (40% Higher, 45% Additional). Scotland uses separate mygov.scot bands (42% Higher, 45% Advanced over £75,000, 48% Top over £125,140), creating a 69.5% taper trap.">?</button></label>
+            <select id="region">
+              <option value="ruk">England, Wales &amp; NI</option>
+              <option value="scotland">Scotland (mygov.scot)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="grossSalary">Gross Annual Salary (£)</label>
+            <input type="number" id="grossSalary" value="120000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="otherTaxable">Other Taxable Income (£) <button type="button" class="ux-tip-btn" aria-label="About other taxable income" aria-expanded="false" data-tip="Cash bonuses, savings interest above your Personal Savings Allowance, dividends, or taxable rental profit. Gross Salary is NOT the same as Adjusted Net Income—all taxable income counts toward the £100k taper and £60k HICBC thresholds.">?</button></label>
+            <input type="number" id="otherTaxable" value="0" min="0" step="500" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Pension Contribution Escape Plan</div>
+
+        <div class="form-group">
+          <label for="contribMethod">Contribution Method <button type="button" class="ux-tip-btn" aria-label="About pension contribution methods" aria-expanded="false" data-tip="Salary Sacrifice reduces Income Tax, Employee NI, and PAYE Student Loan repayments. Relief at Source (personal SIPP) adds 20% automatically—even below £12,570—and you claim extra Higher/Advanced relief from HMRC. Workplace Net Pay deducts before Income Tax without reducing NI or Student Loans; HMRC sends a separate top-up if income falls below £12,570.">?</button></label>
+          <select id="contribMethod">
+            <option value="salary_sacrifice">Salary Sacrifice (Tax + NI + SL savings)</option>
+            <option value="relief_at_source">Relief at Source / SIPP (20% auto + reclaim)</option>
+            <option value="net_pay">Workplace Net Pay (Before IT, no NI saving)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pensionContrib">Gross Annual Pension Contribution (£) <button type="button" class="ux-tip-btn" aria-label="About gross pension contribution" aria-expanded="false" data-tip="Total gross amount added before any Employer NI rebate. For Relief at Source (SIPP), enter the grossed-up target (e.g. £20,000 gross means you transfer £16,000 cash and the provider claims £4,000 from HMRC).">?</button></label>
+          <div class="inline-action-row">
+            <input type="number" id="pensionContrib" value="20000" min="0" step="500" />
+            <button type="button" class="btn-ghost" id="btn-escape-100k">Fill £100k Escape</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="employerNiShare">Employer NI Saving Passed to Pension (%) <button type="button" class="ux-tip-btn" aria-label="About Employer NI sharing" aria-expanded="false" data-tip="In 2026/27, employers pay 15% Class 1 Employer NI above £5,000. Under Salary Sacrifice, some employers share part or all of the 15% NI saving as an extra pension contribution (enter 0% to 100%).">?</button></label>
+          <input type="number" id="employerNiShare" value="0" min="0" max="100" step="5" />
+        </div>
+
+        <details class="ux-adv">
+          <summary>
+            <span class="ux-adv-title">Advanced: Student Loans, HICBC, Childcare &amp; AA</span>
+            <span class="ux-adv-summary" id="adv-summary-text">No SL · No CB/Childcare · AA £60k</span>
+            <span class="ux-adv-mod">0 customized</span>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="studentLoan">Student Loan Plan (9%)</label>
+                <select id="studentLoan">
+                  <option value="none">None</option>
+                  <option value="plan1">Plan 1 (&gt; £26,900)</option>
+                  <option value="plan2">Plan 2 (&gt; £29,385)</option>
+                  <option value="plan4">Plan 4 Scotland (&gt; £33,795)</option>
+                  <option value="plan5">Plan 5 (&gt; £25,000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="postgradLoan">Postgraduate Loan (6%)</label>
+                <select id="postgradLoan">
+                  <option value="no">No</option>
+                  <option value="yes">Yes (&gt; £21,000)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="childBenefitChildren">Child Benefit Children (HICBC) <button type="button" class="ux-tip-btn" aria-label="About HICBC" aria-expanded="false" data-tip="2026/27 rates: £27.05/wk eldest child + £17.90/wk each additional child. HICBC claws back 1% per full £200 of Adjusted Net Income over £60,000, reaching 100% at £80,000.">?</button></label>
+              <select id="childBenefitChildren">
+                <option value="0">0 children (off)</option>
+                <option value="1">1 child (£1,407/yr)</option>
+                <option value="2">2 children (£2,337/yr)</option>
+                <option value="3">3 children (£3,268/yr)</option>
+                <option value="4">4 children (£4,199/yr)</option>
+                <option value="5">5 children (£5,130/yr)</option>
+              </select>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="childcareActive">Childcare £100k Cliff <button type="button" class="ux-tip-btn" aria-label="About UK childcare £100k cliff" aria-expanded="false" data-tip="Lost entirely if EITHER parent's individual Adjusted Net Income exceeds £100,000 (not household income). Covers UK-wide Tax-Free Childcare (up to £2k/child) plus England's 30h funded childcare for working parents (Scotland, Wales & NI operate separate funded-hours rules).">?</button></label>
+                <select id="childcareActive">
+                  <option value="no">Off / Not eligible</option>
+                  <option value="yes">Yes (England 30h + TFC)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="childcareValue">Annual Childcare Value (£)</label>
+                <input type="number" id="childcareValue" value="7500" min="0" max="40000" step="250" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label for="employerBasePension">Base Employer Pension (£) <button type="button" class="ux-tip-btn" aria-label="About employer base pension" aria-expanded="false" data-tip="Contractual employer contribution outside your employee contribution above. Added to check the £60,000 Annual Allowance and Tapered AA (Threshold > £200k AND Adjusted > £260k).">?</button></label>
+                <input type="number" id="employerBasePension" value="0" min="0" step="500" />
+              </div>
+              <div class="form-group">
+                <label for="giftAidNet">Gift Aid Charity Paid (£ net) <button type="button" class="ux-tip-btn" aria-label="About Gift Aid" aria-expanded="false" data-tip="Net cash donated under Gift Aid. Charities claim 25% top-up, so HMRC deducts 1.25× this figure from Adjusted Net Income and extends your tax bands.">?</button></label>
+                <input type="number" id="giftAidNet" value="0" min="0" step="100" />
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="hero-result" data-sticky-label="Net Cost">
+          <div class="label" id="hero-label">True Net Take-Home Cost of Your Pension Contribution</div>
+          <div class="value" id="hero-value">£0</div>
+          <div class="sub" id="hero-sub">Calculating 2026/27 HMRC &amp; NI figures…</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Baseline Top Marginal Rate</div>
+            <div class="s-val" id="stat-marginal">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Total Added to Pension</div>
+            <div class="s-val good" id="stat-pension-in">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Effective Relief Captured</div>
+            <div class="s-val" id="stat-relief" style="color:var(--accent);">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Personal Allowance (After)</div>
+            <div class="s-val" id="stat-pa">£12,570</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="insight-box"></div>
+        <div class="warn-box" id="guardrail-box" hidden></div>
+
+        <div class="table-label">Before vs. After Contribution (Annual GBP)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>No Extra Pension</th>
+                <th>With Contribution</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+
+        <div class="table-label">All 3 Methods Compared (Same Gross Contribution)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Total Into Pot</th>
+                <th>Net Cash Cost</th>
+                <th>Relief %</th>
+              </tr>
+            </thead>
+            <tbody id="methods-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>How the 2026/27 UK £100k Tax Trap Math Works</h2>
+      <p>
+        Across the entire UK, the standard tax-free <strong>Personal Allowance (£12,570)</strong> shrinks by <strong>£1 for every £2</strong> of Adjusted Net Income above <strong>£100,000</strong>, hitting £0 at exactly <strong>£125,140</strong>. Because your lower tax band widths stay fixed while your tax-free allowance disappears, every lost £1 of allowance exposes £1 of previously untaxed earnings to your top marginal rate in that slice.
+      </p>
+
+      <div class="formula-bar">
+        <code>Personal Allowance = max(0, £12,570 − max(0, ANI − £100,000) ÷ 2)</code>
+        <code>England / Wales / NI (£100k–£125,140): 40% + (0.5 × 40%) + 2% Employee NI = 62.0%</code>
+        <code>Scotland (£100k–£125,140): 45% + (0.5 × 45%) + 2% Employee NI = 69.5%</code>
+        <p>Add a 9% undergraduate Student Loan (71.0% / 78.5%) and a 6% Postgraduate Loan (77.0% / 84.5%) under PAYE, or lose thousands outright at the £100,000 childcare cliff edge.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h3>Gross Salary ≠ Adjusted Net Income (ANI)</h3>
+          <p>HMRC tests the £100,000 Personal Allowance taper, £60,000–£80,000 HICBC, and £100,000 childcare limit against <strong>Adjusted Net Income</strong>—which includes bonuses, taxable savings interest, dividends, and rental profits, minus gross Relief at Source/Net Pay pension contributions and grossed-up Gift Aid (1.25× cash paid).</p>
+        </div>
+        <div class="mini-card">
+          <h3>Salary Sacrifice vs. April 2029 Law</h3>
+          <p>This calculator models current <strong>2026/27</strong> law (full Class 1 NI exemption on pension Salary Sacrifice). From <strong>6 April 2029</strong>, the NI exemption on employee salary sacrifice will be capped at £2,000/yr—amounts above £2,000 will incur Employee &amp; Employer NI, while Income Tax relief and ANI reduction stay intact.</p>
+        </div>
+      </div>
+
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>The UK £100k Tax Trap Math: Deep Dive</strong>
+          Full algebraic breakdown of England (62%) vs. Scotland (69.5%), childcare cliff break-even salaries, Student Loan stacking, and 3-method escape formulas.
+        </div>
+        <a class="guide-callout-link" href="/guides/uk-100k-tax-trap-math/">Read the full mathematical deep dive &rarr;</a>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>2026/27 Key Guardrails &amp; Statutory Notes</h2>
+      <ul>
+        <li><strong>Annual Allowance &amp; Tapered AA:</strong> Standard limit is <strong>£60,000</strong>. Tapering down to £10,000 applies <em>only</em> when <strong>both</strong> Threshold Income &gt; £200,000 <strong>and</strong> Adjusted Income &gt; £260,000.</li>
+        <li><strong>National Living Wage (NLW) Floor:</strong> From 1 April 2026, NLW for age 21+ is <strong>£12.71/hr</strong> (~£24,785/yr at 37.5 hrs/wk). Salary Sacrifice cannot legally drop contractual cash pay below statutory minimum wage.</li>
+        <li><strong>Childcare Eligibility Scope:</strong> The 30 hours working-parents funded entitlement is <strong>England-specific</strong> (Scotland, Wales, and Northern Ireland have separate devolved schemes). Tax-Free Childcare applies UK-wide. Both test each parent's individual ANI separately—not household income.</li>
+        <li><strong>Low-Earner Net Pay Top-Up:</strong> Since 2024/25, HMRC automatically issues direct tax-free <em>Low Earner's Pension Payments</em> to non-taxpayers in Workplace Net Pay schemes so they receive the same 20% basic-rate boost as Relief at Source members.</li>
+      </ul>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why is the effective marginal tax rate 62% in England but 69.5% in Scotland between £100,000 and £125,140?</summary>
+          <p>Once Adjusted Net Income exceeds £100,000, your £12,570 Personal Allowance shrinks by £1 for every £2 earned until it reaches £0 at £125,140. In England, Wales, and Northern Ireland, each lost £1 of allowance pushes £1 into the 40% Higher Rate band (adding 20% effective tax per extra £1 earned): 40% + 20% + 2% Employee NI = 62%. In Scotland, the £100,000–£125,140 slice sits in the 45% Advanced Rate band, so losing £1 of allowance costs 45p (22.5% per extra £1 earned): 45% + 22.5% + 2% Employee NI = 69.5%.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between Salary Sacrifice, Relief at Source (SIPP), and Workplace Net Pay?</summary>
+          <p>All three methods can lower Adjusted Net Income to restore your Personal Allowance, HICBC, and childcare eligibility. Salary Sacrifice contractually reduces gross pay before Income Tax, Class 1 National Insurance (2% above £50,270 / 8% below), and PAYE Student Loan repayments, and may allow your employer to pass on part of its 15% Employer NI saving. Relief at Source (personal SIPPs) deducts contributions after tax, adds 20% basic-rate tax relief automatically (even for non-taxpayers), and requires claiming extra Higher/Advanced/Top relief via HMRC or Self Assessment. Workplace Net Pay deducts before Income Tax (so higher-rate relief is automatic) but does not reduce NI or Student Loans; low earners below £12,570 receive HMRC's post-year-end Low Earner's Pension Payment top-up from 2024/25 onwards.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the £100,000 childcare cliff edge work across the UK?</summary>
+          <p>If either parent's individual Adjusted Net Income exceeds £100,000 in a tax year (not combined household income), the household loses eligibility for UK-wide Tax-Free Childcare (up to £2,000 per child per year, or £4,000 disabled) and England's 30 hours funded childcare for working parents (children aged 9 months to school age). Devolved funded-hours schemes in Scotland, Wales, and Northern Ireland follow separate rules. Dropping Adjusted Net Income back to £100,000 via pension contributions or Gift Aid restores eligibility.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When does the Tapered Annual Allowance reduce the £60,000 pension limit?</summary>
+          <p>In 2026/27, the standard £60,000 Annual Allowance only tapers if BOTH conditions are met: Threshold Income exceeds £200,000 AND Adjusted Income exceeds £260,000. Once both apply, the allowance drops by £1 for every £2 of Adjusted Income above £260,000, down to a minimum of £10,000 at £360,000. Post-July 2015 salary sacrifice contributions are added back into Threshold Income.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are the April 2029 Salary Sacrifice NI cap changes included in this 2026/27 calculator?</summary>
+          <p>No. This calculator models current 2026/27 statutory HMRC and Scottish Income Tax law (6 April 2026 – 5 April 2027). Under the National Insurance Contributions (Employer Pensions Contributions) Act 2026, starting 6 April 2029 the Class 1 NI exemption for employee pension salary sacrifice is capped at £2,000 per tax year; amounts sacrificed above £2,000 will incur both Employee and Employer NI, though full Income Tax relief and Adjusted Net Income reduction remain intact.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/uk/pension-vs-isa/">
+          <strong>UK Pension vs. ISA &rarr;</strong>
+          <span>Compare Same Net Cost pension contributions against Stocks &amp; Shares ISA, LISA, and Age 57 FIRE bridges.</span>
+        </a>
+        <a class="related-card" href="/uk/">
+          <strong>UK Finance Tools Hub &rarr;</strong>
+          <span>Browse all UK 2026/27 HMRC calculators, Scottish tax references, and guides in one place.</span>
+        </a>
+        <a class="related-card" href="/salary-calculator/">
+          <strong>Salary &amp; Savings Rate &rarr;</strong>
+          <span>Convert between hourly, monthly, and annual take-home pay and track your net savings rate.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> Calculations use statutory 2026/27 HMRC, mygov.scot, and UK student loan rates for educational modeling only. Results exclude unused Annual Allowance carry-forward, Benefits in Kind, Employment Allowance, Scottish/Welsh/NI devolved childcare variations, and personal Self Assessment adjustments. Not regulated financial or tax advice.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/uk/">UK Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const TAX_YEARS = {
+      "2026-27": {
+        label: "2026/27",
+        paFull: 12570,
+        paTaperStart: 100000,
+        paTaperEnd: 125140,
+        niEmployeePT: 12570,
+        niEmployeeUEL: 50270,
+        niEmployeeMain: 0.08,
+        niEmployeeUpper: 0.02,
+        niEmployerST: 5000,
+        niEmployerRate: 0.15,
+        nlwAnnual375: 12.71 * 37.5 * 52, // £24,784.50
+        aaFull: 60000,
+        aaThresholdLimit: 200000,
+        aaAdjustedLimit: 260000,
+        aaMin: 10000,
+        cbFirstWk: 27.05,
+        cbAddWk: 17.90,
+        hicbcStart: 60000,
+        hicbcStep: 200,
+        childcareCap: 100000,
+        studentLoans: {
+          none: { threshold: Infinity, rate: 0, label: "None" },
+          plan1: { threshold: 26900, rate: 0.09, label: "Plan 1" },
+          plan2: { threshold: 29385, rate: 0.09, label: "Plan 2" },
+          plan4: { threshold: 33795, rate: 0.09, label: "Plan 4" },
+          plan5: { threshold: 25000, rate: 0.09, label: "Plan 5" }
+        },
+        postgradLoan: { threshold: 21000, rate: 0.06 },
+        ruk: [
+          { rate: 0.20, width: 37700, extendStart: false },
+          { rate: 0.40, width: 125140 - 37700, extendStart: true },
+          { rate: 0.45, width: Infinity, extendStart: true }
+        ],
+        scotland: [
+          { rate: 0.19, width: 3967, extendStart: false },
+          { rate: 0.20, width: 12989, extendStart: false },
+          { rate: 0.21, width: 14136, extendStart: true },
+          { rate: 0.42, width: 31338, extendStart: true },
+          { rate: 0.45, width: 62710, extendStart: true },
+          { rate: 0.48, width: Infinity, extendStart: true }
+        ]
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function gbp(val, showSign = false) {
+      if (!Number.isFinite(val)) return "£0";
+      const abs = Math.abs(val);
+      const rounded = Math.round(abs);
+      const str = "£" + rounded.toLocaleString("en-GB");
+      if (val < -0.49) return "−" + str;
+      if (showSign && val > 0.49) return "+" + str;
+      return str;
+    }
+
+    function calcEmployeeNI(salary, cfg) {
+      const s = Math.max(0, salary);
+      const mainSlice = Math.max(0, Math.min(s, cfg.niEmployeeUEL) - cfg.niEmployeePT);
+      const upperSlice = Math.max(0, s - cfg.niEmployeeUEL);
+      return mainSlice * cfg.niEmployeeMain + upperSlice * cfg.niEmployeeUpper;
+    }
+
+    function calcEmployerNI(salary, cfg) {
+      const s = Math.max(0, salary);
+      return Math.max(0, s - cfg.niEmployerST) * cfg.niEmployerRate;
+    }
+
+    function calcStudentLoanAnnual(salary, planKey, hasPostgrad, cfg) {
+      const s = Math.max(0, salary);
+      const plan = cfg.studentLoans[planKey] || cfg.studentLoans.none;
+      let total = Math.max(0, s - plan.threshold) * plan.rate;
+      if (hasPostgrad) {
+        total += Math.max(0, s - cfg.postgradLoan.threshold) * cfg.postgradLoan.rate;
+      }
+      return total;
+    }
+
+    function calcIncomeTaxWithBands(grossNonSac, rasGross, giftAidGross, region, cfg) {
+      const ani = Math.max(0, grossNonSac - rasGross - giftAidGross);
+      const pa = Math.max(0, cfg.paFull - Math.max(0, ani - cfg.paTaperStart) / 2);
+      const taxable = Math.max(0, grossNonSac - pa);
+      const ext = Math.max(0, rasGross + giftAidGross);
+
+      const bands = region === "scotland" ? cfg.scotland : cfg.ruk;
+      let remaining = taxable;
+      let tax = 0;
+      let extendedApplied = false;
+
+      for (let i = 0; i < bands.length; i++) {
+        if (remaining <= 0) break;
+        const b = bands[i];
+        let width = b.width;
+        // Extend Basic Rate upper limit (UK: 20% index 0; Scotland: 20% index 1)
+        if (!extendedApplied && ((region === "ruk" && i === 0) || (region === "scotland" && i === 1))) {
+          width += ext;
+          extendedApplied = true;
+        }
+        const slice = Math.min(remaining, width);
+        tax += slice * b.rate;
+        remaining -= slice;
+      }
+
+      return { ani, pa, taxable, tax };
+    }
+
+    function calcChildBenefit(ani, children, cfg) {
+      if (children <= 0) return { gross: 0, hicbc: 0, kept: 0, pctClawback: 0 };
+      const gross = (cfg.cbFirstWk + (children - 1) * cfg.cbAddWk) * 52;
+      const pct = Math.min(100, Math.floor(Math.max(0, ani - cfg.hicbcStart) / cfg.hicbcStep));
+      const hicbc = gross * (pct / 100);
+      return { gross, hicbc, kept: gross - hicbc, pctClawback: pct };
+    }
+
+    function evaluateScenario(opts, cfg) {
+      const salary = Math.max(0, opts.grossSalary);
+      const other = Math.max(0, opts.otherTaxable);
+      const totalGross = salary + other;
+      const giftAidNet = Math.max(0, opts.giftAidNet);
+      const giftAidGross = giftAidNet * 1.25;
+      const rawPension = Math.max(0, opts.pensionContrib);
+
+      // Cap salary-side reduction at grossSalary for Salary Sacrifice & Net Pay
+      const effectiveGrossPension = (opts.method === "salary_sacrifice" || opts.method === "net_pay")
+        ? Math.min(rawPension, salary)
+        : rawPension;
+
+      let postSacSalary = salary;
+      let grossNonSac = totalGross;
+      let rasGross = 0;
+      let niSalaryBase = salary;
+      let cashPaidToPension = 0;
+      let employerNiPassed = 0;
+      let employerNiSaved = 0;
+
+      if (opts.method === "salary_sacrifice") {
+        postSacSalary = Math.max(0, salary - effectiveGrossPension);
+        grossNonSac = postSacSalary + other;
+        niSalaryBase = postSacSalary;
+        employerNiSaved = calcEmployerNI(salary, cfg) - calcEmployerNI(postSacSalary, cfg);
+        employerNiPassed = employerNiSaved * (Math.max(0, Math.min(100, opts.employerNiShare)) / 100);
+        cashPaidToPension = 0; // already deducted from postSacSalary
+      } else if (opts.method === "net_pay") {
+        grossNonSac = Math.max(0, salary - effectiveGrossPension) + other;
+        niSalaryBase = salary;
+        cashPaidToPension = effectiveGrossPension;
+      } else {
+        // relief_at_source (SIPP)
+        grossNonSac = totalGross;
+        rasGross = effectiveGrossPension;
+        niSalaryBase = salary;
+        cashPaidToPension = effectiveGrossPension * 0.80;
+      }
+
+      const itRes = calcIncomeTaxWithBands(grossNonSac, rasGross, giftAidGross, opts.region, cfg);
+      const empNI = calcEmployeeNI(niSalaryBase, cfg);
+      const sl = calcStudentLoanAnnual(niSalaryBase, opts.studentLoan, opts.postgradLoan, cfg);
+      const cb = calcChildBenefit(itRes.ani, opts.childBenefitChildren, cfg);
+      const childcareEligible = opts.childcareActive && itRes.ani <= cfg.childcareCap;
+      const childcareKept = childcareEligible ? opts.childcareValue : 0;
+
+      const incomeBeforeCashPension = (opts.method === "salary_sacrifice" ? postSacSalary : salary) + other;
+      const netCash = incomeBeforeCashPension
+        - itRes.tax
+        - empNI
+        - sl
+        - cashPaidToPension
+        - giftAidNet
+        + cb.kept
+        + childcareKept;
+
+      const totalIntoPension = effectiveGrossPension + employerNiPassed;
+
+      // Tapered Annual Allowance dual test (HMRC PTM057100: Gift Aid does NOT reduce Threshold or Adjusted Income)
+      const thresholdIncome = Math.max(
+        0,
+        totalGross - (opts.method === "salary_sacrifice" ? 0 : effectiveGrossPension)
+      );
+      const adjustedIncome = Math.max(
+        0,
+        totalGross + opts.employerBasePension + employerNiPassed
+      );
+      const isAaTapered = thresholdIncome > cfg.aaThresholdLimit && adjustedIncome > cfg.aaAdjustedLimit;
+      const effectiveAA = isAaTapered
+        ? Math.max(cfg.aaMin, cfg.aaFull - (adjustedIncome - cfg.aaAdjustedLimit) / 2)
+        : cfg.aaFull;
+      const totalAaUsed = totalIntoPension + opts.employerBasePension;
+
+      return {
+        grossSalary: salary,
+        totalGross,
+        postSacSalary,
+        effectiveGrossPension,
+        rasGross,
+        ani: itRes.ani,
+        pa: itRes.pa,
+        taxable: itRes.taxable,
+        incomeTax: itRes.tax,
+        employeeNI: empNI,
+        studentLoan: sl,
+        cbGross: cb.gross,
+        hicbc: cb.hicbc,
+        cbKept: cb.kept,
+        hicbcPct: cb.pctClawback,
+        childcareEligible,
+        childcareKept,
+        netCash,
+        employerNiSaved,
+        employerNiPassed,
+        totalIntoPension,
+        thresholdIncome,
+        adjustedIncome,
+        isAaTapered,
+        effectiveAA,
+        totalAaUsed
+      };
+    }
+
+    function calcMarginalRateTopPound(opts, cfg) {
+      // Exact +£1 finite difference on continuous deductions (IT + NI + SL + PGL)
+      // plus smooth average HICBC slope (1% per £200 = cbGross / 20000) to avoid step-boundary spikes
+      const base = evaluateScenario({ ...opts, pensionContrib: 0, childcareActive: false, childBenefitChildren: 0 }, cfg);
+      const plus = evaluateScenario({ ...opts, pensionContrib: 0, childcareActive: false, childBenefitChildren: 0, grossSalary: opts.grossSalary + 1 }, cfg);
+      const keptDelta = plus.netCash - base.netCash;
+      let pct = Math.max(0, (1 - keptDelta) * 100);
+      if (opts.childBenefitChildren > 0 && base.ani >= cfg.hicbcStart && base.ani < cfg.hicbcStart + 20000) {
+        const cbAnnual = (cfg.cbFirstWk + (opts.childBenefitChildren - 1) * cfg.cbAddWk) * 52;
+        pct += (cbAnnual / 20000) * 100;
+      }
+      return pct;
+    }
+
+    function getInputs() {
+      return {
+        taxYear: $("taxYear").value,
+        region: $("region").value,
+        grossSalary: Math.max(0, parseFloat($("grossSalary").value) || 0),
+        otherTaxable: Math.max(0, parseFloat($("otherTaxable").value) || 0),
+        method: $("contribMethod").value,
+        pensionContrib: Math.max(0, parseFloat($("pensionContrib").value) || 0),
+        employerNiShare: Math.max(0, Math.min(100, parseFloat($("employerNiShare").value) || 0)),
+        studentLoan: $("studentLoan").value,
+        postgradLoan: $("postgradLoan").value === "yes",
+        childBenefitChildren: Math.max(0, parseInt($("childBenefitChildren").value, 10) || 0),
+        childcareActive: $("childcareActive").value === "yes",
+        childcareValue: Math.max(0, parseFloat($("childcareValue").value) || 0),
+        employerBasePension: Math.max(0, parseFloat($("employerBasePension").value) || 0),
+        giftAidNet: Math.max(0, parseFloat($("giftAidNet").value) || 0)
+      };
+    }
+
+    function updateAdvSummary(opts) {
+      const parts = [];
+      if (opts.studentLoan !== "none") parts.push(opts.studentLoan.replace("plan", "SL Plan "));
+      if (opts.postgradLoan) parts.push("PGL 6%");
+      if (opts.childBenefitChildren > 0) parts.push(opts.childBenefitChildren + " CB");
+      if (opts.childcareActive) parts.push("Childcare £" + Math.round(opts.childcareValue).toLocaleString("en-GB"));
+      if (opts.employerBasePension > 0) parts.push("Emp £" + Math.round(opts.employerBasePension).toLocaleString("en-GB"));
+      if (opts.giftAidNet > 0) parts.push("Gift Aid £" + Math.round(opts.giftAidNet).toLocaleString("en-GB"));
+      $("adv-summary-text").textContent = parts.length ? parts.join(" · ") : "No SL · No CB/Childcare · AA £60k";
+    }
+
+    function calculate() {
+      const opts = getInputs();
+      const cfg = TAX_YEARS[opts.taxYear];
+
+      $("employerNiShare").disabled = opts.method !== "salary_sacrifice";
+      $("childcareValue").disabled = !opts.childcareActive;
+      updateAdvSummary(opts);
+
+      const base = evaluateScenario({ ...opts, pensionContrib: 0 }, cfg);
+      const after = evaluateScenario(opts, cfg);
+      const marginalPct = calcMarginalRateTopPound(opts, cfg);
+
+      const netCost = base.netCash - after.netCash; // positive = take-home dropped; negative = actually gained cash (cliff edge!)
+      const effectiveReliefPct = after.totalIntoPension > 0
+        ? ((after.totalIntoPension - netCost) / after.totalIntoPension) * 100
+        : 0;
+
+      // Hero
+      if (after.totalIntoPension <= 0) {
+        $("hero-label").textContent = "No Extra Pension Contribution Entered";
+        $("hero-value").textContent = "£0 Net Cost";
+        $("hero-sub").textContent = `Baseline Net Cash: ${gbp(base.netCash)} · Top Marginal Rate: ${marginalPct.toFixed(1)}%`;
+        $("hero-sub").style.color = "var(--muted)";
+      } else if (netCost < 0) {
+        $("hero-label").textContent = "You Actually GAIN Take-Home Cash + Pension";
+        $("hero-value").textContent = `+${gbp(Math.abs(netCost))} Cash`;
+        $("hero-sub").textContent = `AND ${gbp(after.totalIntoPension)} added to your pension (${effectiveReliefPct.toFixed(1)}% effective boost)`;
+        $("hero-sub").style.color = "var(--accent-2)";
+      } else {
+        $("hero-label").textContent = "True Net Take-Home Cost of Your Pension Contribution";
+        $("hero-value").textContent = gbp(netCost);
+        $("hero-sub").textContent = `Buys ${gbp(after.totalIntoPension)} in your pension (${Math.max(0, (netCost / after.totalIntoPension) * 100).toFixed(1)}p per £1)`;
+        $("hero-sub").style.color = "var(--accent-2)";
+      }
+
+      $("stat-marginal").textContent = `${marginalPct.toFixed(1)}%`;
+      $("stat-marginal").style.color = marginalPct >= 60 ? "var(--danger)" : (marginalPct >= 42 ? "var(--warn)" : "var(--text)");
+      $("stat-pension-in").textContent = gbp(after.totalIntoPension);
+      $("stat-relief").textContent = after.totalIntoPension > 0 ? `${effectiveReliefPct.toFixed(1)}%` : "0.0%";
+      $("stat-pa").textContent = gbp(after.pa);
+      $("stat-pa").style.color = after.pa < cfg.paFull ? "var(--warn)" : "var(--accent-2)";
+
+      // Insight box
+      const giftAidGross = opts.giftAidNet * 1.25;
+      const escape100k = Math.max(0, opts.grossSalary + opts.otherTaxable - giftAidGross - cfg.paTaperStart);
+      if (base.ani > cfg.paTaperStart && base.ani <= cfg.paTaperEnd) {
+        const regName = opts.region === "scotland" ? "Scotland (67.5% IT + 2% NI = 69.5%)" : "England/Wales/NI (60% IT + 2% NI = 62.0%)";
+        $("insight-box").innerHTML = `<strong>Inside the £100k Tax Trap (${regName}):</strong> Your baseline Adjusted Net Income is <strong>${gbp(base.ani)}</strong>, cutting your Personal Allowance from £12,570 down to <strong>${gbp(base.pa)}</strong>. Contributing <strong>${gbp(escape100k)}</strong> gross restores your full Personal Allowance${opts.childcareActive ? " and saves your childcare entitlement" : ""}.`;
+      } else if (opts.childcareActive && !base.childcareEligible && after.childcareEligible) {
+        $("insight-box").innerHTML = `<strong>Childcare Cliff Restored:</strong> Your contribution lowered ANI from <strong>${gbp(base.ani)}</strong> to <strong>${gbp(after.ani)}</strong>, restoring <strong>${gbp(opts.childcareValue)}/yr</strong> of childcare support on top of tax and NI savings.`;
+      } else if (base.ani > cfg.paTaperEnd) {
+        $("insight-box").innerHTML = `<strong>Above £125,140 (PA Fully Tapered):</strong> Your baseline Personal Allowance is £0. You need <strong>${gbp(escape100k)}</strong> gross pension contribution to bring ANI back down to £100,000 and restore the full £12,570 allowance.`;
+      } else {
+        $("insight-box").innerHTML = `<strong>Below £100k Taper:</strong> Your baseline Adjusted Net Income (<strong>${gbp(base.ani)}</strong>) keeps the full <strong>£12,570</strong> Personal Allowance. Top marginal deduction rate on an extra £1 of salary is <strong>${marginalPct.toFixed(1)}%</strong>.`;
+      }
+
+      // Guardrail warnings
+      const warns = [];
+      if (opts.method === "salary_sacrifice" && opts.pensionContrib > opts.grossSalary) {
+        warns.push(`Salary Sacrifice is capped at your gross salary (${gbp(opts.grossSalary)}); excess cannot be sacrificed.`);
+      }
+      if (opts.method === "salary_sacrifice" && after.effectiveGrossPension > 0 && after.postSacSalary < cfg.nlwAnnual375 && opts.grossSalary > 0) {
+        warns.push(`<strong>NMW Floor Warning:</strong> Post-sacrifice salary (${gbp(after.postSacSalary)}) falls below the April 2026 National Living Wage benchmark (~${gbp(cfg.nlwAnnual375)}/yr at 37.5 hrs/wk × £12.71/hr). Employers cannot legally sacrifice pay below minimum wage.`);
+      }
+      if (after.isAaTapered) {
+        warns.push(`<strong>Tapered Annual Allowance Active:</strong> Threshold Income (${gbp(after.thresholdIncome)}) &gt; £200,000 AND Adjusted Income (${gbp(after.adjustedIncome)}) &gt; £260,000. Your 2026/27 allowance is tapered to <strong>${gbp(after.effectiveAA)}</strong>.`);
+      }
+      if (after.totalAaUsed > after.effectiveAA) {
+        warns.push(`<strong>Annual Allowance Exceeded:</strong> Total pension input (${gbp(after.totalAaUsed)}) exceeds your ${after.isAaTapered ? "tapered " : ""}allowance of <strong>${gbp(after.effectiveAA)}</strong> (excess may trigger a charge unless covered by unused carry-forward from the prior 3 tax years).`);
+      }
+      if (opts.method === "relief_at_source" && opts.pensionContrib > Math.max(3600, opts.grossSalary)) {
+        warns.push(`<strong>Relevant UK Earnings Cap:</strong> Personal SIPP (Relief at Source) contributions eligible for tax relief cannot exceed the greater of £3,600 gross or 100% of relevant UK earnings (${gbp(opts.grossSalary)}).`);
+      }
+      if (opts.method === "net_pay" && (opts.grossSalary + opts.otherTaxable - after.effectiveGrossPension) < cfg.paFull && after.effectiveGrossPension > 0) {
+        warns.push(`<strong>Low-Earner Net Pay Note:</strong> Because taxable pay falls below the £12,570 Personal Allowance, payroll Net Pay gives 0% upfront Income Tax relief on that slice. From 2024/25 onwards, HMRC automatically issues a post-year-end <em>Low Earner's Pension Payment</em> top-up directly to your bank account.`);
+      }
+
+      const gBox = $("guardrail-box");
+      if (warns.length > 0) {
+        gBox.hidden = false;
+        gBox.innerHTML = `<strong>Statutory Guardrails &amp; Checks</strong><ul>${warns.map(w => `<li>${w}</li>`).join("")}</ul>`;
+      } else {
+        gBox.hidden = true;
+        gBox.innerHTML = "";
+      }
+
+      // Comparison Table (Before vs After)
+      const diffCell = (b, a, goodWhenPositive = true) => {
+        const d = a - b;
+        if (Math.abs(d) < 0.5) return `<td>£0</td>`;
+        const isGood = goodWhenPositive ? d > 0 : d < 0;
+        const cls = isGood ? "good" : "bad";
+        return `<td class="${cls}">${gbp(d, true)}</td>`;
+      };
+
+      const rows = [
+        ["Adjusted Net Income (ANI)", base.ani, after.ani, false, false],
+        ["Personal Allowance", base.pa, after.pa, true, false],
+        ["Income Tax", base.incomeTax, after.incomeTax, false, false],
+        ["Employee NI (8% / 2%)", base.employeeNI, after.employeeNI, false, false]
+      ];
+      if (base.studentLoan > 0 || after.studentLoan > 0) {
+        rows.push(["Student / Postgrad Loan", base.studentLoan, after.studentLoan, false, false]);
+      }
+      if (opts.childBenefitChildren > 0) {
+        rows.push(["Child Benefit Kept (after HICBC)", base.cbKept, after.cbKept, true, false]);
+      }
+      if (opts.childcareActive) {
+        rows.push(["Childcare Support Kept", base.childcareKept, after.childcareKept, true, false]);
+      }
+      rows.push(["Net Take-Home Cash", base.netCash, after.netCash, true, true]);
+      rows.push(["Added to Pension Pot", 0, after.totalIntoPension, true, true]);
+
+      $("compare-body").innerHTML = rows.map(([lbl, b, a, goodPos, isBold]) => `
+        <tr${isBold ? ' class="row-total"' : ""}>
+          <td>${lbl}</td>
+          <td>${gbp(b)}</td>
+          <td>${gbp(a)}</td>
+          ${diffCell(b, a, goodPos)}
+        </tr>
+      `).join("");
+
+      // 3-Method Comparison
+      const methods = [
+        ["salary_sacrifice", `Salary Sacrifice${opts.employerNiShare > 0 ? ` (+${opts.employerNiShare}% Emp NI)` : ""}`],
+        ["relief_at_source", "Relief at Source (SIPP)"],
+        ["net_pay", "Workplace Net Pay"]
+      ];
+      $("methods-body").innerHTML = methods.map(([mKey, mLabel]) => {
+        const res = evaluateScenario({ ...opts, method: mKey }, cfg);
+        const cost = base.netCash - res.netCash;
+        const relPct = res.totalIntoPension > 0 ? ((res.totalIntoPension - cost) / res.totalIntoPension) * 100 : 0;
+        const activeCls = mKey === opts.method ? ' class="row-highlight"' : "";
+        return `<tr${activeCls}>
+          <td>${mLabel}${mKey === opts.method ? " ★" : ""}</td>
+          <td>${gbp(res.totalIntoPension)}</td>
+          <td>${cost < 0 ? "+" + gbp(Math.abs(cost)) + " gain" : gbp(cost)}</td>
+          <td class="good">${res.totalIntoPension > 0 ? relPct.toFixed(1) + "%" : "—"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    $("btn-escape-100k").addEventListener("click", () => {
+      const opts = getInputs();
+      const cfg = TAX_YEARS[opts.taxYear];
+      const giftAidGross = opts.giftAidNet * 1.25;
+      const needed = Math.max(0, opts.grossSalary + opts.otherTaxable - giftAidGross - cfg.paTaperStart);
+      $("pensionContrib").value = Math.round(needed);
+      $("pensionContrib").dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+  <script src="/share.js" defer></script>
+  <script src="/calc-ux.js" defer></script>
+</body>
+</html>

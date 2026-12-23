@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" href="/favicon.ico" />
+  <title>UK Finance Calculators &amp; Tax Guides (2026/27 HMRC &amp; Scotland) | FinMath Tools</title>
+  <meta name="description" content="Free UK personal finance calculators and in-depth mathematical guides built on exact 2026/27 HMRC, mygov.scot, National Insurance, ISA, SIPP, and Salary Sacrifice rules." />
+  <link rel="canonical" href="https://usefinmath.com/uk/" />
+  <meta property="og:title" content="UK Finance Tools &amp; Tax Guides (2026/27) — FinMath Tools" />
+  <meta property="og:description" content="Exact GBP (£) calculators for the UK £100k tax trap, Pension Salary Sacrifice vs. SIPP, Stocks &amp; Shares ISA, Lifetime ISA, and Age 57 FIRE bridge planning." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://usefinmath.com/uk/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "FinMath Tools — UK Finance Calculators & Guides (2026/27)",
+    "url": "https://usefinmath.com/uk/",
+    "description": "UK-specific GBP (£) calculators and mathematical guides grounded in 2026/27 HMRC and Scottish Income Tax legislation."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "UK Tools",
+        "item": "https://usefinmath.com/uk/"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 1rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .hero { margin-bottom: 26px; }
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.95rem; font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 740px; }
+    .section-heading { font-size: 1.25rem; font-weight: 700; margin: 26px 0 12px; color: var(--text); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 7px;
+    }
+    .tag.guide-tag { color: var(--accent-2); }
+    .tool-card h2 { font-size: 1.12rem; margin-bottom: 8px; color: var(--text); line-height: 1.32; }
+    .tool-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
+    .cta { font-size: 0.86rem; font-weight: 700; color: var(--accent); }
+    .ref-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .ref-card h2 { font-size: 1.18rem; margin-bottom: 6px; color: var(--text); }
+    .ref-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); color: var(--muted); }
+    th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    td:first-child { color: var(--text); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .related-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) { .related-strip { grid-template-columns: 1fr; } }
+    .mini-link {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+    .mini-link:hover { border-color: var(--accent); }
+    .mini-link strong { display: block; color: var(--accent); font-size: 0.92rem; margin-bottom: 4px; }
+    .mini-link span { display: block; color: var(--muted); font-size: 0.82rem; }
+    footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.55rem; }
+      .ref-card { padding: 15px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQE95L0BQ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQE95L0BQ5');
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span>UK Tools</span>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <span class="kicker">United Kingdom · 2026/27 Tax Year · Fixed GBP (£)</span>
+        <h1>UK Finance Calculators &amp; Tax Guides</h1>
+        <p>Decision-first calculators and formula-driven guides built specifically on statutory 2026/27 HMRC, mygov.scot, National Insurance, ISA, and private pension rules—running 100% locally in your browser.</p>
+      </header>
+
+      <h2 class="section-heading">UK Calculators (2026/27)</h2>
+      <section class="cards-grid" aria-label="UK financial calculators">
+        <a href="/uk/100k-tax-trap/" class="tool-card">
+          <span class="tag">UK · 2026/27 · Income &amp; Tax Math</span>
+          <h2>UK £100k Tax Trap &amp; Pension Salary Sacrifice Calculator</h2>
+          <p>Model the 62% England/Wales/NI vs. 69.5% Scotland Personal Allowance taper band, compare Salary Sacrifice vs. SIPP Relief at Source vs. Net Pay, and add Student Loans, HICBC, and the England childcare cliff edge.</p>
+          <span class="cta">Open Calculator &rarr;</span>
+        </a>
+
+        <a href="/uk/pension-vs-isa/" class="tool-card">
+          <span class="tag">UK · 2026/27 · Retirement &amp; FIRE</span>
+          <h2>UK Pension vs. Stocks &amp; Shares ISA Calculator</h2>
+          <p>Apples-to-apples Same Net Cost comparison across Salary Sacrifice, SIPP, Stocks &amp; Shares ISA, and Lifetime ISA (LISA)—with personalized drawdown tax, the £268,275 Lump Sum Allowance, and Age 57 FIRE bridge planning.</p>
+          <span class="cta">Open Calculator &rarr;</span>
+        </a>
+      </section>
+
+      <h2 class="section-heading">UK Mathematical Guides</h2>
+      <section class="cards-grid" aria-label="UK financial math guides">
+        <a href="/guides/uk-100k-tax-trap-math/" class="tool-card">
+          <span class="tag guide-tag">Guide · UK · 2026/27</span>
+          <h2>The UK £100k Tax Trap Math: 62% vs. 69.5%, Student Loans &amp; Childcare Cliff</h2>
+          <p>Step-by-step algebraic breakdown of why earning between £100,000 and £125,140 carries penal marginal rates—and how Salary Sacrifice, SIPPs, and Net Pay compare.</p>
+          <span class="cta">Read Guide &rarr;</span>
+        </a>
+
+        <a href="/guides/uk-pension-vs-isa-math/" class="tool-card">
+          <span class="tag guide-tag">Guide · UK · 2026/27</span>
+          <h2>UK Pension vs. Stocks &amp; Shares ISA Math: Tax Relief, LSA &amp; Age 57 Bridge</h2>
+          <p>Why equal £10,000 comparisons mislead, exact 20–30 year sensitivity matrices across Basic/Higher/£100k Trap bands, LISA break-even math, and early-retirement bridging.</p>
+          <span class="cta">Read Guide &rarr;</span>
+        </a>
+      </section>
+
+      <section class="ref-card" aria-label="2026/27 UK tax parameters reference">
+        <h2>2026/27 Statutory UK Parameters Used (6 Apr 2026 – 5 Apr 2027)</h2>
+        <p>Every UK calculator isolates annual tax thresholds in structured tax-year tables. Future announced reforms (April 2027 savings/property tax rising to 24%/44%/49% and April 2029 Salary Sacrifice £2,000 NI cap) are documented as context notes rather than applied to 2026/27 results.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>2026/27 Statutory Value</th>
+                <th>Scope / Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Personal Allowance &amp; Taper</td>
+                <td>£12,570 (tapers £100,000 → £125,140)</td>
+                <td>UK-wide · HMRC / GOV.UK</td>
+              </tr>
+              <tr>
+                <td>England, Wales &amp; NI Taper Band</td>
+                <td>40% + 20% taper + 2% NI = <strong>62.0%</strong></td>
+                <td>GOV.UK Income Tax &amp; NI</td>
+              </tr>
+              <tr>
+                <td>Scotland Taper Band</td>
+                <td>45% + 22.5% taper + 2% NI = <strong>69.5%</strong></td>
+                <td>mygov.scot (48% Top &gt; £125,140)</td>
+              </tr>
+              <tr>
+                <td>Class 1 National Insurance</td>
+                <td>Employee: 8% (£12,570–£50,270), 2% above · Employer: 15% &gt; £5,000</td>
+                <td>UK-wide · GOV.UK</td>
+              </tr>
+              <tr>
+                <td>Pension Allowances</td>
+                <td>Annual Allowance £60,000 (tapers if TI &gt; £200k &amp; AI &gt; £260k) · LSA £268,275</td>
+                <td>HMRC Pension Schemes Rates</td>
+              </tr>
+              <tr>
+                <td>ISA &amp; Lifetime ISA (LISA)</td>
+                <td>ISA £20,000/yr · LISA £4,000/yr (+25% bonus, penalty-free age 60 or 1st home ≤£450k)</td>
+                <td>GOV.UK</td>
+              </tr>
+              <tr>
+                <td>Normal Minimum Pension Age</td>
+                <td>55 currently · rises to <strong>57 on 6 April 2028</strong>*</td>
+                <td>UK-wide (*subject to protected ages)</td>
+              </tr>
+              <tr>
+                <td>National Living Wage (21+)</td>
+                <td>£12.71/hr (~£24,785/yr at 37.5 hrs/wk) from 1 April 2026</td>
+                <td>Salary Sacrifice floor · GOV.UK</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <h2 class="section-heading">Currency-Neutral Global Tools Useful in the UK</h2>
+      <div class="related-strip">
+        <a href="/fire-calculator/" class="mini-link">
+          <strong>FIRE Retirement Simulator &rarr;</strong>
+          <span>Switch currency to GBP (£) to project total FI targets and years to independence.</span>
+        </a>
+        <a href="/compound-calculator/" class="mini-link">
+          <strong>Compound Growth Simulator &rarr;</strong>
+          <span>Model real vs. nominal long-term compounding with monthly contributions.</span>
+        </a>
+        <a href="/etf-fee-drag/" class="mini-link">
+          <strong>ETF &amp; Fund Fee Drag &rarr;</strong>
+          <span>Compare platform and OCF fee drag over 20–30 years inside ISAs and SIPPs.</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/">All Tools</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

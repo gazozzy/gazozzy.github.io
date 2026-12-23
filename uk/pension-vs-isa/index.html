@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" href="/favicon.ico" />
+  <title>UK Pension (SIPP / Salary Sacrifice) vs. Stocks &amp; Shares ISA Calculator (2026/27)</title>
+  <meta name="description" content="Compare UK Pension (Salary Sacrifice, SIPP Relief at Source, Net Pay) against a Stocks &amp; Shares ISA using exact Same Net Cost 2026/27 tax math, personalized retirement drawdown tax, the £268,275 Lump Sum Allowance, Lifetime ISA (LISA), and Age 57 FIRE bridge planning." />
+  <link rel="canonical" href="https://usefinmath.com/uk/pension-vs-isa/" />
+  <meta property="og:title" content="UK Pension vs. Stocks &amp; Shares ISA Calculator (2026/27) — FinMath Tools" />
+  <meta property="og:description" content="Same Net Cost UK comparison across Salary Sacrifice, SIPP, Stocks &amp; Shares ISA, and Lifetime ISA with personalized drawdown tax and Age 57 FIRE bridge math." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://usefinmath.com/uk/pension-vs-isa/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "UK Pension vs. Stocks & Shares ISA Calculator (2026/27)",
+    "url": "https://usefinmath.com/uk/pension-vs-isa/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Apples-to-apples Same Net Cost simulator comparing UK Pension (Salary Sacrifice, Relief at Source SIPP, Net Pay) against Stocks & Shares ISA and Lifetime ISA using 2026/27 HMRC and Scottish tax bands, personalized withdrawal tax, the £268,275 Lump Sum Allowance, and Age 57 early-retirement bridging."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why should Pension vs. ISA comparisons use Same Net Cost instead of equal £10,000 contributions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Comparing £10,000 inside a pension against £10,000 inside an ISA ignores upfront tax relief. A £10,000 ISA requires £10,000 of post-tax take-home pay, whereas giving up that exact same £10,000 of net pay can put roughly £12,500–£24,138 gross into a pension depending on your 2026/27 Income Tax, National Insurance, and Personal Allowance taper bands. Same Net Cost compares what both wrappers actually cost your paycheck."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is pension withdrawal tax always 15% for Basic Rate retirees and 30% for Higher Rate retirees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—15% (75% × 20%) and 30% (75% × 40%) are only illustrative shortcuts assuming every taxable pound sits cleanly inside that single band and you have full access to the 25% tax-free lump sum. In reality, your effective withdrawal tax depends on your other retirement income (such as the State Pension), your unused Personal Allowance, your tax regime (England/Wales/NI vs. Scotland), and whether your combined pots exceed the £268,275 Lump Sum Allowance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When can a Lifetime ISA (LISA) beat a Pension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a Basic Rate taxpayer paying 20% Income Tax with no employer match or extra NI sharing, a Lifetime ISA delivers an equivalent 25% upfront government bonus (up to £1,000/yr on £4,000 contributed) while remaining 100% tax-free on withdrawal after age 60 (or for a qualifying UK first home up to £450,000). However, withdrawing from a LISA before age 60 for non-qualifying reasons triggers a 25% withdrawal charge—a net 6.25% loss of your own principal—and Salary Sacrifice with NI savings or Higher Rate relief usually puts Pensions ahead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Normal Minimum Pension Age rising to 57 in April 2028 affect early retirement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The UK Normal Minimum Pension Age is scheduled to rise from 55 to 57 on 6 April 2028 (subject to protected pension age exemptions). If you plan to retire before age 57, you cannot draw on standard private pensions until then, so you need an accessible bridge—typically a Stocks & Shares ISA and/or cash reserves—to cover living expenses from your retirement age until age 57."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the April 2027 savings tax increases or April 2029 Salary Sacrifice NI cap change this calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This calculator models current 2026/27 HMRC and Scottish rules. Starting 6 April 2027, tax rates on taxable (non-ISA) savings and property income are legislated to rise to 24%, 44%, and 49% (+4pp vs. 2026/27 standard 20%/40%/45% rates, following Budget 2025 and Budget 2026 announcements)—this does not tax Stocks & Shares ISAs, which remain tax-free, though it makes ISA wrappers relatively more valuable than taxable accounts. Starting 6 April 2029, the Class 1 NI exemption on employee pension salary sacrifice is capped at £2,000/yr, while Income Tax relief remains unchanged."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand { font-weight: 800; font-size: 0.95rem; color: var(--text); margin-right: auto; text-decoration: none; letter-spacing: 0.02em; }
+    .topnav a.nav-link { text-decoration: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 6px; border: 1px solid transparent; transition: all 0.15s ease; }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    header { margin-bottom: 22px; }
+    .uk-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-bottom: 28px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    input:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 15px 0; }
+    .section-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .fixed-cur-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero-result { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .hero-result .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-result .value { font-size: 1.85rem; font-weight: 800; color: var(--accent); margin-top: 4px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .hero-result .sub { font-size: 0.87rem; color: var(--accent-2); margin-top: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 440px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; }
+    .stat-box .s-label { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.04rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .info-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--text); }
+    .bridge-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .bridge-box strong { color: var(--text); }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .warn-box strong { color: var(--warn); }
+    .warn-box ul { margin: 4px 0 0 18px; }
+    .warn-box li { margin-bottom: 4px; }
+    .warn-box li:last-child { margin-bottom: 0; }
+    .table-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin: 14px 0 6px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .row-highlight { background: rgba(56, 189, 248, 0.09); font-weight: 700; }
+    .row-total { background: var(--card-2); font-weight: 700; }
+    .good { color: var(--accent-2); }
+    .warn-txt { color: var(--warn); }
+    .bad { color: var(--danger); }
+
+    .content-section { margin-top: 24px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1rem; margin-top: 16px; margin-bottom: 8px; color: var(--accent); }
+    .content-section p { color: var(--muted); font-size: 0.93rem; margin-bottom: 11px; }
+    .content-section ul { color: var(--muted); font-size: 0.91rem; margin: 0 0 12px 20px; }
+    .content-section li { margin-bottom: 6px; }
+    .content-section strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+    .formula-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .formula-bar code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .formula-bar p { font-size: 0.83rem; margin-bottom: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+    .mini-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .mini-card h3 { margin-top: 0; font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
+    .mini-card p { font-size: 0.86rem; margin-bottom: 0; }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block; background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; text-decoration: none !important; transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details.faq-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    details.faq-item summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--text); }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.89rem; }
+    .disclaimer {
+      margin-top: 22px; padding: 13px 16px; background: var(--card-2);
+      border: 1px solid var(--border); border-radius: 10px; font-size: 0.82rem; color: var(--muted);
+    }
+    .disclaimer strong { color: var(--text); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
+    /* Mobile overflow guard */
+    .grid > *, .card, .form-group, .row-2 > * { min-width: 0; }
+    input, select { min-width: 0; max-width: 100%; }
+    .table-wrap, .formula-bar { max-width: 100%; }
+    @media (max-width: 480px) {
+      .card { padding: 15px; }
+      .row-2 { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.42rem; }
+      .hero-result .value { font-size: 1.55rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="/calc-ux.css" />
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQE95L0BQ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQE95L0BQ5');
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/uk/">UK Tools</a>
+      <span>/</span>
+      <span>Pension vs. ISA Calculator</span>
+    </nav>
+
+    <header>
+      <span class="uk-kicker">UK · 2026/27 Tax Year · Fixed GBP (£)</span>
+      <h1>UK Pension vs. Stocks &amp; Shares ISA Calculator</h1>
+      <p>True <strong>Same Net Cost</strong> comparison using exact 2026/27 HMRC and Scottish tax bands, personalized retirement drawdown tax, the £268,275 Lump Sum Allowance, optional Lifetime ISA (LISA), and Age 57 FIRE bridge planning.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ux-card-head">
+          <span class="ux-card-title">Contribution &amp; Horizon</span>
+          <span class="fixed-cur-badge">GBP (£) · HMRC</span>
+        </div>
+
+        <div class="ux-presets">
+          <span class="ux-presets-label">Presets:</span>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"region":"ruk","currentSalary":70000,"annualNetBudget":10000,"pensionMethod":"salary_sacrifice","employerNiShare":0,"years":20,"annualReturn":7.0,"retirementOtherIncome":12570,"drawdownYears":25,"pensionFee":0.35,"isaFee":0.35,"inflation":2.5,"existingPensionPot":0,"studentLoan":"none","includeLisa":"no","currentAge":37,"targetRetireAge":57,"annualFireSpend":38000}'>Higher (40%) → Basic</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"region":"ruk","currentSalary":40000,"annualNetBudget":4000,"pensionMethod":"salary_sacrifice","employerNiShare":0,"years":25,"annualReturn":7.0,"retirementOtherIncome":12570,"drawdownYears":25,"pensionFee":0.35,"isaFee":0.35,"inflation":2.5,"existingPensionPot":0,"studentLoan":"none","includeLisa":"yes","currentAge":32,"targetRetireAge":60,"annualFireSpend":30000}'>Basic (20%) + LISA</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"region":"ruk","currentSalary":120000,"annualNetBudget":10000,"pensionMethod":"salary_sacrifice","employerNiShare":0,"years":20,"annualReturn":7.0,"retirementOtherIncome":12570,"drawdownYears":25,"pensionFee":0.35,"isaFee":0.35,"inflation":2.5,"existingPensionPot":0,"studentLoan":"none","includeLisa":"no","currentAge":38,"targetRetireAge":57,"annualFireSpend":45000}'>£100k Trap (62%)</button>
+          <button type="button" class="ux-preset-btn" aria-pressed="false" data-preset='{"region":"ruk","currentSalary":85000,"annualNetBudget":15000,"pensionMethod":"salary_sacrifice","employerNiShare":0,"years":15,"annualReturn":7.0,"retirementOtherIncome":12570,"drawdownYears":25,"pensionFee":0.35,"isaFee":0.35,"inflation":2.5,"existingPensionPot":100000,"studentLoan":"none","includeLisa":"no","currentAge":35,"targetRetireAge":48,"annualFireSpend":38000}'>FIRE Bridge (Age 48→57)</button>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="region">Tax Regime</label>
+            <select id="region">
+              <option value="ruk">England, Wales &amp; NI</option>
+              <option value="scotland">Scotland (mygov.scot)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="currentSalary">Current Gross Salary (£)</label>
+            <input type="number" id="currentSalary" value="70000" min="0" step="1000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="annualNetBudget">Annual Net Cash Committed (£) <button type="button" class="ux-tip-btn" aria-label="About Same Net Cost budget" aria-expanded="false" data-tip="The exact post-tax take-home pay you give up each year. That entire amount goes into an ISA, OR we solve for the exact gross pension contribution costing the same net pay across your real 2026/27 tax, NI, and taper bands.">?</button></label>
+            <input type="number" id="annualNetBudget" value="10000" min="0" step="500" />
+          </div>
+          <div class="form-group">
+            <label for="pensionMethod">Pension Method</label>
+            <select id="pensionMethod">
+              <option value="salary_sacrifice">Salary Sacrifice (Tax + NI)</option>
+              <option value="relief_at_source">SIPP / Relief at Source</option>
+              <option value="net_pay">Workplace Net Pay</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="years">Contribution Horizon (Years)</label>
+            <input type="number" id="years" value="20" min="1" max="50" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="annualReturn">Expected Annual Return (%) <button type="button" class="ux-tip-btn" aria-label="About nominal return" aria-expanded="false" data-tip="Nominal annual return before fund/platform fees and inflation. Both Pension and ISA receive this identical gross return so wrapper tax math is isolated fairly.">?</button></label>
+            <input type="number" id="annualReturn" value="7.0" min="-20" max="20" step="0.25" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="retirementOtherIncome">Other Taxable Retirement Income (£/yr today) <button type="button" class="ux-tip-btn" aria-label="About other retirement income" aria-expanded="false" data-tip="State Pension (~£12,570), Defined Benefit pension, or rental income in today's money. Sets your exact starting marginal tax bracket for personalized pension drawdown tax instead of assuming a flat 15% or 30%.">?</button></label>
+          <input type="number" id="retirementOtherIncome" value="12570" min="0" step="500" />
+        </div>
+
+        <details class="ux-adv">
+          <summary>
+            <span class="ux-adv-title">Advanced: Emp NI, Drawdown, Fees, LISA &amp; Age 57 Bridge</span>
+            <span class="ux-adv-summary" id="adv-summary-text">25y draw · 0.35%/0.35% · LISA off</span>
+            <span class="ux-adv-mod">0 customized</span>
+          </summary>
+          <div class="ux-adv-body">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="employerNiShare">Employer NI Share Passed (%) <button type="button" class="ux-tip-btn" aria-label="About Employer NI sharing" aria-expanded="false" data-tip="Under Salary Sacrifice, employers save 15% Class 1 Employer NI above £5,000. Enter the % of that saving added directly into your pension pot.">?</button></label>
+                <input type="number" id="employerNiShare" value="0" min="0" max="100" step="5" />
+              </div>
+              <div class="form-group">
+                <label for="drawdownYears">Drawdown Period (Years)</label>
+                <input type="number" id="drawdownYears" value="25" min="1" max="50" step="1" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="pensionFee">Pension Fee (%/yr)</label>
+                <input type="number" id="pensionFee" value="0.35" min="0" max="5" step="0.05" />
+              </div>
+              <div class="form-group">
+                <label for="isaFee">S&amp;S ISA Fee (%/yr)</label>
+                <input type="number" id="isaFee" value="0.35" min="0" max="5" step="0.05" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="inflation">Inflation Rate (%/yr)</label>
+                <input type="number" id="inflation" value="2.5" min="0" max="15" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="existingPensionPot">Existing Pension Pot (£) <button type="button" class="ux-tip-btn" aria-label="About existing pension pot" aria-expanded="false" data-tip="Used solely to check whether your combined pension exceeds the £268,275 Lump Sum Allowance (LSA) tax-free cap at retirement.">?</button></label>
+                <input type="number" id="existingPensionPot" value="0" min="0" step="10000" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="studentLoan">Student Loan (9% Sal Sac)</label>
+                <select id="studentLoan">
+                  <option value="none">None</option>
+                  <option value="plan1">Plan 1 (&gt; £26,900)</option>
+                  <option value="plan2">Plan 2 (&gt; £29,385)</option>
+                  <option value="plan4">Plan 4 (&gt; £33,795)</option>
+                  <option value="plan5">Plan 5 (&gt; £25,000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="includeLisa">Include Lifetime ISA (LISA)? <button type="button" class="ux-tip-btn" aria-label="About Lifetime ISA rules" aria-expanded="false" data-tip="Max £4,000/yr (counts inside £20k ISA limit) with 25% govt bonus (+£1,000/yr). Open age 18–39, contribute to 50. Tax-free at age 60 or qualifying UK first home ≤£450k. Unauthorised pre-60 withdrawal carries a 25% charge (6.25% net loss of own cash).">?</button></label>
+                <select id="includeLisa">
+                  <option value="no">No</option>
+                  <option value="yes">Yes (up to £4k + £1k bonus)</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <div class="section-tag">UK FIRE Age 57 Bridge (NMPA Apr 2028)</div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="currentAge">Current Age</label>
+                <input type="number" id="currentAge" value="37" min="18" max="75" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="targetRetireAge">Target Retirement Age</label>
+                <input type="number" id="targetRetireAge" value="57" min="25" max="75" step="1" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="annualFireSpend">Annual Spending Need (£/yr today)</label>
+              <input type="number" id="annualFireSpend" value="38000" min="0" step="1000" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="hero-result" data-sticky-label="Net Advantage">
+          <div class="label" id="hero-label">After-Tax Real Value Winner (Today's Money)</div>
+          <div class="value" id="hero-value">£0</div>
+          <div class="sub" id="hero-sub">Calculating Same Net Cost projection…</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Pension Gross Funded / yr</div>
+            <div class="s-val good" id="stat-gross-pen">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Upfront Effective Relief</div>
+            <div class="s-val" id="stat-upfront-relief" style="color:var(--accent);">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Pension Net Real Value</div>
+            <div class="s-val" id="stat-pen-net">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">S&amp;S ISA Real Value</div>
+            <div class="s-val" id="stat-isa-net">£0</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="withdrawal-box"></div>
+        <div class="warn-box" id="guardrail-box" hidden></div>
+
+        <div class="table-label">Same Net Cost Side-by-Side (Real Today's £ &amp; Nominal £)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="compare-head">
+                <th>Metric</th>
+                <th>Pension</th>
+                <th>S&amp;S ISA</th>
+              </tr>
+            </thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+
+        <div class="bridge-box" id="bridge-box" hidden></div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>The Same Net Cost Formula: Why Equal £10k Comparisons Mislead</h2>
+      <p>
+        Putting £10,000 into a Stocks &amp; Shares ISA costs you exactly <strong>£10,000 of post-tax take-home pay</strong>. Putting £10,000 into a pension does <em>not</em>. Depending on your exact marginal band—20% Basic, 40% Higher, 42%/45% Scottish, or the 62%/69.5% £100k Personal Allowance taper—giving up that same £10,000 of take-home cash funds a dramatically larger gross pension contribution from day one.
+      </p>
+
+      <div class="formula-bar">
+        <code>Net_ISA = Net_Cash × (1 + r_net)^n   (0% withdrawal tax, flexible access anytime)</code>
+        <code>Net_Pension = Gross_Equiv × (1 + r_net)^n × (1 − Effective_Withdrawal_Tax_Rate)</code>
+        <p>Where Gross_Equiv solves NetPay(0) − NetPay(Gross_Equiv) = Net_Cash across real 2026/27 Income Tax, Class 1 NI, Student Loan, and PA taper bands—and Effective_Withdrawal_Tax_Rate uses your personalized retirement income and remaining £268,275 Lump Sum Allowance.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h3>Personalized Drawdown vs. 15% / 30% Rules of Thumb</h3>
+          <p>Under illustrative textbook math—25% tax-free lump sum plus 75% taxed entirely at 20% or 40%—the effective tax rate is <strong>15%</strong> (Basic) or <strong>30%</strong> (Higher). Real retirees differ: unused Personal Allowance can pull it below 15%, while hitting the <strong>£268,275 Lump Sum Allowance</strong> cap pushes larger pots above 15% or 30%.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Future Rule Context (Not Applied to 2026/27 Math)</h3>
+          <p>From <strong>6 April 2027</strong>, UK tax rates on <em>taxable</em> (non-ISA) savings interest and property income rise to <strong>24% / 44% / 49%</strong> (+4pp vs. 2026/27 20%/40%/45% rates)—making tax-free ISAs more valuable than taxable accounts without changing ISA tax rules. From <strong>6 April 2029</strong>, employee Salary Sacrifice NI exemption caps at £2,000/yr while Income Tax relief stays unchanged.</p>
+        </div>
+      </div>
+
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>UK Pension vs. Stocks &amp; Shares ISA Math: Deep Dive</strong>
+          Full 20–30 year sensitivity matrix (Basic, Higher, £100k Trap, Scotland), LISA break-even analysis, £268,275 LSA ceiling drag, and Age 57 FIRE bridge math.
+        </div>
+        <a class="guide-callout-link" href="/guides/uk-pension-vs-isa-math/">Read the full mathematical deep dive &rarr;</a>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why should Pension vs. ISA comparisons use Same Net Cost instead of equal £10,000 contributions?</summary>
+          <p>Comparing £10,000 inside a pension against £10,000 inside an ISA ignores upfront tax relief. A £10,000 ISA requires £10,000 of post-tax take-home pay, whereas giving up that exact same £10,000 of net pay can put roughly £12,500–£24,138 gross into a pension depending on your 2026/27 Income Tax, National Insurance, and Personal Allowance taper bands. Same Net Cost compares what both wrappers actually cost your paycheck.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is pension withdrawal tax always 15% for Basic Rate retirees and 30% for Higher Rate retirees?</summary>
+          <p>No—15% (75% × 20%) and 30% (75% × 40%) are only illustrative shortcuts assuming every taxable pound sits cleanly inside that single band and you have full access to the 25% tax-free lump sum. In reality, your effective withdrawal tax depends on your other retirement income (such as the State Pension), your unused Personal Allowance, your tax regime (England/Wales/NI vs. Scotland), and whether your combined pots exceed the £268,275 Lump Sum Allowance.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When can a Lifetime ISA (LISA) beat a Pension?</summary>
+          <p>For a Basic Rate taxpayer paying 20% Income Tax with no employer match or extra NI sharing, a Lifetime ISA delivers an equivalent 25% upfront government bonus (up to £1,000/yr on £4,000 contributed) while remaining 100% tax-free on withdrawal after age 60 (or for a qualifying UK first home up to £450,000). However, withdrawing from a LISA before age 60 for non-qualifying reasons triggers a 25% withdrawal charge—a net 6.25% loss of your own principal—and Salary Sacrifice with NI savings or Higher Rate relief usually puts Pensions ahead.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the Normal Minimum Pension Age rising to 57 in April 2028 affect early retirement?</summary>
+          <p>The UK Normal Minimum Pension Age is scheduled to rise from 55 to 57 on 6 April 2028 (subject to protected pension age exemptions). If you plan to retire before age 57, you cannot draw on standard private pensions until then, so you need an accessible bridge—typically a Stocks &amp; Shares ISA and/or cash reserves—to cover living expenses from your retirement age until age 57.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do the April 2027 savings tax increases or April 2029 Salary Sacrifice NI cap change this calculator?</summary>
+          <p>No. This calculator models current 2026/27 HMRC and Scottish rules. Starting 6 April 2027, tax rates on taxable (non-ISA) savings and property income are legislated to rise to 24%, 44%, and 49% (+4pp vs. 2026/27 standard 20%/40%/45% rates, following Budget 2025 and Budget 2026 announcements)—this does not tax Stocks &amp; Shares ISAs, which remain tax-free, though it makes ISA wrappers relatively more valuable than taxable accounts. Starting 6 April 2029, the Class 1 NI exemption on employee pension salary sacrifice is capped at £2,000/yr, while Income Tax relief remains unchanged.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/uk/100k-tax-trap/">
+          <strong>UK £100k Tax Trap &rarr;</strong>
+          <span>Model the 62% vs. 69.5% taper band, Student Loans, HICBC, and childcare cliff escape formula.</span>
+        </a>
+        <a class="related-card" href="/fire-calculator/">
+          <strong>FIRE Retirement Simulator &rarr;</strong>
+          <span>Calculate your total FI number and years to financial independence across any savings rate.</span>
+        </a>
+        <a class="related-card" href="/etf-fee-drag/">
+          <strong>ETF Fee Drag Calculator &rarr;</strong>
+          <span>See how platform and fund fees compound over 20–30 years inside pensions and ISAs.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> Modeling assumes constant annual returns, constant real 2026/27 HMRC/Scottish tax bands, even real pension drawdown across your chosen period, and no inheritance tax considerations (note upcoming statutory UK pension IHT policy reviews). Actual outcomes vary with investment volatility, legislation changes, and individual protected pension ages. Not regulated financial or tax advice.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/uk/">UK Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const TAX_CFG = {
+      paFull: 12570,
+      paTaperStart: 100000,
+      niPT: 12570,
+      niUEL: 50270,
+      niMain: 0.08,
+      niUpper: 0.02,
+      empST: 5000,
+      empRate: 0.15,
+      aaFull: 60000,
+      isaAllowance: 20000,
+      lisaCap: 4000,
+      lisaBonusRate: 0.25,
+      lisaPenaltyRate: 0.25,
+      lsaCap: 268275,
+      nmpa2028: 57,
+      nlwAnnual375: 12.71 * 37.5 * 52,
+      studentLoans: {
+        none: { threshold: Infinity, rate: 0 },
+        plan1: { threshold: 26900, rate: 0.09 },
+        plan2: { threshold: 29385, rate: 0.09 },
+        plan4: { threshold: 33795, rate: 0.09 },
+        plan5: { threshold: 25000, rate: 0.09 }
+      },
+      ruk: [
+        { rate: 0.20, width: 37700 },
+        { rate: 0.40, width: 125140 - 37700 },
+        { rate: 0.45, width: Infinity }
+      ],
+      scotland: [
+        { rate: 0.19, width: 3967 },
+        { rate: 0.20, width: 12989 },
+        { rate: 0.21, width: 14136 },
+        { rate: 0.42, width: 31338 },
+        { rate: 0.45, width: 62710 },
+        { rate: 0.48, width: Infinity }
+      ]
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function gbp(val, showSign = false) {
+      if (!Number.isFinite(val)) return "£0";
+      const abs = Math.abs(val);
+      const str = "£" + Math.round(abs).toLocaleString("en-GB");
+      if (val < -0.49) return "−" + str;
+      if (showSign && val > 0.49) return "+" + str;
+      return str;
+    }
+
+    function calcEmpNI(salary) {
+      const s = Math.max(0, salary);
+      return Math.max(0, Math.min(s, TAX_CFG.niUEL) - TAX_CFG.niPT) * TAX_CFG.niMain
+           + Math.max(0, s - TAX_CFG.niUEL) * TAX_CFG.niUpper;
+    }
+
+    function calcEmployerNI(salary) {
+      return Math.max(0, salary - TAX_CFG.empST) * TAX_CFG.empRate;
+    }
+
+    function calcSL(salary, planKey) {
+      const p = TAX_CFG.studentLoans[planKey] || TAX_CFG.studentLoans.none;
+      return Math.max(0, salary - p.threshold) * p.rate;
+    }
+
+    function calcIT(grossNonSac, rasGross, region) {
+      const ani = Math.max(0, grossNonSac - rasGross);
+      const pa = Math.max(0, TAX_CFG.paFull - Math.max(0, ani - TAX_CFG.paTaperStart) / 2);
+      const taxable = Math.max(0, grossNonSac - pa);
+      const bands = region === "scotland" ? TAX_CFG.scotland : TAX_CFG.ruk;
+      let rem = taxable;
+      let tax = 0;
+      let extDone = false;
+      for (let i = 0; i < bands.length; i++) {
+        if (rem <= 0) break;
+        let w = bands[i].width;
+        if (!extDone && ((region === "ruk" && i === 0) || (region === "scotland" && i === 1))) {
+          w += rasGross;
+          extDone = true;
+        }
+        const s = Math.min(rem, w);
+        tax += s * bands[i].rate;
+        rem -= s;
+      }
+      return tax;
+    }
+
+    function calcNetCash(salary, pensionGross, method, region, slPlan) {
+      if (method === "salary_sacrifice") {
+        const post = Math.max(0, salary - pensionGross);
+        return post - calcIT(post, 0, region) - calcEmpNI(post) - calcSL(post, slPlan);
+      } else if (method === "net_pay") {
+        const postIT = Math.max(0, salary - pensionGross);
+        return salary - pensionGross - calcIT(postIT, 0, region) - calcEmpNI(salary) - calcSL(salary, slPlan);
+      } else {
+        // relief_at_source
+        return salary - calcIT(salary, pensionGross, region) - calcEmpNI(salary) - calcSL(salary, slPlan) - 0.80 * pensionGross;
+      }
+    }
+
+    function solveGrossForNetCost(salary, netBudget, method, region, slPlan) {
+      if (netBudget <= 0) return { gross: 0, capped: false, maxGross: 0 };
+      const maxGross = method === "relief_at_source"
+        ? Math.max(3600, salary)
+        : salary;
+      const baseNet = calcNetCash(salary, 0, method, region, slPlan);
+      const maxNetCost = baseNet - calcNetCash(salary, maxGross, method, region, slPlan);
+      if (netBudget >= maxNetCost - 0.01) {
+        return { gross: maxGross, capped: netBudget > maxNetCost + 1, maxGross };
+      }
+      let lo = 0, hi = maxGross;
+      for (let i = 0; i < 64; i++) {
+        const mid = (lo + hi) / 2;
+        const cost = baseNet - calcNetCash(salary, mid, method, region, slPlan);
+        if (cost < netBudget) lo = mid;
+        else hi = mid;
+      }
+      return { gross: (lo + hi) / 2, capped: false, maxGross };
+    }
+
+    function fvAnnualEndOfMonth(annualContrib, annualNetRate, years) {
+      const n = Math.max(0, Math.round(years * 12));
+      if (n === 0 || annualContrib <= 0) return 0;
+      const pmt = annualContrib / 12;
+      const rm = Math.pow(Math.max(0.01, 1 + annualNetRate), 1 / 12) - 1;
+      if (Math.abs(rm) < 1e-10) return pmt * n;
+      return pmt * ((Math.pow(1 + rm, n) - 1) / rm);
+    }
+
+    function calculate() {
+      const region = $("region").value;
+      const salary = Math.max(0, parseFloat($("currentSalary").value) || 0);
+      const netBudget = Math.max(0, parseFloat($("annualNetBudget").value) || 0);
+      const method = $("pensionMethod").value;
+      const empNiShare = Math.max(0, Math.min(100, parseFloat($("employerNiShare").value) || 0));
+      const years = Math.max(1, Math.min(50, parseFloat($("years").value) || 1));
+      const grossRet = (parseFloat($("annualReturn").value) || 0) / 100;
+      const drawdownYears = Math.max(1, Math.min(50, parseFloat($("drawdownYears").value) || 1));
+      const retOther = Math.max(0, parseFloat($("retirementOtherIncome").value) || 0);
+
+      const penFee = Math.max(0, parseFloat($("pensionFee").value) || 0) / 100;
+      const isaFee = Math.max(0, parseFloat($("isaFee").value) || 0) / 100;
+      const infl = Math.max(0, parseFloat($("inflation").value) || 0) / 100;
+      const existingPot = Math.max(0, parseFloat($("existingPensionPot").value) || 0);
+      const slPlan = $("studentLoan").value;
+      const includeLisa = $("includeLisa").value === "yes";
+      const curAge = Math.max(18, parseFloat($("currentAge").value) || 37);
+      const retAge = Math.max(25, parseFloat($("targetRetireAge").value) || 57);
+      const fireSpend = Math.max(0, parseFloat($("annualFireSpend").value) || 0);
+
+      $("employerNiShare").disabled = method !== "salary_sacrifice";
+
+      $("adv-summary-text").textContent =
+        `${drawdownYears}y draw · ${(penFee * 100).toFixed(2)}%/${(isaFee * 100).toFixed(2)}% · LISA ${includeLisa ? "on" : "off"}${empNiShare > 0 && method === "salary_sacrifice" ? ` · Emp NI ${empNiShare}%` : ""}`;
+
+      // Solve Same Net Cost gross contribution
+      const solved = solveGrossForNetCost(salary, netBudget, method, region, slPlan);
+      const grossEquiv = solved.gross;
+      const empNiBonus = method === "salary_sacrifice"
+        ? (calcEmployerNI(salary) - calcEmployerNI(Math.max(0, salary - grossEquiv))) * (empNiShare / 100)
+        : 0;
+      const totalAnnualIntoPension = grossEquiv + empNiBonus;
+      const actualNetCost = calcNetCash(salary, 0, method, region, slPlan) - calcNetCash(salary, grossEquiv, method, region, slPlan);
+      const upfrontReliefPct = totalAnnualIntoPension > 0
+        ? ((totalAnnualIntoPension - actualNetCost) / totalAnnualIntoPension) * 100
+        : 0;
+
+      // Compounding (nominal -> real today's £)
+      const rPenNet = Math.max(-0.99, grossRet - penFee);
+      const rIsaNet = Math.max(-0.99, grossRet - isaFee);
+      const inflFactor = Math.pow(1 + infl, years);
+
+      const penNominal = fvAnnualEndOfMonth(totalAnnualIntoPension, rPenNet, years);
+      const penGrossReal = penNominal / inflFactor;
+
+      const existingReal = (existingPot * Math.pow(Math.max(0.01, 1 + rPenNet), years)) / inflFactor;
+
+      const isaNominal = fvAnnualEndOfMonth(netBudget, rIsaNet, years);
+      const isaReal = isaNominal / inflFactor;
+
+      // Personalized Retirement Withdrawal Tax (real today's £, 2026/27 bands)
+      const existingTaxFreeUsed = Math.min(0.25 * existingReal, TAX_CFG.lsaCap);
+      const lsaRemaining = Math.max(0, TAX_CFG.lsaCap - existingTaxFreeUsed);
+      const taxFreeLumpSum = Math.min(0.25 * penGrossReal, lsaRemaining);
+      const lsaCapped = penGrossReal * 0.25 > lsaRemaining + 1;
+      const taxablePot = Math.max(0, penGrossReal - taxFreeLumpSum);
+      const annualTaxableDraw = taxablePot / drawdownYears;
+
+      const annualDrawTax = calcIT(retOther + annualTaxableDraw, 0, region) - calcIT(retOther, 0, region);
+      const totalDrawTaxReal = annualDrawTax * drawdownYears;
+      const penNetReal = penGrossReal - totalDrawTaxReal;
+      const effWithdrawRate = penGrossReal > 0 ? (totalDrawTaxReal / penGrossReal) * 100 : 0;
+
+      // Optional LISA + ISA Overflow
+      const lisaOwn = Math.min(netBudget, TAX_CFG.lisaCap);
+      const lisaTotalAnnual = lisaOwn * (1 + TAX_CFG.lisaBonusRate);
+      const isaOverflowAnnual = Math.max(0, netBudget - TAX_CFG.lisaCap);
+      const lisaPotReal = fvAnnualEndOfMonth(lisaTotalAnnual, rIsaNet, years) / inflFactor;
+      const overflowPotReal = fvAnnualEndOfMonth(isaOverflowAnnual, rIsaNet, years) / inflFactor;
+      const lisaComboReal = lisaPotReal + overflowPotReal;
+      const lisaComboNominal = lisaComboReal * inflFactor;
+      const lisaPenaltyExitReal = lisaPotReal * (1 - TAX_CFG.lisaPenaltyRate) + overflowPotReal;
+
+      // Determine Winner
+      const diffPenIsa = penNetReal - isaReal;
+      let heroTxt = "";
+      let heroSub = "";
+      if (Math.abs(diffPenIsa) < 50) {
+        heroTxt = "Tie (Within £50)";
+        heroSub = `Both deliver ~${gbp(penNetReal)} real after-tax value`;
+        $("hero-sub").style.color = "var(--muted)";
+      } else if (diffPenIsa > 0) {
+        const pct = isaReal > 0 ? (diffPenIsa / isaReal) * 100 : 0;
+        heroTxt = `Pension +${gbp(diffPenIsa)}`;
+        heroSub = `${pct.toFixed(1)}% more after-tax real spending power than S&S ISA`;
+        $("hero-sub").style.color = "var(--accent-2)";
+      } else {
+        const pct = penNetReal > 0 ? (Math.abs(diffPenIsa) / penNetReal) * 100 : 0;
+        heroTxt = `S&S ISA +${gbp(Math.abs(diffPenIsa))}`;
+        heroSub = `${pct.toFixed(1)}% more after-tax real spending power (plus anytime access)`;
+        $("hero-sub").style.color = "var(--accent)";
+      }
+
+      $("hero-value").textContent = heroTxt;
+      $("hero-sub").textContent = heroSub;
+      $("stat-gross-pen").textContent = gbp(totalAnnualIntoPension);
+      $("stat-upfront-relief").textContent = `${upfrontReliefPct.toFixed(1)}%`;
+      $("stat-pen-net").textContent = gbp(penNetReal);
+      $("stat-isa-net").textContent = gbp(isaReal);
+
+      // Withdrawal Tax Explanation Box
+      const retRegionLbl = region === "scotland" ? "Scottish" : "UK";
+      $("withdrawal-box").innerHTML = `<strong>Personalized Drawdown Tax (${retRegionLbl} 2026/27 bands):</strong> With <strong>${gbp(retOther)}/yr</strong> other income and <strong>${gbp(taxFreeLumpSum)}</strong> tax-free lump sum${lsaCapped ? " (capped by £268,275 LSA!)" : ""}, your remaining ${gbp(taxablePot)} drawn over ${drawdownYears} yrs (${gbp(annualTaxableDraw)}/yr) pays <strong>${gbp(annualDrawTax)}/yr</strong> tax — an effective withdrawal rate of <strong>${effWithdrawRate.toFixed(2)}%</strong>. <em>(Illustrative shortcuts only: 0% inside PA · 15% Basic 75%×20% · 30% Higher 75%×40%.)</em>`;
+
+      // Guardrail warnings
+      const warns = [];
+      if (solved.capped) {
+        warns.push(`Annual Net Cash Committed exceeds your max possible net reduction from salary; Pension contribution capped at <strong>${gbp(grossEquiv)}</strong> (actual net cost <strong>${gbp(actualNetCost)}</strong>).`);
+      }
+      if (netBudget > TAX_CFG.isaAllowance) {
+        warns.push(`<strong>ISA Allowance Cap:</strong> ${gbp(netBudget)} exceeds the 2026/27 annual ISA allowance of <strong>£20,000</strong>. Overflow would typically sit in a taxable General Investment Account (note: taxable savings/property rates rise to 24%/44%/49% from April 2027).`);
+      }
+      if (totalAnnualIntoPension > TAX_CFG.aaFull) {
+        warns.push(`<strong>Annual Allowance Exceeded:</strong> Total annual pension input (${gbp(totalAnnualIntoPension)}) exceeds the standard <strong>£60,000</strong> Annual Allowance (may require prior 3-year carry-forward; check Tapered AA if Threshold &gt; £200k &amp; Adjusted &gt; £260k).`);
+      }
+      if (method === "salary_sacrifice" && salary > 0 && (salary - grossEquiv) < TAX_CFG.nlwAnnual375) {
+        warns.push(`<strong>NMW Floor Warning:</strong> Post-sacrifice pay (${gbp(salary - grossEquiv)}) drops below the ~£24,785/yr April 2026 National Living Wage benchmark (37.5 hrs/wk × £12.71/hr).`);
+      }
+      if (lsaCapped) {
+        warns.push(`<strong>£268,275 Lump Sum Allowance (LSA) Hit:</strong> Tax-free cash on this pot is capped at <strong>${gbp(taxFreeLumpSum)}</strong> after accounting for your existing grown pot (${gbp(existingReal)} real). The excess is taxed as ordinary income on withdrawal.`);
+      }
+      if (method === "net_pay" && salary > 0 && (salary - grossEquiv) < TAX_CFG.paFull) {
+        warns.push(`<strong>Low-Earner Net Pay Note:</strong> Taxable pay falls under £12,570. Under HMRC rules from 2024/25+, HMRC issues a separate direct tax-free <em>Low Earner's Pension Payment</em> top-up to match Relief at Source.`);
+      }
+
+      const gBox = $("guardrail-box");
+      if (warns.length > 0) {
+        gBox.hidden = false;
+        gBox.innerHTML = `<strong>Statutory Guardrails &amp; Checks</strong><ul>${warns.map(w => `<li>${w}</li>`).join("")}</ul>`;
+      } else {
+        gBox.hidden = true;
+        gBox.innerHTML = "";
+      }
+
+      // Comparison Table
+      $("compare-head").innerHTML = includeLisa
+        ? `<th>Metric</th><th>Pension</th><th>S&amp;S ISA</th><th>LISA + ISA</th>`
+        : `<th>Metric</th><th>Pension</th><th>S&amp;S ISA</th>`;
+
+      const row = (lbl, pen, isa, lisa, cls = "") =>
+        `<tr${cls ? ` class="${cls}"` : ""}><td>${lbl}</td><td>${pen}</td><td>${isa}</td>${includeLisa ? `<td>${lisa}</td>` : ""}</tr>`;
+
+      const rowsHtml = [
+        row("Annual Net Pay Given Up", gbp(actualNetCost), gbp(netBudget), gbp(netBudget)),
+        row("Total Funded / yr (incl. Relief/Bonus)", gbp(totalAnnualIntoPension), gbp(netBudget), gbp(lisaTotalAnnual + isaOverflowAnnual)),
+        row("Gross Final Value (Nominal £)", gbp(penNominal), gbp(isaNominal), gbp(lisaComboNominal)),
+        row("Gross Final Value (Real Today's £)", gbp(penGrossReal), gbp(isaReal), gbp(lisaComboReal)),
+        row("Tax-Free Lump Sum (Real £)", gbp(taxFreeLumpSum), gbp(isaReal), gbp(lisaComboReal)),
+        row("Est. Withdrawal Tax (Real £)", penGrossReal > 0 ? "−" + gbp(totalDrawTaxReal) + ` (${effWithdrawRate.toFixed(1)}%)` : "£0", "£0 (0.0%)", "£0 (age 60+)"),
+        row("Net Spendable Real Value", gbp(penNetReal), gbp(isaReal), gbp(lisaComboReal), "row-total")
+      ];
+      if (includeLisa) {
+        rowsHtml.push(row("LISA Early Exit (&lt;60, 25% charge)", "Locked until 57*", gbp(isaReal), gbp(lisaPenaltyExitReal)));
+      }
+      rowsHtml.push(row("Standard Access Age", "57 (from Apr 2028)*", "Any age", "60 (or 1st home ≤£450k)"));
+      $("compare-body").innerHTML = rowsHtml.join("");
+
+      // Age 57 Bridge Box
+      const bBox = $("bridge-box");
+      if (retAge < TAX_CFG.nmpa2028) {
+        const bridgeYrs = TAX_CFG.nmpa2028 - retAge;
+        const yrsToRet = Math.max(0, retAge - curAge);
+        const realIsaRate = (1 + rIsaNet) / (1 + infl) - 1;
+        const pvBridge = Math.abs(realIsaRate) < 1e-9
+          ? fireSpend * bridgeYrs
+          : fireSpend * ((1 - Math.pow(1 + realIsaRate, -bridgeYrs)) / realIsaRate);
+        const isaAtRetReal = yrsToRet > 0
+          ? fvAnnualEndOfMonth(netBudget, rIsaNet, yrsToRet) / Math.pow(1 + infl, yrsToRet)
+          : 0;
+        const gap = isaAtRetReal - pvBridge;
+        bBox.hidden = false;
+        bBox.innerHTML = `<strong>UK FIRE Age 57 Bridge (${bridgeYrs} yrs from Age ${retAge} to 57):</strong> Simple cash need = <strong>${gbp(fireSpend * bridgeYrs)}</strong> (real). Present value assuming ${(realIsaRate * 100).toFixed(2)}% real return = <strong>${gbp(pvBridge)}</strong>. Contributing ${gbp(netBudget)}/yr for ${yrsToRet} yrs builds an S&amp;S ISA bridge of <strong>${gbp(isaAtRetReal)}</strong> (${gap >= 0 ? `<span class="good">+${gbp(gap)} surplus</span>` : `<span class="warn-txt">${gbp(Math.abs(gap))} shortfall</span>`}). <em>*Subject to protected pension age exemptions.</em>`;
+      } else {
+        bBox.hidden = true;
+      }
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    calculate();
+  </script>
+  <script src="/share.js" defer></script>
+  <script src="/calc-ux.js" defer></script>
+</body>
+</html>
