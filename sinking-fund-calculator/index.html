@@ -335,6 +335,14 @@
   <link rel="stylesheet" href="/calc-ux.css" />
   <link rel="stylesheet" href="/theme.css?v=1" />
   <script src="/theme.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQE95L0BQ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQE95L0BQ5');
+  </script>
 </head>
 <body>
   <div class="container">
@@ -772,7 +780,7 @@
         <tr>
           <td><strong>${escapeHtml(r.name)}</strong></td>
           <td>${r.months} mo</td>
-          <td style="color:var(--accent-2)"><strong>${r.pmt < 0.5 ? "Funded!" : fmt(r.pmt, sym) + "/mo"}</strong></td>
+          <td style="color:var(--accent-2)"><strong>${r.pmt < 0.5 ? "Funded!" : `${fmt(r.pmt, sym)}/mo`}</strong></td>
           <td style="color:var(--accent)">${fmt(r.intEarned, sym)}</td>
           <td>${r.pctFunded.toFixed(0)}%</td>
         </tr>
