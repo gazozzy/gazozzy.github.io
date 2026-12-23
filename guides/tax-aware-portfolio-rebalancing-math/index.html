@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('fm-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="icon" href="/favicon.ico" />
+  <title>Tax-Aware Portfolio Rebalancing Math: Cash-Only Thresholds, Drift Bands, and Capital Gains Drag | FinMath Tools</title>
+  <meta name="description" content="Exact portfolio rebalancing math comparing Standard Buy/Sell vs. Cash-Only proportional deficit allocation, the zero-sell cash threshold formula, 2026 LTCG/NIIT brackets, and capital gains drag on a $500k portfolio." />
+  <link rel="canonical" href="https://usefinmath.com/guides/tax-aware-portfolio-rebalancing-math/" />
+  <meta property="og:title" content="Tax-Aware Portfolio Rebalancing Math: Cash-Only Thresholds, Drift Bands, and Capital Gains Drag" />
+  <meta property="og:description" content="Derive the exact new cash needed to rebalance with $0 sold, compare proportional deficit allocation vs. selling, and model capital gains tax drag using 2026 IRS thresholds." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://usefinmath.com/guides/tax-aware-portfolio-rebalancing-math/" />
+  <link rel="stylesheet" href="/guides/guide.css?v=3" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Tax-Aware Portfolio Rebalancing Math: Cash-Only Thresholds, Drift Bands, and Capital Gains Drag",
+    "description": "A rigorous mathematical guide comparing Standard Buy/Sell rebalancing against Cash-Only proportional deficit allocation, the exact zero-sell contribution threshold, 2026 federal capital gains and NIIT brackets, and 5/25 drift-band execution rules.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "FinMath Tools",
+      "url": "https://usefinmath.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://usefinmath.com/guides/tax-aware-portfolio-rebalancing-math/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "FinMath Tools",
+        "item": "https://usefinmath.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://usefinmath.com/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Tax-Aware Portfolio Rebalancing Math",
+        "item": "https://usefinmath.com/guides/tax-aware-portfolio-rebalancing-math/"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much new cash do you need to rebalance a portfolio without selling any shares?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The exact zero-sell contribution threshold is New Cash = max(Current Value_i / Target Weight_i) - Current Total Portfolio Value. For a $100,000 portfolio where US Equities have grown to $62,000 against a 55% target, you need ($62,000 / 0.55) - $100,000 = $12,727.27 ($12,728 rounded up) of new cash to restore exact target weights with $0 sold."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I rebalance back to exact target weights or just back inside a ±5% band?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Inside tax-sheltered accounts, rebalancing all the way to exact target weights carries zero tax cost. Inside taxable accounts where sales realize 15%–23.8%+ federal gains tax (plus state tax), stopping once drift falls inside your ±5% band—or using cash flow to absorb the excess—usually preserves more after-tax wealth."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does switching to lower-cost ETFs justify realizing capital gains in a taxable account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compare the upfront capital gains tax against decades of lower annual expense ratios. High-fee funds (0.75%–1.00%+ ER) often pay back modest realized gains over long horizons, while swapping between a 0.08% fund and a 0.03% fund rarely justifies a big tax bill."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the 2026 federal long-term capital gains tax brackets and NIIT thresholds?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under IRS Revenue Procedure 2025-32 for tax year 2026, long-term capital gains (assets held more than one year) are taxed at 0% up to $49,450 taxable income (Single) or $98,900 (Married Filing Jointly), 15% up to $545,500 (Single) or $613,700 (MFJ), and 20% above those amounts. The additional 3.8% Net Investment Income Tax (NIIT) generally applies above $200,000 (Single) or $250,000 (MFJ) MAGI."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/theme.css?v=1" />
+  <script src="/theme.js?v=1" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQE95L0BQ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EQE95L0BQ5');
+  </script>
+</head>
+<body>
+  <div class="article-container">
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" class="brand">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/guides/" class="nav-link active">Guides</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <a href="/guides/">Guides</a>
+      <span class="sep">/</span>
+      <span>Tax-Aware Portfolio Rebalancing Math</span>
+    </nav>
+
+    <article class="prose">
+      <header class="article-header">
+        <div class="article-meta">
+          <span class="cat-pill cat-housing">Investing &amp; Portfolio</span>
+          <span>9 min read</span>
+          <span>&middot;</span>
+          <span>Updated December 23, 2026</span>
+        </div>
+        <h1>Tax-Aware Portfolio Rebalancing Math: Cash-Only Thresholds, Drift Bands, and Capital Gains Drag</h1>
+        <p class="article-lead">
+          Inside a 401(k), IRA, or ISA, rebalancing is purely a risk-control exercise: you sell winners, buy laggards, and pay <strong>$0 in capital gains tax</strong>. Inside a taxable brokerage account, that exact same sell order can trigger immediate federal taxes that forfeit decades of compounding. Using the exact math behind our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a> and 2026 IRS thresholds, this guide derives when new cash alone fixes portfolio drift, when you hit the "portfolio-scale wall," and how to execute a tax-aware rebalancing hierarchy.
+        </p>
+      </header>
+
+      <div class="tldr-box">
+        <div class="tldr-title">Key Mathematical Takeaways</div>
+        <ul>
+          <li><strong>Cash-Only rebalancing cuts drift without realizing gains:</strong> On a <strong>$100,000</strong> portfolio drifted to 62% US Equities (vs. 55% target), deploying <strong>$5,000</strong> of new cash via proportional deficit allocation puts <strong>$1,622</strong> into International Stocks, <strong>$3,243</strong> into Bonds, and <strong>$135</strong> into Cash—pulling max drift from <strong>+7.0% down to +4.0%</strong> with <strong>$0 sold</strong>.</li>
+          <li><strong>There is an exact zero-sell cash threshold:</strong> Restoring exact targets with zero sales requires <code>New Cash = max(V<sub>i</sub> &divide; w<sub>i</sub>) &minus; V<sub>total</sub></code>. On the default $100,000 portfolio, that threshold is <strong>$12,727.27</strong> (<strong>$12,728</strong> rounded up).</li>
+          <li><strong>Portfolio scale eventually defeats cash flow alone:</strong> On a <strong>$500,000</strong> taxable 60/40 portfolio drifted to 70/30, fully fixing drift without selling requires <strong>$83,333.33</strong> in new cash. Selling $50,000 of equities (assuming a 50% embedded gain ratio) triggers <strong>$3,750</strong> in tax at 15% LTCG—or <strong>$4,700</strong> at 18.8% (15% + 3.8% NIIT), representing <strong>$18,188</strong> in foregone 20-year compounding at 7%.</li>
+          <li><strong>Coordinate accounts before ever selling taxable shares:</strong> Treat tax-sheltered and taxable accounts as one combined portfolio, turn off auto-DRIP on overweight taxable holdings, and use <strong>5/25 drift bands</strong> so you only rebalance when risk meaningfully diverges.</li>
+        </ul>
+      </div>
+
+      <nav class="toc-box" aria-label="Table of contents">
+        <strong>In This Guide</strong>
+        <ol>
+          <li><a href="#standard-vs-cash-only">Standard Buy/Sell vs. Cash-Only Proportional Deficit ($100,000 Portfolio)</a></li>
+          <li><a href="#zero-sell-threshold">The Exact Zero-Sell Cash Threshold Formula &amp; Contribution Sweep</a></li>
+          <li><a href="#portfolio-scale-wall">The Portfolio-Scale Wall: Capital Gains Drag on a $500,000 Taxable Account</a></li>
+          <li><a href="#tax-brackets-2026">2026 Federal Long-Term Capital Gains &amp; NIIT Thresholds</a></li>
+          <li><a href="#execution-hierarchy">3-Tier Execution Hierarchy, 5/25 Drift Bands &amp; Wash-Sale Traps</a></li>
+          <li><a href="#faq">Frequently Asked Questions &amp; Primary Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="standard-vs-cash-only">
+        <h2>1. Standard Buy/Sell vs. Cash-Only Proportional Deficit ($100,000 Portfolio)</h2>
+        <p>
+          Both the <a href="https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset" target="_blank" rel="noopener noreferrer">SEC/Investor.gov Beginners' Guide to Asset Allocation</a> and <a href="https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification" target="_blank" rel="noopener noreferrer">FINRA</a> emphasize that rebalancing exists primarily to keep portfolio risk aligned with your target mix after strong rallies push equities overweight. The mechanical question is <em>how</em> you close the gap: sell overweight winners (<strong>Standard</strong>) or route fresh cash exclusively into laggards (<strong>Cash-Only</strong>).
+        </p>
+        <p>
+          Consider the default scenario in our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a>: a <strong>$100,000</strong> portfolio targeting 55% US Equities / 20% International Stocks / 20% Bonds / 5% Cash, where US Equities have rallied to <strong>62.0%</strong> (+7.0% drift) and you are contributing <strong>$5,000</strong> in new cash (final total: <strong>$105,000</strong>).
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Asset Class</th>
+                <th class="num">Current Value (%)</th>
+                <th class="num">Target %</th>
+                <th class="num">Standard Mode (Action &rarr; Final %)</th>
+                <th class="num">Cash-Only Mode (Action &rarr; Final %)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>US Equities</strong></td>
+                <td class="num">$62,000 (62.0%)</td>
+                <td class="num">55.0%</td>
+                <td class="bad">Sell $4,250 &rarr; 55.0%</td>
+                <td class="num">Hold ($0) &rarr; 59.0%</td>
+              </tr>
+              <tr>
+                <td><strong>International Stocks</strong></td>
+                <td class="num">$18,000 (18.0%)</td>
+                <td class="num">20.0%</td>
+                <td class="good">Buy $3,000 &rarr; 20.0%</td>
+                <td class="good">Buy $1,622 &rarr; 18.7%</td>
+              </tr>
+              <tr>
+                <td><strong>Bonds / Fixed Income</strong></td>
+                <td class="num">$15,000 (15.0%)</td>
+                <td class="num">20.0%</td>
+                <td class="good">Buy $6,000 &rarr; 20.0%</td>
+                <td class="good">Buy $3,243 &rarr; 17.4%</td>
+              </tr>
+              <tr>
+                <td><strong>Cash / Alternatives</strong></td>
+                <td class="num">$5,000 (5.0%)</td>
+                <td class="num">5.0%</td>
+                <td class="good">Buy $250 &rarr; 5.0%</td>
+                <td class="good">Buy $135 &rarr; 4.9%</td>
+              </tr>
+              <tr>
+                <td><strong>Totals / Max Drift</strong></td>
+                <td class="num">$100,000 (+7.0%)</td>
+                <td class="num">100.0%</td>
+                <td class="num">$9,250 Buy / $4,250 Sell (0.0% drift)</td>
+                <td class="good">$5,000 Buy / $0 Sell (+4.0% drift)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Notice how every dollar in Cash-Only mode follows <strong>proportional deficit allocation</strong>—the exact formula implemented inside our calculator:
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">Proportional Deficit Formula (Cash-Only Mode)</div>
+          <pre>TargetValue_i = (TotalCurrent + NewCash) &times; (TargetWeight_i)
+Deficit_i     = max(0, TargetValue_i &minus; CurrentValue_i)
+Buy_i         = NewCash &times; (Deficit_i &divide; Sum of All Deficits)</pre>
+        </div>
+
+        <p>
+          At $105,000 total portfolio value, International Stocks have a $3,000 deficit ($21,000 target &minus; $18,000 current), Bonds have a $6,000 deficit ($21,000 &minus; $15,000), and Cash has a $250 deficit ($5,250 &minus; $5,000)—a total underweight shortfall of <strong>$9,250</strong>. Because $5,000 is smaller than $9,250, Cash-Only mode multiplies each asset's share of the deficit by $5,000: Bonds receive 64.9% ($3,243), International receives 32.4% ($1,622), and Cash receives 2.7% ($135). Even though you did not reach exact 55/20/20/5 weights, US Equity drift fell from <strong>+7.0%</strong> down to <strong>+4.0%</strong>—back inside a standard &plusmn;5% tolerance band with <strong>$0 in taxable sales</strong>.
+        </p>
+
+        <div class="calc-cta">
+          <div class="calc-cta-text">
+            <strong>Test Your Own Portfolio Weights &amp; New Cash Deposit</strong>
+            <span>Switch between Standard and Cash-Only modes on your real balances to compare exact buy/sell orders and remaining drift.</span>
+          </div>
+          <a href="/portfolio-rebalancing/" class="cta-btn">Open Rebalancing Calculator &rarr;</a>
+        </div>
+      </section>
+
+      <section id="zero-sell-threshold">
+        <h2>2. The Exact Zero-Sell Cash Threshold Formula &amp; Contribution Sweep</h2>
+        <p>
+          Investors often guess how much fresh cash it takes to eliminate drift completely without selling a single share. The closed-form solution is remarkably simple: find the asset with the highest ratio of current dollars to target weight, and scale the entire portfolio up until that asset sits exactly at its target percentage.
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">Exact Zero-Sell Cash Threshold Formula</div>
+          <pre>Required Total Portfolio = max_i( CurrentValue_i &divide; TargetWeight_i )
+New Cash (Zero-Sell)     = Required Total Portfolio &minus; CurrentTotal</pre>
+        </div>
+
+        <p>
+          On our default $100,000 portfolio, US Equities ($62,000 &divide; 0.55 = <strong>$112,727.27</strong>) sets the binding ceiling (compared with $90,000 for International, $75,000 for Bonds, and $100,000 for Cash). Subtracting the current $100,000 portfolio gives <strong>$12,727.27</strong> (<strong>$12,728</strong> in whole dollars). Any contribution below that threshold leaves partial drift in Cash-Only mode; any contribution at or above it eliminates 100% of drift with $0 sold.
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>New Cash Added</th>
+                <th class="num">Cash-Only US %</th>
+                <th class="num">Cash-Only Intl %</th>
+                <th class="num">Cash-Only Bonds %</th>
+                <th class="num">Max Drift Left</th>
+                <th class="num">Standard US Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$2,000</td>
+                <td class="num">60.8%</td>
+                <td class="num">18.2%</td>
+                <td class="num">16.0%</td>
+                <td class="warn">+5.8%</td>
+                <td class="bad">Sell $5,900</td>
+              </tr>
+              <tr>
+                <td>$5,000 (Default)</td>
+                <td class="num">59.0%</td>
+                <td class="num">18.7%</td>
+                <td class="num">17.4%</td>
+                <td class="good">+4.0%</td>
+                <td class="bad">Sell $4,250</td>
+              </tr>
+              <tr>
+                <td>$8,000</td>
+                <td class="num">57.4%</td>
+                <td class="num">19.2%</td>
+                <td class="num">18.5%</td>
+                <td class="good">+2.4%</td>
+                <td class="bad">Sell $2,600</td>
+              </tr>
+              <tr>
+                <td><strong>$12,728 (Zero-Sell)</strong></td>
+                <td class="good">55.0%</td>
+                <td class="good">20.0%</td>
+                <td class="good">20.0%</td>
+                <td class="good">0.0%</td>
+                <td class="good">Hold ($0)</td>
+              </tr>
+              <tr>
+                <td>$15,000</td>
+                <td class="good">55.0%</td>
+                <td class="good">20.0%</td>
+                <td class="good">20.0%</td>
+                <td class="good">0.0%</td>
+                <td class="good">Buy $1,250</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          <em>Note: Percentages rounded to one decimal place from the exact <code>/portfolio-rebalancing/</code> simulation engine. Above $12,727.27, Standard and Cash-Only modes produce identical buy-only trades because every asset has a positive target deficit.</em>
+        </p>
+      </section>
+
+      <section id="portfolio-scale-wall">
+        <h2>3. The Portfolio-Scale Wall: Capital Gains Drag on a $500,000 Taxable Account</h2>
+        <p>
+          Cash-Only rebalancing works effortlessly in early accumulation years when annual contributions equal 10%–25% of your balance. Eventually, however, you hit the <strong>portfolio-scale wall</strong>: market swings in a mid-six-figure portfolio dwarf annual savings.
+        </p>
+        <p>
+          Suppose you hold a <strong>$500,000 taxable 60/40 portfolio</strong> that drifted to <strong>70% US Equities ($350,000) / 30% Bonds ($150,000)</strong>, and your equity shares carry a <strong>50% embedded long-term capital gain ratio</strong> (meaning half of every dollar sold is taxable gain). Using our zero-sell formula, fixing +10.0% drift with zero sales now requires <code>($350,000 &divide; 0.60) &minus; $500,000 =</code> <strong>$83,333.33</strong> (<strong>$83,334</strong> rounded up) in fresh cash. Here is what happens across realistic annual contribution levels:
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>New Cash</th>
+                <th class="num">Std. Sell</th>
+                <th class="num">50% Gain</th>
+                <th class="num">15% LTCG</th>
+                <th class="num">18.8% Tax*</th>
+                <th class="num">20y Cost @ 7%**</th>
+                <th class="num">Cash-Only US</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$0</td>
+                <td class="num">$50,000</td>
+                <td class="num">$25,000</td>
+                <td class="warn">$3,750</td>
+                <td class="bad">$4,700</td>
+                <td class="bad">$18,188</td>
+                <td class="bad">70.0% (+10.0%)</td>
+              </tr>
+              <tr>
+                <td>$15,000</td>
+                <td class="num">$41,000</td>
+                <td class="num">$20,500</td>
+                <td class="warn">$3,075</td>
+                <td class="bad">$3,854</td>
+                <td class="bad">$14,914</td>
+                <td class="warn">68.0% (+8.0%)</td>
+              </tr>
+              <tr>
+                <td>$30,000</td>
+                <td class="num">$32,000</td>
+                <td class="num">$16,000</td>
+                <td class="num">$2,400</td>
+                <td class="warn">$3,008</td>
+                <td class="warn">$11,640</td>
+                <td class="warn">66.0% (+6.0%)</td>
+              </tr>
+              <tr>
+                <td>$50,000</td>
+                <td class="num">$20,000</td>
+                <td class="num">$10,000</td>
+                <td class="num">$1,500</td>
+                <td class="num">$1,880</td>
+                <td class="num">$7,275</td>
+                <td class="good">63.6% (+3.6%)</td>
+              </tr>
+              <tr>
+                <td><strong>$83,334</strong></td>
+                <td class="good">$0</td>
+                <td class="good">$0</td>
+                <td class="good">$0</td>
+                <td class="good">$0</td>
+                <td class="good">$0</td>
+                <td class="good">60.0% (0.0%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          <em>*18.8% combines the 15% federal LTCG rate with the 3.8% Net Investment Income Tax (NIIT). For ultra-high earners in the 20% LTCG + 3.8% NIIT bracket (23.8%), the $0-cash scenario triggers <strong>$5,950</strong> in federal tax immediately (<strong>$23,025</strong> compounded over 20 years at 7%). **20y Cost @ 7% compounds the 18.8% federal tax column (<code>Tax &times; 1.07<sup>20</sup></code>, effective annual return, pre-tax, excluding state income taxes).</em>
+        </p>
+
+        <div class="callout callout-warn">
+          <strong>Important Cost-Basis Nuance (Not Always Permanent "Double Loss"):</strong> Paying $4,700 in capital gains tax today raises the cost basis on the reinvested bond position, so you will not pay tax on that same $25,000 gain a second time later. The real wealth drag comes from two effects:
+          <ul>
+            <li><strong>Lost compounding:</strong> Surrendering $4,700 early forfeits 20 years of growth on those tax dollars.</li>
+            <li><strong>Lost tax-elimination options:</strong> Realizing gains today gives up the chance to sell in a <strong>0% LTCG retirement bracket</strong>, donate appreciated shares to charity, or receive a <strong>step-up in basis at death</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tax-brackets-2026">
+        <h2>4. 2026 Federal Long-Term Capital Gains &amp; NIIT Thresholds</h2>
+        <p>
+          Before executing any taxable sale, check which federal rate applies to the realized gain under <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener noreferrer">IRS Revenue Procedure 2025-32</a> (tax year 2026), <a href="https://www.irs.gov/taxtopics/tc409" target="_blank" rel="noopener noreferrer">IRS Topic No. 409</a> (Capital Gains and Losses), and <a href="https://www.irs.gov/taxtopics/tc559" target="_blank" rel="noopener noreferrer">IRS Topic No. 559</a> (Net Investment Income Tax). Short-term gains (held <strong>one year or less</strong>) are taxed as ordinary income—often dramatically higher than long-term rates.
+        </p>
+
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>2026 Federal LTCG Rate</th>
+                <th class="num">Single (Taxable Income)</th>
+                <th class="num">Married Filing Jointly (Taxable Income)</th>
+                <th>Planning Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="good"><strong>0% LTCG</strong></td>
+                <td class="num">Up to $49,450</td>
+                <td class="num">Up to $98,900</td>
+                <td>Early retirees or sabbatical years can rebalance <em>and</em> step up basis tax-free.</td>
+              </tr>
+              <tr>
+                <td><strong>15% LTCG</strong></td>
+                <td class="num">$49,451 &ndash; $545,500</td>
+                <td class="num">$98,901 &ndash; $613,700</td>
+                <td>Prioritize tax-sheltered trades and cash flow first; use specific-ID lots if selling.</td>
+              </tr>
+              <tr>
+                <td class="bad"><strong>20% LTCG</strong></td>
+                <td class="num">Over $545,500</td>
+                <td class="num">Over $613,700</td>
+                <td>Avoid unnecessary taxable sales unless drift severely exceeds risk tolerance.</td>
+              </tr>
+              <tr>
+                <td class="warn"><strong>+3.8% NIIT Surtax</strong></td>
+                <td class="num">MAGI over $200,000</td>
+                <td class="num">MAGI over $250,000</td>
+                <td>Applies on top of the 15% or 20% rate (18.8% or 23.8% effective federal total).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          <em>Note: Taxable income thresholds exclude state and local capital gains taxes. NIIT thresholds ($200,000 Single / $250,000 MFJ) are not indexed for inflation.</em>
+        </p>
+      </section>
+
+      <section id="execution-hierarchy">
+        <h2>5. 3-Tier Execution Hierarchy, 5/25 Drift Bands &amp; Wash-Sale Traps</h2>
+        <p>
+          If your household holds both taxable brokerage accounts and retirement accounts (401(k), Traditional IRA, Roth IRA), treat everything as <strong>one combined asset allocation</strong> and execute in strict tax-cost order:
+        </p>
+        <div class="two-col">
+          <div class="mini-card mc-good">
+            <h3>Tier 1: Zero-Tax Internal Trades</h3>
+            <p>Do all selling and buying inside your 401(k) or IRA first. Selling appreciated stocks and buying bonds inside a tax-sheltered account resets your household allocation immediately with <strong>$0 federal or state capital gains tax</strong>.</p>
+          </div>
+          <div class="mini-card mc-good">
+            <h3>Tier 2: Cash Flow &amp; Disabled Auto-DRIP</h3>
+            <p>Turn off automatic dividend reinvestment (DRIP) in taxable accounts on overweight funds. Route quarterly cash dividends and fresh paycheck deposits straight into underweight assets using proportional deficit allocation. Compare reinvestment trade-offs in our <a href="/dividend-drip/">Dividend DRIP Calculator</a>.</p>
+          </div>
+          <div class="mini-card mc-warn">
+            <h3>Tier 3: Surgical Taxable Sales (Specific ID)</h3>
+            <p>When Tier 1 and Tier 2 cannot bring drift back inside your tolerance band, sell <strong>highest-basis long-term lots first</strong> (or harvest losing lots) via Specific Identification instead of FIFO/average cost—minimizing realized gain per dollar sold.</p>
+          </div>
+          <div class="mini-card">
+            <h3>Watch the 30-Day Wash-Sale Window</h3>
+            <p>Under <a href="https://www.irs.gov/publications/p550" target="_blank" rel="noopener noreferrer">IRS Publication 550</a>, selling a fund at a loss and buying a "substantially identical" security within <strong>30 days before or after</strong> (including via auto-DRIP or inside an IRA) disallows the tax loss immediately.</p>
+          </div>
+        </div>
+
+        <p>
+          Finally, pair your execution hierarchy with <strong>5/25 drift bands</strong> rather than hyper-active monthly trading: act only when a major asset class drifts by <strong>&plusmn;5 percentage points</strong> absolute (e.g., 55% US Equities reaching 60% or 50%) or a smaller sleeve drifts by <strong>&plusmn;25% relative</strong> (e.g., a 10% sleeve reaching 12.5% or 7.5%). Notice in Table 3 that adding $50,000 of new cash to a drifted $500,000 portfolio pulled US Equities from +10.0% drift down to <strong>+3.6%</strong>—eliminating the need for a $20,000 taxable sale altogether. Keeping risk drift bounded matters most right before retirement, where accidentally drifting from 60/40 to 80/20 dramatically amplifies <a href="/sequence-of-returns/">Sequence of Returns Risk</a>.
+        </p>
+      </section>
+
+      <section id="faq">
+        <h2>6. Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>How much new cash do you need to rebalance a portfolio without selling any shares?</summary>
+            <p>Compute <code>max(CurrentValue_i &divide; TargetWeight_i) &minus; CurrentTotalPortfolio</code>. On the default $100,000 portfolio with $62,000 in US Equities against a 55% target, you need <code>($62,000 &divide; 0.55) &minus; $100,000 =</code> <strong>$12,727.27</strong> ($12,728 rounded up) to restore exact 55/20/20/5 weights with $0 sold.</p>
+          </details>
+          <details>
+            <summary>Should I rebalance back to exact target weights or just back inside a &plusmn;5% band?</summary>
+            <p>Inside tax-sheltered accounts, rebalancing all the way to exact target weights carries zero tax cost. Inside taxable accounts where sales realize 15%–23.8%+ federal gains tax (plus state tax), stopping once drift falls inside your &plusmn;5% band—or using cash flow to absorb the excess—usually preserves more after-tax wealth.</p>
+          </details>
+          <details>
+            <summary>Does switching to lower-cost ETFs justify realizing capital gains in a taxable account?</summary>
+            <p>Compare the upfront capital gains tax against decades of lower annual expense ratios using our <a href="/etf-fee-drag/">ETF Fee Drag Calculator</a>. High-fee funds (0.75%–1.00%+ ER) often pay back modest realized gains over long horizons, while swapping between a 0.08% fund and a 0.03% fund rarely justifies a big tax bill.</p>
+          </details>
+          <details>
+            <summary>What are the 2026 federal long-term capital gains tax brackets and NIIT thresholds?</summary>
+            <p>Under IRS Revenue Procedure 2025-32 for tax year 2026, long-term capital gains (assets held more than one year) are taxed at 0% up to $49,450 taxable income (Single) or $98,900 (Married Filing Jointly), 15% up to $545,500 (Single) or $613,700 (MFJ), and 20% above those amounts. The additional 3.8% Net Investment Income Tax (NIIT) generally applies above $200,000 (Single) or $250,000 (MFJ) MAGI.</p>
+          </details>
+        </div>
+
+        <h3>Sources &amp; Primary Methodology</h3>
+        <ul>
+          <li>
+            <strong>U.S. Securities and Exchange Commission (Investor.gov).</strong>
+            <a href="https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset" target="_blank" rel="noopener noreferrer">"Beginners' Guide to Asset Allocation, Diversification, and Rebalancing."</a>
+            Investor.gov (calendar vs. threshold-based rebalancing fundamentals and drift risk management).
+          </li>
+          <li>
+            <strong>FINRA.</strong>
+            <a href="https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification" target="_blank" rel="noopener noreferrer">"Asset Allocation and Diversification."</a>
+            FINRA.org (role of rebalancing in maintaining risk tolerance across market cycles).
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener noreferrer">"Revenue Procedure 2025-32 (Tax Year 2026 Inflation Adjustments)."</a>
+            IRS.gov (2026 long-term capital gains tax rate thresholds for Single and Married Filing Jointly filers).
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/taxtopics/tc409" target="_blank" rel="noopener noreferrer">"Topic no. 409, Capital gains and losses."</a>
+            IRS.gov (short-term vs. long-term holding periods, $3,000 annual net capital loss deduction limit, and loss carryforwards).
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/taxtopics/tc559" target="_blank" rel="noopener noreferrer">"Topic no. 559, Net investment income tax."</a>
+            IRS.gov (3.8% NIIT statutory MAGI thresholds of $200,000 Single / $250,000 MFJ).
+          </li>
+          <li>
+            <strong>Internal Revenue Service (IRS).</strong>
+            <a href="https://www.irs.gov/publications/p550" target="_blank" rel="noopener noreferrer">"Publication 550, Investment Income and Expenses."</a>
+            IRS.gov (wash-sale 30-day rule and cost-basis accounting guidance).
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <section class="related-box">
+      <h2>Related Tools &amp; Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/portfolio-rebalancing/">
+          <strong>Portfolio Rebalancing <span style="white-space:nowrap;">Calculator &rarr;</span></strong>
+          <span>Compare Standard Buy/Sell and Cash-Only proportional deficit trades on your own holdings.</span>
+        </a>
+        <a class="related-card" href="/etf-fee-drag/">
+          <strong>ETF Fee Drag <span style="white-space:nowrap;">Calculator &rarr;</span></strong>
+          <span>Quantify 30-year compounding drag from fund expense ratios before swapping legacy holdings.</span>
+        </a>
+        <a class="related-card" href="/sequence-of-returns/">
+          <strong>Sequence of Returns <span style="white-space:nowrap;">Risk &rarr;</span></strong>
+          <span>See why unchecked equity drift right before retirement magnifies early drawdown danger.</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational Disclaimer:</strong> All rebalancing tables and capital gains illustrations are educational simulations based on simplified federal tax rates (excluding state/local taxes, transaction fees, and bid-ask spreads). Tax rules depend on individual filing status, lot basis, and holding periods; consult a qualified tax advisor or fiduciary financial planner for personalized guidance.
+    </div>
+
+    <footer>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

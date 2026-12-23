@@ -11,7 +11,7 @@ Mathematical deep-dive guides: **[https://usefinmath.com/guides/](https://usefin
 - **Income & Career**
 - **Budgeting & Habits**
 
-It also includes **10 in-depth mathematical guides** explaining assumptions, edge cases, and break-even thresholds.
+It also includes **12 in-depth mathematical guides** explaining assumptions, edge cases, and break-even thresholds.
 
 ## Architecture & Privacy
 

@@ -960,6 +960,38 @@ body {
   border-bottom: none;
 }
 
+.guide-table td:first-child.good,
+.guide-table td:first-child.warn,
+.guide-table td:first-child.bad {
+  text-align: left;
+}
+
+.guide-table td[rowspan] {
+  vertical-align: top;
+  border-right: 1px solid var(--border);
+}
+
+.guide-table tr.sub-row td:first-child {
+  color: var(--body-text);
+  font-weight: 400;
+}
+
+.guide-table tr.last-group td[rowspan] {
+  border-bottom: none;
+}
+
+.callout ul {
+  margin: 8px 0 0 18px;
+}
+
+.callout li {
+  margin-bottom: 5px;
+}
+
+.callout li:last-child {
+  margin-bottom: 0;
+}
+
 /* 2-Column Decision / Pitfall Cards */
 .two-col {
   display: grid;

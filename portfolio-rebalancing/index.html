@@ -328,6 +328,20 @@
       .card { padding: 15px; }
       .row-2, .row-3 { grid-template-columns: 1fr; }
     }
+    .guide-callout {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-top: 16px; padding: 13px 16px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px;
+    }
+    .guide-callout-text { font-size: 0.88rem; color: var(--muted); min-width: 0; flex: 1 1 220px; }
+    .guide-callout-text strong { color: var(--text); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .guide-callout-link {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent) !important;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 7px; padding: 7px 13px;
+      font-size: 0.84rem; font-weight: 700; text-decoration: none !important; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .guide-callout-link:hover { background: rgba(56, 189, 248, 0.24); border-color: var(--accent); }
+    @media (max-width: 480px) { .guide-callout-link { white-space: normal; width: 100%; text-align: center; } }
   </style>
   <link rel="stylesheet" href="/calc-ux.css" />
   <link rel="stylesheet" href="/theme.css?v=1" />
@@ -525,6 +539,14 @@
         <p><strong>Proportional Deficit Allocation Used in Cash-Only Mode:</strong></p>
         <code>Buy_i = New Cash × [ max(0, TargetValue_i − CurrentValue_i) ÷ Total Underweight Deficit ]</code>
         <p>Every dollar of new cash flows strictly to assets currently below their target dollar value, weighted by how far behind each holding sits.</p>
+      </div>
+
+      <div class="guide-callout">
+        <div class="guide-callout-text">
+          <strong>Tax-Aware Rebalancing: Zero-Sell Thresholds &amp; Capital Gains Drag</strong>
+          See the exact new-cash formula to eliminate drift with $0 sold, 2026 LTCG/NIIT brackets, and the $500k taxable portfolio scale test.
+        </div>
+        <a class="guide-callout-link" href="/guides/tax-aware-portfolio-rebalancing-math/">Read the full mathematical deep dive &rarr;</a>
       </div>
     </section>
 
