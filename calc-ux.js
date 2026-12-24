@@ -715,6 +715,7 @@
       if (heroValEl) {
         const txt = heroValEl.textContent.trim();
         stickyVal.textContent = txt || "—";
+        stickyVal.style.color = heroValEl.style.color || "";
       }
       const mobileStacked = isStackedMobileLayout();
       if (!mobileStacked || isInputFocused || isKeyboardOpen) {
@@ -728,7 +729,7 @@
 
     if (heroValEl && typeof MutationObserver === "function") {
       const obs = new MutationObserver(syncSticky);
-      obs.observe(heroValEl, { childList: true, characterData: true, subtree: true });
+      obs.observe(heroValEl, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
     }
 
     document.addEventListener("focusin", (e) => {

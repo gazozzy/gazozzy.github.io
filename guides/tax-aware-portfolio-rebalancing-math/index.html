@@ -12,6 +12,12 @@
   <meta property="og:description" content="Derive the exact new cash needed to rebalance with $0 sold, compare proportional deficit allocation vs. selling, and model capital gains tax drag using 2026 IRS thresholds." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://usefinmath.com/guides/tax-aware-portfolio-rebalancing-math/" />
+  <meta property="og:image" content="https://usefinmath.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FinMath Tools — Exact Financial and Mathematical Simulators" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://usefinmath.com/og-image.png" />
   <link rel="stylesheet" href="/guides/guide.css?v=3" />
 
   <script type="application/ld+json">
@@ -19,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Tax-Aware Portfolio Rebalancing Math: Cash-Only Thresholds, Drift Bands, and Capital Gains Drag",
-    "description": "A rigorous mathematical guide comparing Standard Buy/Sell rebalancing against Cash-Only proportional deficit allocation, the exact zero-sell contribution threshold, 2026 federal capital gains and NIIT brackets, and 5/25 drift-band execution rules.",
+    "description": "A rigorous mathematical guide comparing Standard Buy/Sell rebalancing against Cash-Only proportional deficit allocation, the exact zero-sell contribution threshold, 2026 federal capital gains and NIIT brackets, and 5/25 drift-band guidelines.",
     "datePublished": "2026-12-23",
     "dateModified": "2026-12-23",
     "author": {
@@ -145,7 +151,7 @@
         </div>
         <h1>Tax-Aware Portfolio Rebalancing Math: Cash-Only Thresholds, Drift Bands, and Capital Gains Drag</h1>
         <p class="article-lead">
-          Inside a 401(k), IRA, or ISA, rebalancing is purely a risk-control exercise: you sell winners, buy laggards, and pay <strong>$0 in capital gains tax</strong>. Inside a taxable brokerage account, that exact same sell order can trigger immediate federal taxes that forfeit decades of compounding. Using the exact math behind our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a> and 2026 IRS thresholds, this guide derives when new cash alone fixes portfolio drift, when you hit the "portfolio-scale wall," and how to execute a tax-aware rebalancing hierarchy.
+          Inside a 401(k), IRA, or UK ISA, rebalancing is purely a risk-control exercise: you sell winners, buy laggards, and pay <strong>$0 in capital gains tax</strong>. Inside a taxable brokerage account, that exact same sell order can trigger immediate federal taxes that forfeit decades of compounding. Using the exact math behind our <a href="/portfolio-rebalancing/">Portfolio Rebalancing Calculator</a> and 2026 IRS thresholds, this guide derives when new cash alone fixes portfolio drift, when you hit the "portfolio-scale wall," and how to execute a tax-aware rebalancing hierarchy.
         </p>
       </header>
 
@@ -155,7 +161,7 @@
           <li><strong>Cash-Only rebalancing cuts drift without realizing gains:</strong> On a <strong>$100,000</strong> portfolio drifted to 62% US Equities (vs. 55% target), deploying <strong>$5,000</strong> of new cash via proportional deficit allocation puts <strong>$1,622</strong> into International Stocks, <strong>$3,243</strong> into Bonds, and <strong>$135</strong> into Cash—pulling max drift from <strong>+7.0% down to +4.0%</strong> with <strong>$0 sold</strong>.</li>
           <li><strong>There is an exact zero-sell cash threshold:</strong> Restoring exact targets with zero sales requires <code>New Cash = max(V<sub>i</sub> &divide; w<sub>i</sub>) &minus; V<sub>total</sub></code>. On the default $100,000 portfolio, that threshold is <strong>$12,727.27</strong> (<strong>$12,728</strong> rounded up).</li>
           <li><strong>Portfolio scale eventually defeats cash flow alone:</strong> On a <strong>$500,000</strong> taxable 60/40 portfolio drifted to 70/30, fully fixing drift without selling requires <strong>$83,333.33</strong> in new cash. Selling $50,000 of equities (assuming a 50% embedded gain ratio) triggers <strong>$3,750</strong> in tax at 15% LTCG—or <strong>$4,700</strong> at 18.8% (15% + 3.8% NIIT), representing <strong>$18,188</strong> in foregone 20-year compounding at 7%.</li>
-          <li><strong>Coordinate accounts before ever selling taxable shares:</strong> Treat tax-sheltered and taxable accounts as one combined portfolio, turn off auto-DRIP on overweight taxable holdings, and use <strong>5/25 drift bands</strong> so you only rebalance when risk meaningfully diverges.</li>
+          <li><strong>Coordinate accounts before ever selling taxable shares:</strong> Treat tax-sheltered and taxable accounts as one combined portfolio, turn off auto-DRIP on overweight taxable holdings, and consider a common rule of thumb like <strong>5/25 drift bands</strong> so you only rebalance when risk meaningfully diverges.</li>
         </ul>
       </div>
 
@@ -490,7 +496,7 @@ New Cash (Zero-Sell)     = Required Total Portfolio &minus; CurrentTotal</pre>
         </div>
 
         <p>
-          Finally, pair your execution hierarchy with <strong>5/25 drift bands</strong> rather than hyper-active monthly trading: act only when a major asset class drifts by <strong>&plusmn;5 percentage points</strong> absolute (e.g., 55% US Equities reaching 60% or 50%) or a smaller sleeve drifts by <strong>&plusmn;25% relative</strong> (e.g., a 10% sleeve reaching 12.5% or 7.5%). Notice in Table 3 that adding $50,000 of new cash to a drifted $500,000 portfolio pulled US Equities from +10.0% drift down to <strong>+3.6%</strong>—eliminating the need for a $20,000 taxable sale altogether. Keeping risk drift bounded matters most right before retirement, where accidentally drifting from 60/40 to 80/20 dramatically amplifies <a href="/sequence-of-returns/">Sequence of Returns Risk</a>.
+          Finally, pair your execution hierarchy with a common rebalancing guideline such as <strong>5/25 drift bands</strong> (a widely used rule of thumb rather than a strict requirement) instead of hyper-active monthly trading: act only when a major asset class drifts by <strong>&plusmn;5 percentage points</strong> absolute (e.g., 55% US Equities reaching 60% or 50%) or a smaller sleeve drifts by <strong>&plusmn;25% relative</strong> (e.g., a 10% sleeve reaching 12.5% or 7.5%). Notice in Table 3 that adding $50,000 of new cash to a drifted $500,000 portfolio pulled US Equities from +10.0% drift down to <strong>+3.6%</strong>—eliminating the need for a $20,000 taxable sale altogether. Keeping risk drift bounded matters most right before retirement, where accidentally drifting from 60/40 to 80/20 dramatically amplifies <a href="/sequence-of-returns/">Sequence of Returns Risk</a>.
         </p>
       </section>
 
