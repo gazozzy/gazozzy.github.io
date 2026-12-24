@@ -1,0 +1,82 @@
+# FinMath Tools (usefinmath.com)
+
+> Free, mathematically rigorous personal finance and investing simulators plus worked mathematical guides. Every calculator runs 100% client-side in pure HTML/CSS/Vanilla JavaScript with zero accounts, zero paywalls, multi-currency support (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, `TRY`), Light/Dark mode, and URL-compressed shareable scenarios (`#s=`). Includes 2026/27 U.S. IRS and UK HMRC tax parameters.
+
+## Core Hubs & Policies
+
+- [FinMath Tools Homepage (All 37 Calculators)](https://usefinmath.com/): Searchable, filterable directory of all 37 browser-based financial calculators.
+- [Financial Math Guides Library (14 Guides)](https://usefinmath.com/guides/): Formula-driven analysis with explicit assumptions, sensitivity tables, and primary-source citations.
+- [UK Finance Calculators & Tax Guides (2026/27)](https://usefinmath.com/uk/): Dedicated UK personal finance hub using 2026/27 HMRC rules and GBP (£).
+- [About FinMath Tools](https://usefinmath.com/about.html): Methodology, 100% client-side calculation architecture, and educational scope.
+- [Privacy Policy](https://usefinmath.com/privacy.html): Client-side privacy guarantees, analytics disclosure, and data handling.
+- [Contact](https://usefinmath.com/contact.html): Contact information and feedback channel.
+- [Terms of Service](https://usefinmath.com/terms.html): Educational disclaimer and terms of use.
+
+## FIRE & Retirement Calculators (8)
+
+- [FIRE & Safe Withdrawal Simulator](https://usefinmath.com/fire-calculator/): Calculate your Financial Independence target using the 4% rule or custom SWR in real, inflation-adjusted terms.
+- [Coast FIRE Calculator](https://usefinmath.com/coast-fire/): Find the portfolio needed today so compound growth alone funds retirement with zero future contributions.
+- [Barista FIRE Calculator](https://usefinmath.com/barista-fire/): Model semi-retirement by pairing part-time income with a smaller investment portfolio.
+- [Lean FIRE vs. Fat FIRE](https://usefinmath.com/lean-vs-fat-fire/): Compare portfolio targets and work timelines across minimalist, regular, and luxury retirement tiers.
+- [Sequence of Returns Risk (SORR)](https://usefinmath.com/sequence-of-returns/): Stress-test early-retirement portfolios against market crashes vs. reversed return sequences.
+- [Dynamic SWR (Guardrails)](https://usefinmath.com/dynamic-swr/): Compare Guyton-Klinger flexible spending guardrails against fixed inflation-adjusted withdrawals.
+- [Rule of 55 Penalty Calculator](https://usefinmath.com/rule-of-55/): Check 401(k)/403(b) Rule of 55 eligibility and estimate income tax, 10% IRS early-withdrawal penalty, and lost compounding.
+- [UK Pension vs. Stocks & Shares ISA (2026/27)](https://usefinmath.com/uk/pension-vs-isa/): Compare Salary Sacrifice, SIPP, S&S ISA, and Lifetime ISA at equal net cost with personalized drawdown tax and Age 57 FIRE bridge math.
+
+## Investing & Portfolio Calculators (7)
+
+- [Compound Growth & Goal Simulator](https://usefinmath.com/compound-calculator/): Project future value, months to a savings target, or required monthly deposits with inflation adjustment.
+- [Dividend Snowball (DRIP)](https://usefinmath.com/dividend-drip/): Simulate quarterly dividend reinvestment, dividend growth, and yield on cost vs. cash payouts.
+- [Lump Sum vs. DCA Comparator](https://usefinmath.com/lump-sum-vs-dca/): Compare immediate lump-sum investing against dollar-cost averaging across steady, crashing, and rising markets.
+- [ETF Expense Ratio Fee Drag](https://usefinmath.com/etf-fee-drag/): Measure direct fund fees and decades of lost compounding between low-cost ETFs and higher-fee funds.
+- [Dividend Yield on Cost (YoC)](https://usefinmath.com/yield-on-cost/): Track dividend yield on original cost basis, future YoC growth, and cumulative cost payback.
+- [Portfolio Rebalancing](https://usefinmath.com/portfolio-rebalancing/): Compute exact buy/sell trades to restore target asset weights, including a tax-efficient cash-only mode.
+- [Position Size & Risk](https://usefinmath.com/position-size-calculator/): Calculate trade size, unit quantity, implied leverage, fee drag, and net risk-to-reward ratio.
+
+## Debt & Real Estate Calculators (8)
+
+- [0% Balance Transfer vs. Loan](https://usefinmath.com/balance-transfer-vs-loan/): Compare transfer fees, promotional cliff risk, and interest cost between a 0% APR card and a consolidation loan.
+- [Mortgage Recast vs. Refinance](https://usefinmath.com/recast-vs-refinance/): Compare applying a lump sum to recast an existing mortgage against refinancing with closing costs.
+- [Debt Snowball vs. Avalanche](https://usefinmath.com/debt-snowball-vs-avalanche/): Compare total interest saved, payoff timelines, and rollover cash flow across multiple debts.
+- [Auto Loan 20/4/10 Rule](https://usefinmath.com/auto-loan-20-4-10/): Calculate maximum affordable vehicle price and audit auto financing across 36 to 84-month terms.
+- [Rent vs. Buy Break-Even](https://usefinmath.com/rent-vs-buy/): Compare buyer net worth against renting and investing the down payment, closing costs, and monthly savings.
+- [Biweekly vs. Monthly Mortgage](https://usefinmath.com/biweekly-mortgage/): Quantify interest and years saved from 26 half-payments per year vs. standard monthly amortization.
+- [Loan & Debt Payoff Simulator](https://usefinmath.com/loan-payoff-calculator/): Model loan amortization and savings from extra monthly payments or one-time lump sums.
+- [Credit Card Payoff Simulator](https://usefinmath.com/credit-card-calculator/): Calculate months to pay off revolving credit card debt and escape the minimum-payment trap.
+
+## Income & Career Calculators (8)
+
+- [Effective vs. Marginal Tax (U.S. 2026 & 2027)](https://usefinmath.com/tax-bracket-calculator/): Calculate U.S. federal progressive tax brackets, effective rate, standard deduction, and pre-tax contribution savings.
+- [UK £100k Tax Trap & Salary Sacrifice (2026/27)](https://usefinmath.com/uk/100k-tax-trap/): Model the 62% England/Wales/NI and 69.5% Scotland Personal Allowance taper, Salary Sacrifice vs. SIPP vs. Net Pay, Student Loans, HICBC, and childcare cliffs.
+- [Overtime & Side-Hustle Tax](https://usefinmath.com/overtime-side-hustle/): Calculate true net take-home pay per extra hour after marginal income tax, payroll/self-employment tax, and expenses.
+- [Job Offer & Total Comp Comparator](https://usefinmath.com/job-offer-comparator/): Compare two job offers across base salary, bonus, RSUs, retirement match, taxes, and Cost of Living.
+- [Inflation-Adjusted Raise](https://usefinmath.com/inflation-raise-calculator/): Check whether a raise beat CPI inflation in real purchasing power and find the break-even target.
+- [True Hourly Wage Calculator](https://usefinmath.com/true-hourly-wage/): Compute real net hourly pay after taxes, unpaid commuting, overtime, and job expenses, plus remote salary equivalents.
+- [Freelance & Contractor Rate](https://usefinmath.com/freelance-rate-calculator/): Convert a target W-2 salary into a billable 1099 hourly and day rate after self-employment tax, benefits, PTO, and utilization.
+- [Salary, Wage & Savings Rate](https://usefinmath.com/salary-calculator/): Convert hourly, monthly, and annual pay after tax and compute monthly net savings rate.
+
+## Budgeting & Habits Calculators (6)
+
+- [Net Worth & Allocation](https://usefinmath.com/net-worth-calculator/): Calculate total net worth, liquid investable assets, home equity, and debt-to-asset ratio locally.
+- [Sinking Fund Planner](https://usefinmath.com/sinking-fund-calculator/): Plan up to 5 independent upcoming expenses and compute exact monthly HYSA transfers for each goal.
+- [Subscription Opportunity Cost](https://usefinmath.com/subscription-opportunity-cost/): Measure lost long-term compound growth and extra FIRE capital required for recurring spending habits.
+- [Purchase Cost in Life Hours](https://usefinmath.com/life-hours-calculator/): Convert any price tag into work hours, pre-tax pay required, and future invested value.
+- [50/30/20 Budget Rule](https://usefinmath.com/budget-50-30-20/): Split monthly net pay into Needs, Wants, and Savings benchmarks and audit real spending gaps.
+- [Emergency Fund & Runway](https://usefinmath.com/emergency-fund-calculator/): Calculate bare-bones monthly burn rate, cash runway, and HYSA timeline to reach a 3–12 month buffer.
+
+## In-Depth Financial Math Guides (14)
+
+- [Dynamic SWR Guardrails vs. The 4% Rule](https://usefinmath.com/guides/dynamic-swr-guardrails-vs-4-percent-rule/): Sequence-of-returns risk and Guyton-Klinger guardrails over 40-year horizons.
+- [ETF Expense Ratio Fee Drag Math](https://usefinmath.com/guides/etf-expense-ratio-fee-drag/): 10-, 20-, and 30-year compounding cost curves across expense ratio tiers.
+- [Mortgage Recast vs. Refinance Break-Even Math](https://usefinmath.com/guides/mortgage-recast-vs-refinance-math/): Amortization, closing-cost break-even timelines, and opportunity cost for lump sums.
+- [W-2 Salary to 1099 Freelance Rate Math](https://usefinmath.com/guides/w2-salary-to-1099-freelance-rate-math/): Exact multiplier derivation for self-employment taxes, benefits, PTO, and billable utilization.
+- [Emergency Fund Sizing & Cash Drag Math](https://usefinmath.com/guides/emergency-fund-sizing-cash-drag-math/): Balancing bare-bones runway safety against after-tax cash drag.
+- [Rent vs. Buy Unrecoverable Costs & 5% Rule Math](https://usefinmath.com/guides/rent-vs-buy-unrecoverable-costs-break-even-math/): 30-year net worth break-even math across 4.5% to 7.5% mortgage rates.
+- [Job Offer Relocation, COL & Real Savings Math](https://usefinmath.com/guides/job-offer-cost-of-living-tax-purchasing-power-math/): Full-income COL parity vs. expense-only savings power after taxes.
+- [Dividend Growth vs. High Yield Under DRIP Math](https://usefinmath.com/guides/dividend-drip-growth-vs-high-yield-crossover-math/): Total-wealth vs. cash-income crossover timelines across 0%, 15%, and 24% tax rates.
+- [Crypto Position Sizing, Stop-Loss & Fee Drag Math](https://usefinmath.com/guides/crypto-position-sizing-stop-loss-fee-math/): Implied leverage thresholds, fee consumption of tight stops, and slippage expansion.
+- [Debt Avalanche vs. Debt Snowball Break-Even Math](https://usefinmath.com/guides/debt-avalanche-vs-snowball-break-even-math/): Worked 3-portfolio analysis showing when Snowball costs $74 vs. $3,558 and Hybrid savings.
+- [Tax-Aware Portfolio Rebalancing Math](https://usefinmath.com/guides/tax-aware-portfolio-rebalancing-math/): Cash-only rebalancing thresholds, drift bands, and 2026 capital gains drag.
+- [Biweekly Mortgage vs. Extra Monthly Principal Math](https://usefinmath.com/guides/biweekly-mortgage-vs-extra-monthly-principal-math/): True biweekly vs. free 1/12th extra monthly payments, suspense accounts, and prepay-vs-invest math.
+- [UK £100k Tax Trap Math (2026/27)](https://usefinmath.com/guides/uk-100k-tax-trap-math/): 62% vs. 69.5% marginal rates, childcare cliff break-evens, Student Loans, HICBC, and Salary Sacrifice vs. SIPP.
+- [UK Pension vs. Stocks & Shares ISA Math (2026/27)](https://usefinmath.com/guides/uk-pension-vs-isa-math/): Same Net Cost comparisons, personalized drawdown tax, £268,275 LSA ceiling, LISA, and Age 57 FIRE bridge.
